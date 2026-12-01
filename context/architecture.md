@@ -52,13 +52,14 @@ crates/
   git          L0  read-only git status, blobs and the line/word diff model (gix + similar, no git binary)
   ops          L1  copy/move/delete/mkdir/rename pipelines: streaming, conflicts, progress
   media        L1  shared audio decode, bounded PCM pipeline, clock and native output
+  editor       L1  text editor core: rope buffer, undo, encodings, find, tree-sitter colouring
   layout       L2  pane tree (recursive splits), per-pane history/bookmarks/selection
   engine       L3  Session, command registry, job scheduler, watchers, dir cache
   ui           L4  egui widgets: file tree, virtualized listing, pane chrome, dialogs
   testkit      L0  in-memory Vfs, temp-tree builders, command fuzzing helpers
 apps/
   fm-app       L5  eframe shell: window, menus, shortcut routing, theming
-xtask/                layers | brand-check | ci | bench
+xtask/                layers | brand-check | ci | hooks | mess | bench
 docs/  AGENTS.md  openspec/  log/devlog.md
 ```
 
@@ -699,6 +700,93 @@ The path picker (`add-path-picker`) is a shared in-app chooser: `Session::picker
 
 `engine::sync_hub` owns the profiles (`sync-profiles.json`, owner-only, no secrets), per-profile `SyncState` and one scan/run thread each (at most four at once). Only `Session::poll()` → `pump_sync()` applies results. The watcher marks a profile dirty from debounced `notify` events (local sides) or a poll interval (remote sides, at least 10 s); it starts a single follow-up compare and auto-applies only a plan without conflicts, permanent deletes or tripped safeguards. `sync_cmds.rs` exposes `sync.open/close/minimize/restore/compare/run/cancel/set_action/filter/sort/confirm.dismiss/watch.start/watch.confirm/watch.cancel/watch.stop`, `sync.profile.*` and `sync.watch.*`; `sync_wizard_cmds.rs` adds `sync.view` (wizard/advanced) and `sync.wizard.go` (steps 0–6, the review compares), rendered by `fm_ui::sync_wizard`; `fm_ui::sync` renders the window and dispatches those ids only; `fm_ui::sync::activity` feeds the Activity panel cards and the status-bar text for minimized, running and watching syncs, and `SyncHub::wake` keeps frames flowing while one is watching.
 
+## 12c. PDF preview, forms and signatures (`add-pdf-preview`)
+
+`fm-pdf` (L1, no I/O, no egui) wraps two pure-Rust parsers: **hayro** renders pages (page or 1024 px tile to RGBA, 16 MP cap, Original/Dark/High-contrast colour modes applied to pixels) and extracts per-page text through its `Device` trait; **lopdf** is the editing graph for AcroForm filling, visual signatures and digital signing. All coordinates handed out are *page space* (points, top-left origin, rotation applied). Every entry point runs behind `fm_pdf::guard` (`catch_unwind`) and is capped: 256 MiB to view, 64 MiB to edit, 100 000 pages, 10 000 fields, depth 32. Module map: `doc` (open, labels, outline, links, permissions, form summary), `render`, `text`, `forms` (field tree, validation, appearance streams from `/DA`/`/Q`), `visual` (drawn strokes, typed names via the bundled OFL Dancing Script outlines, PNG/JPEG images), `write` (one incremental update over the untouched original bytes; encrypted documents are re-encrypted by lopdf, RC4/AES-128/AES-256 tested), `cert` (own PKCS#12 reader: PBES2/AES and legacy 3DES/RC2, key in `Zeroizing`), `sign` (PAdES B-B: `ETSI.CAdES.detached`, 16 KiB `/Contents` placeholder, fixed-width `/ByteRange` patching), `verify` (ByteRange checks, CMS ≤ 64 KiB, RSA/ECDSA, weak-algorithm flags, "changed after signing" by object diff), `secret` (`Secret`, redacted `Debug`, no `Display`).
+
+`fm-preview::pdf_prev` reads the file once on the pane's lane and opens it into `Preview::Pdf(PdfDoc)` (bytes kept, a locked state for password files, a per-document text/link cache). The engine's `pdf_service::PdfService` has its own two workers (not job lanes), a 192 MiB LRU keyed by (document id, page, scale step of 0.25, colour mode, tile), visible-pages-first queueing per pane (stale requests dropped on every `preview.pdf.visible`), a 10 s deadline per page with worker replacement and a two-abandon "too complex" limit, text extraction and a 5 s verification budget. `pdf_view.rs` keeps per-slot `PdfView` state (fit, colours, page, goto requests, selection, password `Secret`); `pdf_view_cmds.rs` exposes `preview.pdf.*`. Fill & Sign (`pdf_form_cmds.rs`, `pdf_sign_cmds.rs`) opens two `FormDoc`s on the pool (one validates on the UI thread, the other builds previews and saves); the pane draws the built preview, so what is shown is what will be saved. A dirty session holds the Preview on its document. Saving builds (and signs, digital last, as its own incremental update) off the UI thread and writes through a file job (`OpRequest::WriteBytes` → `fm_ops::write_bytes`: temp file + rename, conflict prompt, numbered copy names, overwrite refused unless the target still holds the loaded bytes). Quit and pane close ask Save / Don't save / Cancel. Remembered visual signatures live in `<data>/signatures` (`0700`/`0600`, ≤ 8, 8 MiB). The UI (`fm-ui::preview::pdf`, `pdf_sign`) only dispatches commands. The renderer's bundled Foxit fonts and Adobe CMaps (BSD-3-Clause) and the Dancing Script font (OFL) are listed in `fm_preview::notices`, shown in Help ▸ Third-party Licences (`app.licenses`).
+
+## 12d. Table preview of delimited text (`add-table-preview`)
+
+`fm-preview::table` (L1, no threads) holds the model: `scan::scan_record` is the one quote-aware state machine that decides where a record ends (a quote opens a field only at its start, `""` escapes, a quote mid-field is text, `\n` ends a record outside quotes, trailing `\r` trimmed; a quoted field past 1 MiB or a record past 4 MiB without a line break is cut and counted as malformed) and optionally collects fields into a reusable `Fields` buffer (≤ 16 384 fields, ≤ 64 KiB kept per field). Because the indexer, the row reader and the view jobs all call it from a record start, they agree on boundaries whether the bytes come from memory or blocks. `source` has `ByteSource` (`MemSource` for files ≤ 256 MiB, UTF-16 transcoded there; `VfsSource` reading 1 MiB blocks through `Vfs::open_read_at` with a 16-block LRU) and a `Reader` over either. `index` builds the sparse index (offset of every 32nd record). `query` holds the `Filter` (quick filter, ≤ 16 conditions), `SortKey`s (≤ 3), numeric/text keys and `run_view`, which returns `(offset, row number)` pairs within a 512 MiB key budget and 20 M rows. `table::render` returns `Preview::Table(TableDoc)`: detected dialect and header, column kinds and widths, the first 2 000 rows and the raw text for the Source toggle.
+
+The engine turns it into `Body::Table(TableView)` (`preview_table.rs`). A view owns three threads (`fm-table-index`, `fm-table-rows`, `fm-table-view`; not job lanes, like the other long walks): load + index, row requests (the UI's `TableView::rows` returns cached rows and replaces one "wanted" request), and filter/sort jobs that a newer job supersedes. All stop when the view drops (an `AtomicBool` checked between batches and while idle); results wake the UI through `Session::tables` (`TableHub` waker). `preview_table_cmds.rs` exposes `preview.table.*`. `fm-ui::preview::table` draws the grid with its own `u64` first-row scroll (egui `f32` positions would lose rows beyond ~800 k), lays out only visible rows and columns, and keeps column widths and scroll in egui memory.
+
+## 12d2. Text editor: Edit mode of the Preview pane (`add-text-editor`)
+
+No pane kind is added: a Preview pane's state gains `edit: Option<EditViewState>` (file, caret, top line, wrap; never the text), and `Session.editors` (`engine::editor_hub::EditorHub`) holds one `EditorDoc` per edited pane. `fm-editor` (L1, no egui, no I/O) owns the text model: `Buffer` over a `ropey` rope with a bounds-checked `(line, column)` API, a coalescing `UndoLog` (user-set step count, 64 MiB cap), encodings and line endings (`sniff`, chunked `Decoder`, `encode_into`), `Finder` (literal/word/case/regex with size limit, deadline and cancel), edit helpers (indent, comment, move/duplicate lines, bracket matching) and `Syntax`, which parses with tree-sitter (approved exception, grammars behind `lang-*` features; SQL uses a small built-in lexer) on a worker and highlights only the requested lines.
+
+Data flow: `editor.open`/`editor.toggle` pick the Preview pane (one following the origin Files pane, else any Preview, else a new split) and submit a load job on the file's lane (`editor_io::load`): symlinks are followed (≤ 8 hops), files over 1 GiB, folders and content with NUL bytes are refused with an "open externally" card, text streams into the inbox in ≤ 1 MiB pieces (the first piece at once, so the first screen shows while the rest loads) and invalid UTF-8 past the sniffed head restarts as Latin-1. `pump_editors()` (from `poll()`) applies results, starts parses (at most two `fm-parse` threads; 8 MiB size cap, 5 s full / 500 ms incremental budget, then plain text) and disk checks after `dir_changed`, and follows the source Files pane while the buffer is clean. A save (`editor_io::save`) encodes a rope clone off the UI thread, compares size and mtime with the baseline from load (a mismatch is a conflict: Reload / Overwrite / Save as, never a silent write) and writes through `fm_ops::replace_contents` (owner-only temp sibling, original permissions, rename over the target, in place when the backend cannot rename, temp removed on failure). Autosave runs on pane focus loss, window blur (`editor.window_blur` from `fm-app`), leaving Edit mode, opening another file and pane close/quit (the close guard saves first, or lists the files in its one prompt when autosave is off); a failed autosave keeps the text dirty and is not retried until it changes. While a buffer is dirty, `advance_slot` keeps the Preview pane on its file and raises the warning (autosave off) once per target. `fm_ui::editor` draws only visible lines with a line-anchored scroll (no `f32` pixel heights, so a 1 GiB file scrolls like a small one), lays out lines over 4096 characters as a window around the view, maps syntax kinds to `Tokens::editor_syntax`, and turns keys, IME, clipboard and pointer input into `editor.*` commands; while it has focus the app treats keys as typing.
+
+**Folding, rainbow brackets, live preview (`add-editor-folding-live-preview`).** Folds are view state only: `fm_editor::FoldIndex` holds sorted, disjoint folded ranges (shifted through every `EditRecord`, opened by an edit inside them or by the caret entering), `FoldRanges` says where blocks can fold (tree ranges computed on the parse worker and shipped with `EdMsg::Parsed`, else indentation per line). The widget lays out only visible lines, stepping over hidden ones, and `EditViewState.folds` keeps start lines for the workspace. Rainbow depth comes from the tree for the visible lines and merges into the syntax colours (`Tokens.rainbow`, six colours, 4.5:1 on `bg` and `hover_bg`). A live preview is an ordinary Preview pane with `PreviewSource::Editor(pane)`: `engine::editor_live` snapshots the buffer after a typing pause (250 ms + 100 ms/MiB, first render at once, ≤ 8 MiB) into `fm_preview::snapshot::SnapshotVfs`, a read-only one-file `Vfs` under the file's own uri, and renders it on a thread through the normal `render_budgeted` path; results land in the preview inbox like any other render. Sources are checked at every poll (no self, no chains, an editor pane never follows), and closing or relabelling panes maps or drops them in `fm-layout`. Code colours come from `Tokens.code` (`theme::CodePalette`), resolved from `prefs.editor.scheme` (App, Warm, High contrast; dark and light each) and shared by the editor and the code preview; `editor_icons` paints the editor's toolbar icons.
+
+## 12e. Archives as folders (`add-archive-vfs`, in progress)
+
+`fm-archive` (L1, no egui, I/O only through a `Source`) reads zip (`zip`), tar plain or
+gz/bz2/xz/zst (`tar` + `flate2`/`bzip2`/`lzma-rust2`/`ruzstd`), 7z (`sevenz-rust2`) and
+single compressed files. A `Source` is positional and thread-safe: `VfsSource` reads the
+archive file through any `Vfs` in 1 MiB blocks with a 32-block LRU, so a zip on SFTP is
+listed from its central directory; `SliceSource` and `ConcatSource` cover offsets and
+split parts. Each format builds an `Index` (normalised names, implicit folders,
+duplicates shadowed, hard links resolved inside the archive, limits from `limits.rs`) and
+opens members on demand: small members are read in one go behind a declared-size guard,
+big ones and every compressed-tar or 7z member stream through `format::pipe`, a bounded
+chunk channel fed by one thread. Every decoder call runs under `catch_unwind`.
+`ArchiveFs` serves the index through `Vfs`; `LazyArchive` is the backend registered per
+handle and opens the archive on its first use, which is a directory read on the
+`archive` job lane.
+
+Locations inside archives are `archive://<handle>/<path>` (`Scheme::Archive`); the handle
+is 16 hex digits of SHA-256 over the archive file's uri, so nested archives are just
+archives whose file is itself an `archive://` uri. `engine::archive_cmds` keeps the mount
+table, a process-wide handle → archive-file table (for `display_path`, which shows
+`…/site.zip/www`, and for re-registering restored locations), `archive.enter`,
+`archive.open_app`, `archive.unmount`, `archive.password[.forget]`, and
+`enter_typed`, which turns a typed path back into an archive location by reading it
+from the left (address bar commit and completion); `file.open` routes
+archive files to `archive.enter` unless `prefs.archives_browse` is off, and `nav.up` from
+an archive root returns to the archive's folder. Passwords are `Secret`s held by the
+mount (at most 8, zeroised, never persisted).
+
+Editing: `ArchiveFs` is writable for zip, tar and 7z. Changes live in an in-memory
+overlay (added, removed and renamed nodes over the read-only `Index`); nothing touches
+the archive file until `archive.save`, which streams the merged tree into a temp file next
+to the archive (`.name.fmtmp-<pid>`), checks it, refuses when the archive's size or
+modification time changed since it was opened, and swaps it in with a rename that keeps
+the old file as a backup until the swap succeeded. Split sets write new parts at the
+original size and swap them in the same way (`archive_parts`, with Restore / Delete
+Backup Parts after an interruption); `archive.join` writes a numbered set as one file
+through the same swap. Spanned zips, RAR, ISO and sets with backup parts are read-only
+(`LazyArchive::writable` says why; `file.move` and move-drops out of them are refused,
+copy works; `archive_cmds::focused_read_only` disables `WRITE_COMMANDS` there and the
+menus show the reason as tooltip). `archive.add`/`archive.add_to`, Extract and Compress run on the `archive`
+lane as `fileops` jobs; a job that needs a password parks and the pane asks for it.
+Selecting an archive file in a Preview pane builds its card (`engine::archive_preview`)
+from a private, unregistered `LazyArchive`, so previewing mounts nothing.
+
+Progressive listing: builders that read from the start (tar*, RAR through the tool) add
+entries to the mount's `LiveIndex` (`Progress::live`) while the opening job runs;
+`LazyArchive::partial_read_dir` copies a folder from it and never waits for the open.
+`engine::archive_fill::tick` (from `Session::poll`, paced 250 ms up to 10 s with the
+entry count) puts that into `DirCache` as `Slot::Filling`, which readers see as `Ready`
+and which the job's own result replaces (Ok or Failed). The RAR tool's stdout is cut
+into per-entry blocks (`format/blocks.rs`) as it arrives (`rar::run_stream`); 7-Zip
+prints nothing until it has read every volume, so only unrar fills live. The pane's
+"Still reading…" note comes from `archive_fill::reading`.
+`archive_cmds::cancel_tick` (every poll, only while an archive is opening) calls
+`LazyArchive::cancel` when a pane was inside the archive during the open and none is
+now; opens for the tree only, running file jobs and an open address bar are left
+alone.
+
+Pane states: a failed listing inside an archive is classified by
+`archive_cmds::problem` (no RAR tool, nesting limit, signature mismatch) and drawn by
+`fm-ui` `archive_state` with its way out instead of a red line. An archive nested deeper
+than `MAX_NESTING` is still registered, as a `LazyArchive::refusing` whose every open
+fails with the reason, so the pane, history and Up behave as for any archive. Added name
+patterns and the spool cap are process-wide settings in `fm-archive`
+(`format::set_extra_patterns`, `limits::set_spool_cap_gib`) pushed from `Prefs` by
+`display_prefs_cmds::apply_runtime`, like the RAR tool path.
+
 ## 13. Change history
 
 | Date | Change |
@@ -711,7 +799,7 @@ The path picker (`add-path-picker`) is a shared in-app chooser: `Session::picker
 
 `engine::preview_types` compiles persisted filename filters into a fixed-priority rule set for single/multi-file render workers and thumbnail candidacy. `prefs.preview.filters` validates an atomic replacement of the ordered `{type, patterns}` groups (array order is priority) or a reset, invalidates thumbnail associations and marks preview slots stale. `fm-preview::render_configured` accepts an optional renderer association, protects text renderers from binary input and uses content-only fallback when unmatched; the standalone legacy renderer retains its built-in classifier. HTML/CSV associations use text previews.
 
-`fm-preview` (L1) turns a `Vfs` entry into a pure `Preview` model (text/structured/markdown/image/hex/dir/log/meta/error): magic-byte sniffing, syntect highlighting mapped to semantic `Class`es, capped reads, `catch_unwind` containment. `engine::preview_cmds` owns a `PreviewHub` of per-pane `PreviewSlot`s: the target is the Files pane's selected entries in display order, falling back to its cursor (or a pinned pane). Changes are debounced (120 ms), rendered on the pane's lane with a 15 s budget, and results come back through an inbox tagged with a token so stale renders are dropped. Single log files become a `LogView` over `Arc<RwLock<LogDoc>>`: tail-first 8 MiB window, "Load earlier" chunks (64 MiB cap), filters run as jobs and are accepted only for the matching `rev`, Follow polls every 500 ms and survives truncate/rotation. `fm-ui::preview` only draws; colours come from `Tokens::{syntax, level, status}`. Commands: `view.preview.toggle`, `pane.preview.source`, `preview.{zoom,toggle_wrap,toggle_pretty}`, `preview.log.*`.
+`fm-preview` (L1) turns a `Vfs` entry into a pure `Preview` model (text/structured/markdown/image/hex/dir/log/meta/error): magic-byte sniffing, highlighting mapped to semantic `Class`es (tree-sitter through `fm-editor` for languages with a grammar, the same colours as Edit mode; syntect for the rest), capped reads, `catch_unwind` containment. `engine::preview_cmds` owns a `PreviewHub` of per-pane `PreviewSlot`s: the target is the Files pane's selected entries in display order, falling back to its cursor (or a pinned pane). Changes are debounced (120 ms), rendered on the pane's lane with a 15 s budget, and results come back through an inbox tagged with a token so stale renders are dropped. Single log files become a `LogView` over `Arc<RwLock<LogDoc>>`: tail-first 8 MiB window, "Load earlier" chunks (64 MiB cap), filters run as jobs and are accepted only for the matching `rev`, Follow polls every 500 ms and survives truncate/rotation. `fm-ui::preview` only draws; colours come from `Tokens::{syntax, level, status}`. Commands: `view.preview.toggle`, `pane.preview.source`, `preview.{zoom,toggle_wrap,toggle_pretty}`, `preview.log.*`.
 
 `engine::preview_multi` combines up to 64 selected text/log sources into one
 document with source-record ranges; images and mixed formats become a grid of

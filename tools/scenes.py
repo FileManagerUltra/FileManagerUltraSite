@@ -1,0 +1,659 @@
+#!/usr/bin/env python3
+"""Scene scripts that produce the screenshots in assets/screens/.
+
+Usage: scenes.py <scene> [<scene> ...] [--theme dark|light]   (default: both themes)
+See capture.py for the harness and AGENTS.md for the environment.
+"""
+import sys
+import time
+
+from capture import App, HOME
+
+H = str(HOME)
+SCENES = {}
+
+
+SEEDS = {}
+
+
+def scene(fn):
+    SCENES[fn.__name__] = fn
+    return fn
+
+
+def seeded(name):
+    """Register a function that runs after the config reset and before the app starts."""
+    def deco(fn):
+        SEEDS[name] = fn
+        return fn
+    return deco
+
+
+def seed_media(paths, index=0, position=0.0, groups=(), items=(), length=None, extra=None):
+    import json
+    import os
+    (HOME / ".asoundrc").write_text("pcm.!default { type null }\nctl.!default { type null }\n")
+    cfg = HOME / ".config" / "filemanagerultra"
+    cfg.mkdir(parents=True, exist_ok=True)
+    snap = {"paths": [str(p) for p in paths], "index": index, "volume": 80.0, "shuffle": False,
+            "repeat": "off", "position": position, "length": length,
+            "groups": list(groups), "items": list(items)}
+    snap.update(extra or {})
+    f = cfg / "media-queue.json"
+    f.write_text(json.dumps(snap))
+    os.chmod(f, 0o600)
+
+
+MUSIC = HOME / "Music"
+ALBUM1 = sorted((MUSIC / "Mira Okafor" / "Paper Satellites").glob("*.mp3"))
+ALBUM2 = sorted((MUSIC / "Northern Lights Ensemble" / "Tidal Hours").glob("*.mp3"))
+BOOK = sorted((HOME / "Audio Books" / "Tomas Lind - Wind Over Water").glob("*.mp3"))
+M4B = HOME / "Audio Books" / "Elin Varga - The Lighthouse Keeper.m4b"
+
+
+def queue_all():
+    paths = ALBUM1 + ALBUM2 + BOOK + [M4B]
+    groups = [
+        {"start": 0, "len": len(ALBUM1), "name": "Paper Satellites", "dir": str(ALBUM1[0].parent)},
+        {"start": len(ALBUM1), "len": len(ALBUM2), "name": "Tidal Hours", "dir": str(ALBUM2[0].parent)},
+        {"start": len(ALBUM1) + len(ALBUM2), "len": len(BOOK), "name": "Tomas Lind - Wind Over Water",
+         "dir": str(BOOK[0].parent)},
+    ]
+    return paths, groups
+
+
+def three_pane(a):
+    a.go(f"{H}/Downloads")
+    a.key("ctrl+shift+e")
+    a.click(400, 300)
+    a.key("ctrl+shift+o")
+    a.go(f"{H}/Documents")
+
+
+@scene
+def hero(a):
+    three_pane(a)
+    a.kind(1389, "Preview")
+    a.click(330, 814)
+    a.key("End")
+    a.move(1300, 480)
+    return "hero"
+
+
+def row(i):
+    return 208 + 30 * i
+
+
+def files_preview(a, folder, idx, nopreview=False):
+    a.go(f"{H}/{folder}")
+    a.key("ctrl+shift+e")
+    a.click(400, 300)
+    a.kind(1389, "Preview")
+    a.click(330, row(idx))
+    a.move(1300, 700)
+    time.sleep(1.5)
+
+
+@scene
+def markdown(a):
+    files_preview(a, "Documents", 6)
+    return "markdown"
+
+
+@scene
+def thumbs(a):
+    files_preview(a, "Pictures", 0)
+    a.key("ctrl+a")
+    return "thumbs"
+
+
+@scene
+def log(a):
+    files_preview(a, "Projects/api-server/logs", 0)
+    return "log"
+
+
+@scene
+def diff(a):
+    files_preview(a, "Projects/webshop/src", 2)
+    return "diff"
+
+
+@scene
+def terminal(a):
+    a.go(f"{H}/Projects/webshop")
+    a.key("ctrl+shift+e")
+    a.click(400, 300)
+    a.key("ctrl+shift+o")
+    a.click(330, 694)  # README.md in the lower Files pane
+    a.kind(1389, "Preview")
+    a.click(330, 694)
+    a.kind(655, "Terminal", btn_y=74)
+    a.click(330, 300)
+    for cmd in ["cd ~/Projects/webshop", "git status -sb", "git log --oneline"]:
+        a.type(cmd)
+        a.key("Return", wait=0.8)
+    a.click(330, 694)
+    a.click(1304, 120)  # turn the Diff view off to show the rendered Markdown
+    a.move(1300, 700)
+    return "terminal"
+
+
+@scene
+def ai_workflow(a):
+    a.go(f"{H}/Projects/webshop/src")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+b")
+    a.kind(900, "Preview")
+    a.kind(1380, "Terminal")
+    a.click(1200, 400)
+    a.type("opencode")
+    a.key("Return", wait=6)
+    a.click(300, row(2))
+    a.move(700, 700)
+    return "ai-workflow"
+
+
+@scene
+def pdf(a):
+    files_preview(a, "Documents", 2)
+    a.click(1371, 215)  # Fill & Sign
+    fields = [(1087, 311, "Maria Jansen"), (1087, 369, "12 Orchard Lane"),
+              (1087, 427, "1234 AB Greenfield"), (1087, 485, "maria@example.com"),
+              (1087, 543, "06 1234 5678"), (1223, 602, "1 March 2027"),
+              (1087, 738, "Near the water tap, please.")]
+    for x, y, text in fields:
+        a.click(x, y)
+        a.type(text)
+    a.click(930, 602)
+    a.click(890, 658)  # "Full plot, 100 m2" in the list
+    for x, y in [(825, 665), (1098, 665), (1235, 665), (825, 811)]:
+        a.click(x, y)
+    a.click(1370, 290)  # Signature
+    a.click(609, 345)  # Type
+    a.click(712, 497)
+    a.type("Maria Jansen")
+    a.click(575, 543)  # Use and place
+    a.move(1000, 500)
+    a.scroll(6, 5)
+    a.click(952, 656)  # place the signature
+    a.click(1220, 635)
+    a.type("2 December 2026")
+    a.move(1250, 800)
+    return "pdf"
+
+
+@scene
+def csv(a):
+    files_preview(a, "Documents", 4)
+    a.drag(727, 450, 330, 450)
+    a.click(605, 163)
+    a.click(570, 454)  # column: status
+    a.click(430, 163)
+    a.type("delivered")
+    a.click(1140, 207)  # sort by total
+    a.click(1140, 207)  # descending
+    a.click(900, 353)  # a row with a note, for the Record panel
+    a.click(1254, 120)  # Record
+    a.move(900, 700)
+    return "csv"
+
+
+@scene
+def archive(a):
+    a.go(f"{H}/Documents/archive-2025.zip")
+    a.key("ctrl+shift+e")
+    a.click(400, 300)
+    a.kind(1389, "Preview")
+    a.click(330, row(2))  # Year in review.md (an archive listing has no ".." row)
+    a.move(1300, 700)
+    time.sleep(1.5)
+    return "archive"
+
+
+@scene
+def archive_changes(a):
+    a.go(f"{H}/Pictures")
+    a.key("ctrl+shift+e")
+    a.go(f"{H}/Documents/archive-2025.zip/Photos")
+    a.click(400, 300)
+    a.click(330, row(4))
+    a.key("shift+Down", "shift+Down")
+    a.key("F5", wait=1.5)
+    a.move(700, 700)
+    return "archive-changes"
+
+
+@scene
+def editor(a):
+    files_preview(a, "Projects/api-server/src", 1)
+    a.key("F4", wait=1.0)
+    for y in (596, 452, 284):  # fold bottom-up so the lines above do not move
+        a.click(786, y)
+    a.key("ctrl+f")
+    a.type("Response")
+    a.key("Return")
+    a.move(1100, 760)
+    return "editor"
+
+
+@scene
+def editor_live(a):
+    a.go(f"{H}/Documents")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+b")
+    a.kind(900, "Preview")
+    a.click(300, row(6))
+    a.key("F4", wait=1.0)
+    a.click(800, 404)  # end of the "Vik" line
+    a.key("End")
+    a.key("Return")
+    a.key("minus", "space", "bracketleft", "space", "bracketright", "space")
+    a.type("Husavik")
+    a.key("Return")
+    a.key("minus", "space", "bracketleft", "space", "bracketright", "space")
+    a.type("Whale-watching tour")
+    a.click(692, 120)
+    time.sleep(1)
+    a.move(1000, 800)
+    return "editor-live"
+
+
+@scene
+def network(a):
+    # needs tools/demo_mdns.py running and LD_PRELOAD=/tmp/mdns_filter.so (see mdns_filter.c)
+    a.go(f"{H}/Downloads")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Network")
+    a.drag(727, 450, 380, 450)
+    a.move(1000, 700)
+    time.sleep(8)
+    a.move(1010, 710)
+    return "network"
+
+
+def connect_dialog(a):
+    a.go(f"{H}/Downloads")
+    a.key("ctrl+shift+e")
+    a.click(25, 12)
+    time.sleep(0.7)
+    a.click(88, 479)
+    time.sleep(1.5)
+    a.click(760, 268)
+    a.type("127.0.0.1")
+    a.click(676, 305)
+    a.key("ctrl+a")
+    a.type("2222")
+    a.click(760, 416)
+    a.type("demo")
+    a.click(760, 453)
+    a.type("/")
+    a.move(1000, 800)
+
+
+@scene
+def sftp_connect(a):
+    connect_dialog(a)
+    return "sftp-connect"
+
+
+@scene
+def sftp_hostkey(a):
+    connect_dialog(a)
+    a.click(616, 679)
+    time.sleep(3)
+    a.move(1000, 800)
+    return "sftp-hostkey"
+
+
+@scene
+def sftp(a):
+    connect_dialog(a)
+    a.click(616, 679)
+    time.sleep(3)
+    a.click(651, 573)
+    time.sleep(3)
+    a.click(1040, 178, double=True)
+    time.sleep(2)
+    a.move(1000, 800)
+    return "sftp"
+
+
+@seeded("media")
+def _seed_media():
+    paths, groups = queue_all()
+    seed_media(paths, index=len(ALBUM1) + 1, position=95.0, groups=groups)
+
+
+def media_layout(a):
+    a.go(f"{H}/Music/Northern Lights Ensemble/Tidal Hours")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+e")
+    a.key("ctrl+shift+b")
+    a.kind(1389, "Media")
+    a.kind(900, "Preview")
+    a.click(300, row(1))
+
+
+@scene
+def media(a):
+    media_layout(a)
+    a.click(1034, 237)
+    time.sleep(1.0)
+    a.click(1034, 237)
+    a.move(1000, 850)
+    return "media"
+
+
+@seeded("media_tip")
+def _seed_tip():
+    import os
+    os.environ["PATH"] = "/tmp/stubbin:" + os.environ["PATH"]  # stub xdg-open
+    paths, groups = queue_all()
+    seed_media(paths, index=len(ALBUM1) + 1, groups=groups)
+
+
+@scene
+def media_tip(a):
+    a.go(f"{H}/Music/Northern Lights Ensemble/Tidal Hours")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Media")
+    a.click(330, row(1), double=True)
+    time.sleep(2)
+    a.move(1000, 600)
+    return "media-tip"
+
+
+VIDEOS = [HOME / "Videos" / "Fractal Zoom.mp4", HOME / "Videos" / "Colour Gradients.mp4"]
+
+
+@seeded("video")
+def _seed_video():
+    seed_media(VIDEOS, index=0, position=7.0)
+
+
+SEEDS["player_menu"] = SEEDS["subtitles"] = SEEDS["equalizer"] = SEEDS["video"]
+
+
+def play_video(a):
+    a.go(f"{H}/Videos")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Media")
+    a.click(785, 237)
+    time.sleep(1.5)
+    a.click(785, 237)
+
+
+@scene
+def player_menu(a):
+    play_video(a)
+    a.click(1087, 300, button=3)
+    time.sleep(1)
+    return "player-menu"
+
+
+@scene
+def video(a):
+    play_video(a)
+    a.click(1087, 300, button=3)
+    time.sleep(0.8)
+    a.move(1131, 433)
+    time.sleep(0.8)
+    a.move(985, 433)
+    time.sleep(0.4)
+    a.click(950, 459)
+    time.sleep(0.8)
+    a.click(835, 577)  # seek to ~0:11, inside the second cue
+    time.sleep(1.0)
+    a.move(1000, 850)
+    return "video"
+
+
+@scene
+def subtitles(a):
+    play_video(a)
+    a.click(1087, 300, button=3)
+    time.sleep(0.8)
+    a.click(1174, 459)
+    time.sleep(1.5)
+    a.move(800, 500)
+    a.scroll(25)
+    a.scroll(9, 4)
+    a.click(895, 442)  # Yellow on black
+    time.sleep(0.5)
+    a.move(1000, 850)
+    return "subtitles"
+
+
+@scene
+def equalizer(a):
+    play_video(a)
+    a.click(1087, 300, button=3)
+    time.sleep(0.8)
+    a.click(1135, 518)
+    time.sleep(1.5)
+    a.click(680, 346)
+    time.sleep(0.8)
+    a.move(672, 492)
+    time.sleep(0.4)
+    a.click(672, 492)
+    time.sleep(0.8)
+    a.move(1000, 850)
+    return "equalizer"
+
+
+@seeded("audiobook")
+def _seed_book():
+    seed_media([M4B], index=0, position=1252.0, length=2520.0)
+
+
+@scene
+def audiobook(a):
+    a.go(f"{H}/Audio Books")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Media")
+    a.click(935, 269)
+    time.sleep(0.8)
+    a.move(1250, 600)
+    return "audiobook"
+
+
+def sync_open(a, right="Backup/Photos"):
+    """Open Synchronize Folders full-screen and fill in the two folders."""
+    a.go(f"{H}/Photos")
+    a.click(25, 12)
+    time.sleep(0.5)
+    a.click(108, 415)
+    time.sleep(1.5)
+    a.drag(720, 52, 474, 22)
+    a.drag(940, 839, 1436, 892)
+    a.click(950, 402)
+    a.type(right if right.startswith(("/", "sftp:")) else f"{H}/{right}")
+    a.click(700, 600)  # leave the field so Next enables
+    time.sleep(1.0)
+    a.move(150, 800)
+    time.sleep(1.0)
+
+
+def sync_next(a, n=1):
+    for _ in range(n):
+        a.click(153, 817)
+        time.sleep(0.8)
+        a.move(700, 640)
+        time.sleep(0.6)
+
+
+def sync_guided(a, goal=1):
+    """Walk the guided steps to Review; goal 0 copy, 1 exact copy, 2 merge."""
+    sync_open(a)
+    sync_next(a)
+    a.click(700, 360 + 70 * goal)
+    sync_next(a, 3)  # goal, deleting, compare
+    a.click(32, 374)
+    for pat in ("Thumbs.db", ".DS_Store"):
+        a.type(pat)
+        a.key("Return")
+        a.click(32, 374)
+    a.key("Escape") if False else None
+    sync_next(a, 2)  # leave out, keep in sync -> compare and review
+    time.sleep(2.5)
+    a.move(700, 700)
+
+
+@scene
+def sync_goal(a):
+    sync_open(a)
+    sync_next(a)
+    a.click(700, 430)
+    a.move(700, 640)
+    return "sync-goal"
+
+
+@scene
+def sync_review(a):
+    sync_guided(a, goal=1)
+    return "sync-review"
+
+
+def sync_advanced_open(a, goal_y=369):
+    sync_open(a)
+    a.click(305, 87)
+    time.sleep(1)
+    a.move(700, 800)
+    a.drag(720, 56, 720, 26)
+    a.drag(1431, 824, 1436, 893)
+    a.click(325, 275)
+    time.sleep(0.6)
+    a.move(330, goal_y - 10)
+    time.sleep(0.4)
+    a.click(262, goal_y)
+    a.click(325, 396)
+    a.type("Thumbs.db, .DS_Store")
+    a.click(70, 490)  # Compare
+    time.sleep(3)
+    a.move(700, 860)
+
+
+@scene
+def sync_advanced(a):
+    sync_advanced_open(a)
+    a.click(219, 325)  # Change settings
+    a.move(600, 880)
+    return "sync-advanced"
+
+
+@scene
+def sync_conflict(a):
+    sync_advanced_open(a)
+    a.click(259, 387)  # Conflicts tab
+    time.sleep(0.8)
+    a.click(720, 501)
+    time.sleep(0.8)
+    a.move(1000, 520)
+    return "sync-conflict"
+
+
+@scene
+def sync_tree(a):
+    sync_advanced_open(a, goal_y=340)
+    a.click(1397, 743)  # expand the list
+    time.sleep(1.5)
+    a.click(215, 162)  # Changes tab
+    time.sleep(0.8)
+    a.click(95, 241)  # fold 2026 Iceland
+    time.sleep(0.6)
+    a.click(720, 337)  # Old phone folder actions
+    time.sleep(0.8)
+    a.move(1000, 360)
+    return "sync-tree"
+
+
+@scene
+def sync_activity(a):
+    # needs tools/demo_sftp_server.py on :2222 and ~800 temporary files in Photos/Camera roll 2024
+    a.go(f"{H}/Photos")
+    a.click(1421, 888)  # open the Activity panel from the status bar
+    time.sleep(1)
+    a.move(700, 500)
+    sync_open(a, right="sftp://demo@127.0.0.1:2222/backups/Photos")
+    sync_next(a)
+    a.click(700, 360)
+    sync_next(a, 4)
+    a.click(700, 434)  # keep in sync
+    a.move(700, 700)
+    time.sleep(0.5)
+    sync_next(a)
+    time.sleep(2)
+    a.click(760, 416)
+    a.type("demo")
+    a.click(616, 679)  # Connect
+    time.sleep(2.5)
+    a.move(700, 500)
+    a.click(651, 573)  # Trust and continue
+    time.sleep(4)
+    a.move(700, 640)
+    a.click(266, 723)
+    a.key("ctrl+a")
+    a.type("Photos to server")
+    a.click(700, 640)
+    a.click(1323, 800)  # Start and keep in sync
+    a.click(1377, 61)  # minimize (the window sits 36 px lower once it runs)
+    time.sleep(0.4)
+    a.move(900, 500)
+    return "sync-activity"
+
+
+def accent(a, x, name):
+    a.go(f"{H}/Projects/api-server/src")
+    a.key("ctrl+shift+e")
+    a.go(H)
+    a.key("ctrl+comma", wait=1.5)
+    a.click(355, 270)
+    a.click(x, 389)
+    a.move(900, 650)
+    time.sleep(0.5)
+    return name
+
+
+@scene
+def accent_purple(a):
+    return accent(a, 786, "accent-purple")
+
+
+@scene
+def accent_orange(a):
+    return accent(a, 678, "accent-orange")
+
+
+@scene
+def accent_green(a):
+    return accent(a, 642, "accent-green")
+
+
+def run(names, themes):
+    for theme in themes:
+        for n in names:
+            a = App(theme)
+            if n in SEEDS:
+                SEEDS[n]()
+            a.start()
+            try:
+                out = SCENES[n](a)
+                a.shot(out, None if n.startswith("accent") else theme)
+                print("saved", out, theme)
+            finally:
+                a.stop()
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    themes = ["dark", "light"]
+    if "--theme" in args:
+        i = args.index("--theme")
+        themes = [args[i + 1]]
+        del args[i:i + 2]
+    if any(n.startswith("accent") for n in args):
+        themes = ["light"]
+    run(args or list(SCENES), themes)
