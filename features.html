@@ -108,7 +108,7 @@
               <h3><a class="self" href="#edit">Edit where you were reading</a></h3>
               <p>Line numbers, syntax colouring for Rust, Python, JavaScript and TypeScript, C and C++, Go, Java, PHP, SQL, shell, HTML/CSS, XML, Markdown, JSON, YAML and TOML, find and replace with regular expressions, Go to Line (Ctrl+G), undo and redo, auto-indent, Ctrl+/ to comment lines and Alt+Up/Down to move them.</p>
               <p>Fold code with the arrows next to the line numbers or Ctrl+Shift+[ and ], and brackets are coloured by depth, with an unmatched one in red. An accent-coloured frame and an &ldquo;Editing&rdquo; badge show that you are editing, not viewing.</p>
-              <p>Files up to 1 GB open and scroll smoothly, files on SFTP and network shares work like local ones, and the encoding and line endings are kept when you save.</p>
+              <p>Files up to 1 GB open and scroll smoothly, files on SFTP and network shares work like local ones, and the encoding and line endings are kept when you save. Esc returns to the preview (it closes the find bar first, and asks about unsaved changes). New in 0.4.4.</p>
             </div>
             <figure class="shot">
               <picture>
@@ -143,6 +143,11 @@
       <div class="wrap">
         <h2><a class="self" href="#previews">Previews, Git and terminals</a></h2>
         <p class="sub">Modified files, documents, PDFs, tables, images and logs open in a Preview pane next to the listing, and a terminal is one split away.</p>
+        <div class="grid more-cards">
+          <div class="card" id="git-pane"><h3><a class="self" href="#git-pane">A Git pane for commits</a></h3><p>View ▸ Git (Ctrl+Shift+G) groups your changes as Staged, Changes and Unversioned Files, with checkboxes per file or folder, Stage, Unstage and Roll Back, a commit message box, Commit and Commit and Push, and an Amend option that warns when the last commit was already pushed. A selected row shows its diff in the Preview. It runs your own <code>git</code>, so hooks, signing and credentials work as in a terminal. New in 0.4.4.</p></div>
+          <div class="card" id="console"><h3><a class="self" href="#console">A Console that shows what the app did</a></h3><p>The terminal icon in the status bar (or Ctrl+Shift+J) logs every file copied, moved, replaced, skipped, trashed or deleted, folder syncs, Git commands and SFTP connections down to the SSH handshake. Filter by source, level or text, copy or save the log. Passwords never appear in it. New in 0.4.4.</p></div>
+          <div class="card" id="paste-path"><h3><a class="self" href="#paste-path">Paste a path to jump there</a></h3><p>Paste the path of a file into the location bar to open its folder with that file selected. Quotes and <code>file://</code> are ignored. New in 0.4.4.</p></div>
+        </div>
         <div class="showcase">
           <div class="feature" id="git-diff">
             <div class="text">
