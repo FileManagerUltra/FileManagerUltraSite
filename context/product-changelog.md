@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-07
+
+### Added
+
+- The Switcher (Ctrl+Shift+Tab): press a letter to open a new pane of that type beside the one you are in (T for a terminal, G for Git, F for files…), even when one is already open, so a second terminal is two keystrokes away. Its right column lists your workspaces: press a number to switch to one, or W to add one. The arrow keys, Enter and the mouse work too.
+- Panes → New Pane opens a pane of a chosen type beside the focused one.
+- Git pane: switch branches. Click the branch name to search your recent, local and remote branches and switch to one; type a new name to create a branch. Uncommitted changes that fit the other branch come along. If they would be overwritten, the pane names the files and offers to stash them, switch, and put them back; nothing is ever discarded. Files that conflict when your changes come back are listed under a new Conflicts group (and your changes are kept in the stash too) until you resolve and stage them.
+- Git pane: while a commit or push runs, you see what is running, for how long, and the latest line git or a hook (tests, linters, signing) printed; everything it prints appears live in the Console. A Cancel button stops it, including anything the hooks started.
+- Diff: pictures (PNG, JPEG, WebP, GIF, SVG and more) are compared visually: side by side, with a swipe divider, or as a map of changed pixels. SVGs can switch to the text diff of their source.
+- Diff: picture comparison can show a transparency checkerboard behind the pictures, toggled from the mode bar; side by side now draws both pictures at the same zoom.
+- Git pane: an Ignored group (folded until you open it) lists the files git ignores, each with the rule that ignores it and where that rule is. Staging an ignored file first explains which rule ignores it and why such files are usually left out, and lets you stage it anyway.
+- Terminal: double-click selects a word, triple-click (or double-clicking the selected word again) selects the line. Ctrl+C copies when text is selected; pressing it again, or with nothing selected, sends the interrupt.
+
+### Changed
+
+- Ctrl+Shift+Tab now opens the Switcher instead of going to the previous workspace tab. While you hold Ctrl after Ctrl+Tab, Shift+Tab still steps back; with the left-to-right tab order, Workspace → Previous goes left.
+- Diff: photos up to 64 megapixels (and files up to 64 MiB) can be compared; the pixel difference is only worked out when you open the Difference mode, so side by side opens fast.
+- In the Git pane a long branch name is shortened instead of pushing the buttons out of view; hover it to see the full name, right-click → Copy branch name to copy it.
+- Clicking the folder you are already in, in the tree, now puts the cursor on the folder itself, so the Preview shows the folder instead of a file that was selected in it.
+- The Git pane now lists every file inside unversioned folders instead of a single folder row, and each status scan of the tree is logged in the Console's technical details.
+
+### Fixed
+
+- Editor: a mouse selection now starts at the character where you pressed the button, so the first letter is no longer left out (for example at the start of a line).
+- Editor: dragging a selection to or past the top or bottom of the editor scrolls it, faster the further out you go, and keeps scrolling while you hold the mouse still.
+- Editor: a selection keeps following the mouse after you drag it outside the window and back in.
+- Files ignored by your personal git ignore file (such as `~/.config/git/ignore`) now show as ignored in the file list and the Git pane, as they do for git itself, instead of as new files that git then refused to stage.
+- Editor: scrolling all the way down stops with the last line at the bottom of the view, instead of scrolling on until it is alone at the top.
+- Preview: a selection no longer disappears when you drag it past the edge and the place where it started scrolls out of view (text, code, Markdown and log previews).
+- A text selection stays inside the area where you started it: dragging past the top of the preview no longer selects the location bars and pane headers.
+- A file open in the editor now reloads when the Git pane rolls it back (or a branch switch changes it), also when it sits in a folder no pane is showing.
+
 ## [0.4.4] - 2026-12-04
 
 ### Added
@@ -466,7 +498,8 @@ First public release (beta).
 
 - macOS install notes: clear the quarantine flag on the downloaded `.dmg` (`xattr -d com.apple.quarantine`), as the app is not yet signed or notarized.
 
-[Unreleased]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.5...HEAD
+[0.4.5]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.0...v0.4.2

@@ -147,6 +147,10 @@
           <div class="card" id="git-pane"><h3><a class="self" href="#git-pane">A Git pane for commits</a></h3><p>View ▸ Git (Ctrl+Shift+G) groups your changes as Staged, Changes and Unversioned Files, with checkboxes per file or folder, Stage, Unstage and Roll Back, a commit message box, Commit and Commit and Push, and an Amend option that warns when the last commit was already pushed. A selected row shows its diff in the Preview. It runs your own <code>git</code>, so hooks, signing and credentials work as in a terminal. New in 0.4.4.</p></div>
           <div class="card" id="console"><h3><a class="self" href="#console">A Console that shows what the app did</a></h3><p>The terminal icon in the status bar (or Ctrl+Shift+J) logs every file copied, moved, replaced, skipped, trashed or deleted, folder syncs, Git commands and SFTP connections down to the SSH handshake. Filter by source, level or text, copy or save the log. Passwords never appear in it. New in 0.4.4.</p></div>
           <div class="card" id="paste-path"><h3><a class="self" href="#paste-path">Paste a path to jump there</a></h3><p>Paste the path of a file into the location bar to open its folder with that file selected. Quotes and <code>file://</code> are ignored. New in 0.4.4.</p></div>
+          <div class="card" id="switcher"><h3><a class="self" href="#switcher">The Switcher: a new pane in two keys</a></h3><p>Ctrl+Shift+Tab opens the Switcher. Press a letter to open a pane of that type beside the one you are in (T for a terminal, G for Git, F for files&hellip;), even when one is already open, or a number to switch to a workspace (W adds one). The arrow keys, Enter and the mouse work too, and Panes ▸ New Pane does the same from the menu. New in 0.4.5.</p></div>
+          <div class="card" id="git-branches"><h3><a class="self" href="#git-branches">Switch branches in the Git pane</a></h3><p>Click the branch name to search recent, local and remote branches, or type a new name to create one. Changes that would be overwritten are named, and the pane offers to stash them, switch and put them back; nothing is ever discarded, and conflicts get their own group until you resolve them. New in 0.4.5.</p></div>
+          <div class="card" id="git-progress"><h3><a class="self" href="#git-progress">Watch commits and hooks run</a></h3><p>While a commit or push runs, the Git pane shows what is running, for how long, and the latest line git or a hook (tests, linters, signing) printed; the Console gets all of it live. Cancel stops it, including anything the hooks started. New in 0.4.5.</p></div>
+          <div class="card" id="git-ignored"><h3><a class="self" href="#git-ignored">See why a file is ignored</a></h3><p>A folded Ignored group lists the files git ignores, each with the rule and the file it comes from. Staging one first explains that rule, and lets you stage it anyway. Your personal ignore file now counts too. New in 0.4.5.</p></div>
         </div>
         <div class="showcase">
           <div class="feature" id="git-diff">
@@ -154,6 +158,7 @@
               <h3><a class="self" href="#git-diff">Git diff in the Preview pane</a></h3>
               <p>Modified files open as a side-by-side diff against HEAD or any branch or tag, with word highlights and F7 / Shift+F7 to jump between changes.</p>
               <p>Comparing two files works the same way: swap the sides so the newer file sits on the right, and save the diff as a .patch file. New in 0.4.3.</p>
+              <p>Pictures (PNG, JPEG, WebP, GIF, SVG and more) are compared visually: side by side at the same zoom, with a swipe divider, or as a map of changed pixels, over a transparency checkerboard if you like, for photos up to 64 megapixels. SVGs can switch to the text diff of their source. New in 0.4.5.</p>
               <p>Status letters and tinted names show what changed in the listing and the tree.</p>
             </div>
             <figure class="shot">
@@ -235,6 +240,7 @@
             <div class="text">
               <h3><a class="self" href="#terminals">Terminals are just panes</a></h3>
               <p>Put a terminal beside your files. Hold Shift for local selection and scrolling when an application captures the mouse.</p>
+              <p>Double-click selects a word and triple-click a line. Ctrl+C copies when text is selected; press it again, or with nothing selected, to send the interrupt. New in 0.4.5.</p>
               <p>Each terminal has its own zoom (Ctrl+Shift+= / Ctrl+Shift+- / Ctrl+Shift+0, or Ctrl and the mouse wheel), and so does every Files, Network, SFTP, Trash and Media pane, from the zoom button in its header. The zoom is saved with the workspace, and terminals in a saved workspace reopen in the folder they were in.</p>
             </div>
             <figure class="shot">

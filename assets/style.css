@@ -127,6 +127,7 @@ section.alt .card { background: var(--bg); }
 
 .showcase { display: grid; gap: 3rem; }
 .more-cards { margin-top: 3rem; }
+.more-cards + .showcase { margin-top: 3rem; }
 .feature { display: grid; gap: 1.5rem; align-items: center; grid-template-columns: 1fr 1.6fr; }
 .feature:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
 .feature:nth-child(even) .text { order: 2; }
