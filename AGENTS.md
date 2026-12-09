@@ -38,6 +38,7 @@ context/              product docs copied from the app repo (read-only reference
 With every app release, one "Site for release X.Y.Z" commit updates:
 
 - [ ] The version: `install.html#status` ("latest release"), `softwareVersion` in the JSON-LD of `index.html`, the download line near the end of `sync.html`, and "latest release" in rule 5 above.
+- [ ] `download.html`: the version and release date at the top, and the four direct download links (`releases/download/vX.Y.Z/<file>`, file names include the version) with their file names and sizes (`gh release view vX.Y.Z --json assets`). Check that each link answers 302.
 - [ ] The "New in X.Y.Z" pill in the `index.html` hero (`<a class="badge new">`): the release's headline feature, linking to its card or section id on `features.html` or `sync.html`.
 - [ ] Features: cards or sections for what shipped, each saying "New in X.Y.Z"; drop the `Next release` tag from features that shipped.
 - [ ] `roadmap.html`, as described below.

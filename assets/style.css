@@ -252,3 +252,8 @@ a.self:hover { text-decoration: underline; text-decoration-color: var(--border);
   .feature[id], .card[id] { scroll-margin-top: 1rem; }
   .feature:target, .card:target { outline-offset: .35rem; }
 }
+
+/* Download page: a direct download button with its file name and size */
+.card .get { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; margin: .7rem 0 .9rem; }
+.card .get .file { display: flex; flex-direction: column; gap: .15rem; color: var(--muted); font-size: .85rem; }
+.card .get .file code { font-size: .78rem; overflow-wrap: anywhere; }
