@@ -12,6 +12,7 @@ A cross-platform (Linux, macOS, Windows) multi-pane file manager written in Rust
 index.html            landing page: hero, demo video, feature cards, Media teaser, download
 features.html         screenshot sections: previews & Git, Media, terminal & AI, SFTP/SMB, themes
 sync.html             Synchronize Folders: guided setup, modes, review, keep in sync, safety, FAQ
+download.html         which file to pick, code signing policy (SignPath), privacy policy
 install.html          per-OS install, ffmpeg for video, project status
 roadmap.html          planned work: next release, now, next, later
 assets/               shared CSS/JS/images (no build step, no JS framework, relative URLs only)
@@ -59,14 +60,14 @@ Bugs or rough edges in the app that you notice while capturing media or checking
 
 ## Before you finish
 
-Open `index.html`, `features.html`, `sync.html`, `install.html` and `roadmap.html` locally, check dark and light, narrow (360 px) and wide widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
+Open `index.html`, `features.html`, `sync.html`, `download.html`, `install.html` and `roadmap.html` locally, check dark and light, narrow (360 px) and wide widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
 
 ## Extra media notes
 
 - `tools/demo_sftp_server.py` (asyncssh, user/password `demo`, port 2222) serves fake data for the SFTP screenshots.
 - The demo video (`assets/video/demo.{mp4,webm}`, `poster.webp`, `demo.vtt`) is a scripted xdotool + `ffmpeg -f x11grab` capture of the real app (workspaces: build Code/Ops/Media layouts, save each via Workspace ▸ Save Workspace, restart the app, then record Workspace ▸ Open saved); keep it at 1280 px wide and around 1–2 MB. Put `PS1='demo $ '` in the demo HOME's `.bashrc` and `.bash_profile` so terminals do not leak the real user and host.
 - Keep the demo home at `/dev/shm/home`: the folder tree shows the siblings of every ancestor, and `/tmp` is full of real user/session names. `/dev/shm` is empty and its siblings are device nodes.
-- The header, nav and footer are repeated in each HTML page (no templates); change all five pages together. `index.html` has a tiny inline script that forwards old one-page anchors (`#install`, `#screenshots`, …) to the new pages.
+- The header, nav and footer are repeated in each HTML page (no templates); change all six pages together. `index.html` has a tiny inline script that forwards old one-page anchors (`#install`, `#screenshots`, …) to the new pages.
 - Screenshot `<picture>` sources intentionally alternate: most match the page theme, every other one shows the opposite theme so readers see both (this is stated in the Features intro).
 - Capture gotchas: there is no window manager, so call `xdotool windowfocus --sync <win>` before typing; egui repaints only on input, so nudge the pointer before each capture; resizing the window afterwards leaves a stale GL surface, so set `[window_geometry] size = [1440.0, 900.0]` in `$XDG_CONFIG_HOME/filemanagerultra/prefs.toml` before launch (and `check_updates = false`). Set the theme with `theme = "dark"` there, or toggle Ctrl+Shift+T and then nudge the pointer.
 - Media scenes: seed `$XDG_CONFIG_HOME/filemanagerultra/media-queue.json` (mode 600; `paths`, `index`, `position`, `groups` for playlist folders, `items` for audiobook positions) instead of building the playlist by hand. Give the app a private `XDG_RUNTIME_DIR` and a `~/.asoundrc` with `pcm.!default { type null }` so demo audio never reaches real speakers; the null sink drains faster than real time, so pause right after Play. Stop only the instance you started (track its PID), never `pkill` by name: the user may be running the app.
