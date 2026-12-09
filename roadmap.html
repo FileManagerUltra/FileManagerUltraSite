@@ -40,8 +40,9 @@
       <div class="wrap">
         <h1>Roadmap</h1>
         <p class="sub">Where FileManagerUltra is heading. These are plans, not promises: order and scope can change, and there are no dates. Ideas and bug reports are welcome as <a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">GitHub issues</a>.</p>
-        <p class="updated">Last updated <time datetime="2026-12-07">7 December 2026</time>, after release 0.4.5.</p>
+        <p class="updated">Last updated <time datetime="2026-12-09">9 December 2026</time>, after release 0.4.6.</p>
         <nav class="subnav" aria-label="On this page">
+          <a href="#next-release">Next release</a>
           <a href="#now">Now</a>
           <a href="#next">Next</a>
           <a href="#later">Later</a>
@@ -50,20 +51,34 @@
     </section>
 
 
-    <section id="now">
+    <section id="next-release">
       <div class="wrap">
-        <h2>Now: RTF documents, then disk images and Docker</h2>
-        <p class="sub">0.4.0 brought <a href="features.html#archives">archives that open like folders</a> and a <a href="features.html#editor">built-in text editor</a>; 0.4.2 gave the app a <a href="features.html#accents">new look</a>; 0.4.4 added a <a href="features.html#git-pane">Git pane</a> and a <a href="features.html#console">Console</a>; 0.4.5 added <a href="features.html#git-branches">branch switching</a> and the <a href="features.html#switcher">Switcher</a>. Next up is reading RTF documents in the Preview pane, then more things that open like folders.</p>
+        <h2>Ready for the next release <span class="tag">Next release</span></h2>
+        <p class="sub">Already done on <code>main</code> and waiting for the next release. The <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">changelog</a> has the full list.</p>
         <div class="grid">
-          <div class="card"><h3>RTF previews</h3><p>Rich Text Format documents shown like Markdown in the Preview pane, with their tables, pictures and accented letters from older code pages.</p></div>
+          <div class="card"><h3>List, Regular and Details views</h3><p>Files panes get three views: List (names in columns you scroll sideways), Regular (as before) and Details. Switch with View ▸ View mode or Ctrl+F1, Ctrl+F2 and Ctrl+F3; each pane keeps its own view, also in saved workspaces.</p></div>
+          <div class="card"><h3>Over 50 columns in Details</h3><p>Times, permissions, owner and attributes, image size, photo details (camera, lens, exposure, GPS), music tags and PDF info. Resize, fit and sort by any column; photo, music and PDF details are read in the background.</p></div>
+          <div class="card"><h3>Reopen closed tabs</h3><p>Ctrl+Alt+W, Workspace ▸ Reopen closed or a right-click brings back the last ten workspace tabs you closed, where they were. A bar shows where a dragged tab will land.</p></div>
+          <div class="card"><h3>Chinese, Japanese, Korean and more</h3><p>Text in many more scripts shows in file names and previews when a suitable font is installed, such as Noto Sans CJK, instead of boxes.</p></div>
+          <div class="card"><h3>The Content pane</h3><p>The Preview pane becomes the Content pane. Its header says what it is doing (Editing, Read-only, Compare, Live log&hellip;), and other pane headers name what they hold: a terminal its folder, Git its repository, Media the current track.</p></div>
+          <div class="card"><h3>Safer drag and edit</h3><p>Files dragged into another application are copied unless you hold Shift. Files you may not change open in the editor as Read-only, and F4 keeps your place when switching between preview and editor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="now" class="alt">
+      <div class="wrap">
+        <h2>Now: disk images and Docker</h2>
+        <p class="sub">0.4.0 brought <a href="features.html#archives">archives that open like folders</a> and a <a href="features.html#editor">built-in text editor</a>; 0.4.2 gave the app a <a href="features.html#accents">new look</a>; 0.4.4 added a <a href="features.html#git-pane">Git pane</a> and a <a href="features.html#console">Console</a>; 0.4.5 added <a href="features.html#git-branches">branch switching</a> and the <a href="features.html#switcher">Switcher</a>; 0.4.6 added <a href="features.html#rtf">RTF documents</a>. Next up is more things that open like folders.</p>
+        <div class="grid">
           <div class="card"><h3>Windows and macOS checks</h3><p>The last open hands-on checks: a smoke test on macOS and the installed Windows shortcut icon.</p></div>
-          <div class="card"><h3>Signed Windows installers</h3><p>The macOS download is signed and notarized since 0.3.0. Code signing for the Windows installer is prepared, so SmartScreen stops warning on first start. <a href="https://github.com/sponsors/FileManagerUltra">Sponsoring</a> helps pay for signing.</p></div>
+          <div class="card"><h3>Signed Windows installers</h3><p>The macOS download is signed and notarized since 0.3.0. Windows signing through the SignPath Foundation is being set up, so SmartScreen stops warning on first start. See the <a href="download.html#signing">code signing policy</a>.</p></div>
           <div class="card"><h3>Fixes for what you report</h3><p>Bugs reported by early users come first. <a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a>.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="next" class="alt">
+    <section id="next">
       <div class="wrap">
         <h2>Next</h2>
         <p class="sub">The features planned after that.</p>
@@ -78,7 +93,7 @@
       </div>
     </section>
 
-    <section id="later">
+    <section id="later" class="alt">
       <div class="wrap">
         <h2>Later</h2>
         <p class="sub">Wanted, but not scheduled yet.</p>
@@ -91,7 +106,7 @@
       </div>
     </section>
 
-    <section id="principles" class="alt">
+    <section id="principles">
       <div class="wrap">
         <h2>What stays the same</h2>
         <div class="grid">
