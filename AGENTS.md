@@ -33,6 +33,17 @@ context/              product docs copied from the app repo (read-only reference
 6. Product name comes from the app's brand (`FileManagerUltra`); keep it in one place in templates where practical.
 7. Never commit large raw recordings; commit only the final optimised video/screenshots.
 
+## Release checklist
+
+With every app release, one "Site for release X.Y.Z" commit updates:
+
+- [ ] The version: `install.html#status` ("latest release"), `softwareVersion` in the JSON-LD of `index.html`, the download line near the end of `sync.html`, and "latest release" in rule 5 above.
+- [ ] The "New in X.Y.Z" pill in the `index.html` hero (`<a class="badge new">`): the release's headline feature, linking to its card or section id on `features.html` or `sync.html`.
+- [ ] Features: cards or sections for what shipped, each saying "New in X.Y.Z"; drop the `Next release` tag from features that shipped.
+- [ ] `roadmap.html`, as described below.
+- [ ] The `<lastmod>` dates in `sitemap.xml`.
+- [ ] The `context/` snapshots, copied from the release tag (`CHANGELOG.md`, `README.md`, `ROADMAP.md`, `docs/install.md`).
+
 ## Keeping the roadmap current
 
 `roadmap.html` is the public roadmap. Its sources are the app's `ROADMAP.md` (snapshot in `context/product-roadmap.md`), `docs/roadmap.md` ("Current focus") and the `[Unreleased]` section of `CHANGELOG.md`. The app's `ROADMAP.md` can lag behind, so check it against the changelog: drop anything that has shipped, and don't add plans that appear in none of those files.
