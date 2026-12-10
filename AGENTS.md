@@ -12,7 +12,7 @@ A cross-platform (Linux, macOS, Windows) multi-pane file manager written in Rust
 index.html            landing page: hero, demo video, feature cards, Media teaser, download
 features.html         screenshot sections: previews & Git, Media, terminal & AI, SFTP/SMB, themes
 sync.html             Synchronize Folders: guided setup, modes, review, keep in sync, safety, FAQ
-download.html         which file to pick, code signing policy (SignPath), privacy policy
+download.html         which file to pick and how each installer is signed
 install.html          per-OS install, ffmpeg for video, project status
 roadmap.html          planned work: next release, now, next, later
 assets/               shared CSS/JS/images (no build step, no JS framework, relative URLs only)

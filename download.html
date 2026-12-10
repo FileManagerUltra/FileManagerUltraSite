@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download – FileManagerUltra</title>
-  <meta name="description" content="Download FileManagerUltra for Windows, macOS or Linux. Which file to pick, how the installers are built and signed, the code signing policy and the privacy policy.">
+  <meta name="description" content="Download FileManagerUltra for Windows, macOS or Linux. Which file to pick and how the installers are built and signed.">
   <link rel="canonical" href="https://filemanagerultra.com/download.html">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -46,7 +46,7 @@
             <h2 class="card-title"><a class="self" href="#windows">Windows (x64)</a></h2>
             <div class="get"><a class="btn" href="https://github.com/FileManagerUltra/FileManagerUltra/releases/download/v0.4.6/filemanagerultra_0.4.6_x64-setup.exe">Download installer</a><span class="file"><code>filemanagerultra_0.4.6_x64-setup.exe</code><span class="size">28.9 MB</span></span></div>
             <p>Adds a Start menu entry and an uninstaller.</p>
-            <p>Windows signing is being set up through the SignPath Foundation (see the <a href="#signing">code signing policy</a> below). Until a release is signed, SmartScreen warns on first start: choose <strong>More info → Run anyway</strong>.</p>
+            <p>The installer is not code-signed, so SmartScreen warns on first start: choose <strong>More info → Run anyway</strong>.</p>
           </div>
           <div class="card" id="macos">
             <h2 class="card-title"><a class="self" href="#macos">macOS (Apple silicon)</a></h2>
@@ -69,60 +69,12 @@
         <p class="note">What the program does is described on the <a href="features.html">features</a> and <a href="sync.html">sync</a> pages and in the <a href="https://github.com/FileManagerUltra/FileManagerUltra#readme">README</a>.</p>
       </div>
     </section>
-
-    <section id="signing" class="alt">
-      <div class="wrap">
-        <h2><a class="self" href="#signing">Code signing policy</a></h2>
-        <p class="sub">Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
-        <div class="platforms">
-          <div class="card">
-            <h3>What is signed</h3>
-            <p>Only files built from this project's source code by its own release workflow are signed: the Windows installer (<code>*-setup.exe</code>) attached to each <a href="https://github.com/FileManagerUltra/FileManagerUltra/releases">GitHub release</a>, and the <code>filemanagerultra.exe</code> program it installs.</p>
-            <p>Builds run on GitHub-hosted runners, using <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/.github/workflows/release.yml">the release workflow</a>, and start when a version tag is pushed. Nothing built on a developer's own computer is signed. Third-party open-source components are signed only as part of these builds, and are listed in <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>. No proprietary or closed-source components are included.</p>
-          </div>
-          <div class="card" id="team">
-            <h3>Team roles</h3>
-            <ul>
-              <li><strong>Committers and reviewers:</strong> people with write access to the <a href="https://github.com/FileManagerUltra/FileManagerUltra">repository</a>.</li>
-              <li><strong>Approvers:</strong> <a href="https://github.com/orgs/FileManagerUltra/people?query=role%3Aowner">owners</a> of the FileManagerUltra GitHub organization.</li>
-            </ul>
-            <p>The project currently has one maintainer, Remko Silvis (<a href="https://github.com/CyberSecutor">@CyberSecutor</a>), who holds all three roles. Changes from other contributors are never merged without review, and each signing request is approved by hand, only for a build started by a release tag. Everyone with one of these roles uses multi-factor authentication for GitHub and SignPath.</p>
-          </div>
-        </div>
-        <p class="note">The full policy, kept with the source code: <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/docs/code-signing-policy.md">docs/code-signing-policy.md</a>.</p>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="wrap">
-        <h2><a class="self" href="#privacy">Privacy policy</a></h2>
-        <p class="sub">This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it, with the one exception listed first below. It has no telemetry, analytics or crash reporting.</p>
-        <div class="grid">
-          <div class="card">
-            <h3>Update check (on by default)</h3>
-            <p>At startup the program asks GitHub (<code>api.github.com</code>) for the latest release of this project. The request contains only the program's name and version; as with any web request, GitHub can see your IP address. Nothing is downloaded or installed: if a newer version exists, the program shows a link. Turn it off under File ▸ Preferences ▸ Check for updates at startup.</p>
-          </div>
-          <div class="card">
-            <h3>Connections you make</h3>
-            <p>The program contacts SMB and SFTP servers only when you open or connect to them. Links you click open in your web browser.</p>
-          </div>
-          <div class="card">
-            <h3>Network browsing</h3>
-            <p>Opening the Network location looks for file servers on your local network (mDNS and WS-Discovery). These messages stay on your local network.</p>
-          </div>
-          <div class="card">
-            <h3>Remote images in Markdown</h3>
-            <p>Off by default. When you turn them on (File ▸ Preferences ▸ Load remote images in Markdown), opening a Markdown file loads the images it links to from their web servers.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <span>FileManagerUltra is open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE">Apache License 2.0</a>.</span>
-      <span><a href="download.html#signing">Code signing policy</a> · <a href="download.html#privacy">Privacy policy</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltra">App repository</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltraSite">Site repository</a></span>
+      <span><a href="https://github.com/FileManagerUltra/FileManagerUltra">App repository</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltraSite">Site repository</a></span>
     </div>
   </footer>
 </body>
