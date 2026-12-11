@@ -83,13 +83,33 @@
         <figure class="shot">
           <picture>
             <source srcset="assets/screens/hero-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/hero-light.webp" width="1440" height="900" alt="FileManagerUltra with two file panes stacked on the left, Downloads above Documents, and a rendered Markdown trip plan in a Preview pane on the right.">
+            <img src="assets/screens/hero-light.webp" width="1440" height="900" alt="FileManagerUltra with two file panes stacked on the left, Downloads above Documents, and a rendered Markdown trip plan in a Content pane on the right.">
           </picture>
         </figure>
       </div>
     </section>
 
-    <section id="archives-teaser" class="alt">
+    <section id="views-teaser" class="alt">
+      <div class="wrap">
+        <div class="feature">
+          <div class="text">
+            <p class="eyebrow">Views and Properties <span class="tag">Next release</span></p>
+            <h2><a class="self" href="#views-teaser">See more of your files at once</a></h2>
+            <p>Files panes get three views: List puts many names side by side, Regular stays as you know it, and Details shows the columns you pick from over 50: times, permissions and owner, image size, the camera, lens and exposure of a photo, the artist, album and duration of a song, or the pages and author of a PDF.</p>
+            <p>Properties explains in plain words what you can do with an item and why something is not allowed, and changes its permissions, owner and group, locally, on SFTP servers and on Windows.</p>
+            <p><a href="features.html#views">More about views and Properties</a></p>
+          </div>
+          <figure class="shot">
+            <picture>
+              <source srcset="assets/screens/details-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes in Details view. Above, the Pictures folder with the columns Size, Date taken, Dimensions, Camera model, Lens, Exposure time, F-number and ISO, for example glacier.jpg: 1280 × 853, Kestrel K9, Kestrel 70-200mm F4, 1/250 s. Below, the album Tidal Hours with Artist, Album, Track, Year, Genre, Duration and Bitrate for each song.">
+            </picture>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="archives-teaser">
       <div class="wrap">
         <div class="feature">
           <div class="text">
@@ -102,34 +122,34 @@
           <figure class="shot">
             <picture>
               <source srcset="assets/screens/archive-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane inside archive-2025.zip in the Documents folder: the archive appears in the folder tree as a folder with Letters, Photos and Receipts below it, all in the archive colour. The Preview pane beside it renders Year in review.md from inside the zip, with a highlights list and a spending table.">
+              <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane inside archive-2025.zip in the Documents folder: the archive appears in the folder tree as a folder with Letters, Photos and Receipts below it, all in the archive colour. The Content pane beside it renders Year in review.md from inside the zip, with a highlights list and a spending table.">
             </picture>
           </figure>
         </div>
       </div>
     </section>
 
-    <section id="editor-teaser">
+    <section id="editor-teaser" class="alt">
       <div class="wrap">
         <div class="feature">
           <div class="text">
             <p class="eyebrow">New in 0.4.0</p>
-            <h2><a class="self" href="#editor-teaser">Edit text right in the Preview pane</a></h2>
+            <h2><a class="self" href="#editor-teaser">Edit text right in the Content pane</a></h2>
             <p>Press F4 or double-click a text file and the preview becomes an editor: syntax colouring for many languages, find and replace with regular expressions, code folding, bracket colours, and smooth scrolling in files up to 1 GB, local or remote.</p>
-            <p>Edits save when you leave the editor, and a file another program changed is never overwritten without asking. The Live button opens a second Preview pane that renders your Markdown, HTML or SVG as you type.</p>
+            <p>Edits save when you leave the editor, and a file another program changed is never overwritten without asking. The Live button opens a second Content pane that renders your Markdown, HTML or SVG as you type.</p>
             <p><a href="features.html#editor">More about the editor</a></p>
           </div>
           <figure class="shot">
             <picture>
               <source srcset="assets/screens/editor-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/editor-light.webp" width="1440" height="900" loading="lazy" alt="The Preview pane editing routes.rs, framed in the accent colour with an Editing badge: line numbers, Rust syntax colouring, three folded blocks showing four lines each, and the find bar searching for Response with 13 matches highlighted.">
+              <img src="assets/screens/editor-light.webp" width="1440" height="900" loading="lazy" alt="The Content pane editing routes.rs, framed in the accent colour with an Editing badge: line numbers, Rust syntax colouring, three folded blocks showing four lines each, and the find bar searching for Response with 13 matches highlighted.">
             </picture>
           </figure>
         </div>
       </div>
     </section>
 
-    <section id="demo" class="alt">
+    <section id="demo">
       <div class="wrap">
         <h2><a class="self" href="#demo">Watch a 30-second tour</a></h2>
         <p class="sub">Recorded from the real app: separate workspaces for code, logs and media, saved and reopened on demand, plus a Git diff, a terminal agent, Markdown, images and logs.</p>
@@ -144,12 +164,13 @@
       </div>
     </section>
 
-    <section id="features">
+    <section id="features" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#features">Built for people who live in their files</a></h2>
         <p class="sub">Commander-style speed with a modern, native interface.</p>
         <div class="grid">
           <div class="card"><h3>Unlimited split panes</h3><p>Split right or down as often as you like. Each pane has its own file tree, file listing and zoom, and Files panes have Back and Forward (the mouse buttons work too). The Switcher (Ctrl+Shift+Tab) opens a terminal, Git or Files pane beside the current one with a single letter. <a href="features.html#switcher">See the Switcher</a></p></div>
+          <div class="card"><h3>List, Regular and Details <span class="tag">Next release</span></h3><p>Three views per pane, switched with Ctrl+F1, F2 and F3. Details adds the columns you choose from over 50, from permissions and owner to camera, lens, music tags and PDF pages. <a href="features.html#views">See the views</a></p></div>
           <div class="card"><h3>Local, SMB and SFTP</h3><p>Local drives, mounted shares, in-app SMB and SSH/SFTP all behind one virtual filesystem, so every pane feature works across them. <a href="features.html#remote">See remote panes</a></p></div>
           <div class="card"><h3>Archives as folders</h3><p>Zip, tar, 7z, RAR and ISO files open like folders, also remote and nested. Change zip, tar and 7z archives and Save; extract and compress from the right-click menu. <a href="features.html#archives">See archives</a></p></div>
           <div class="card"><h3>Built-in text editor</h3><p>F4 turns the preview into an editor with syntax colouring, find and replace, folding and a live Markdown preview, for local and remote files. <a href="features.html#editor">See the editor</a></p></div>
@@ -171,27 +192,27 @@
       </div>
     </section>
 
-    <section id="pdf-csv" class="alt">
+    <section id="pdf-csv">
       <div class="wrap">
         <div class="feature">
           <div class="text">
             <p class="eyebrow">New in 0.3.1 and 0.3.2</p>
             <h2><a class="self" href="#pdf-csv">Fill in and sign PDFs, sort and filter CSV</a></h2>
-            <p>PDFs open in the Preview pane. Fill &amp; Sign fills in forms and adds a drawn, typed or image signature, or a digital one with your certificate, and saves a filled copy next to the original. Signed PDFs show whether their signatures are still intact.</p>
+            <p>PDFs open in the Content pane. Fill &amp; Sign fills in forms and adds a drawn, typed or image signature, or a digital one with your certificate, and saves a filled copy next to the original. Signed PDFs show whether their signatures are still intact.</p>
             <p>CSV and TSV files open as a table you can sort, filter and search, with a Record panel that shows a whole row at once. Files of several gigabytes stay quick, also over SFTP.</p>
             <p><a href="features.html#pdf">More about PDF and CSV previews</a></p>
           </div>
           <figure class="shot">
             <picture>
               <source srcset="assets/screens/pdf-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/pdf-light.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Preview pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
+              <img src="assets/screens/pdf-light.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Content pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
             </picture>
           </figure>
         </div>
       </div>
     </section>
 
-    <section id="sync-teaser">
+    <section id="sync-teaser" class="alt">
       <div class="wrap">
         <div class="feature">
           <div class="text">
@@ -211,7 +232,7 @@
       </div>
     </section>
 
-    <section id="media-teaser" class="alt">
+    <section id="media-teaser">
       <div class="wrap">
         <div class="feature">
           <div class="text">
@@ -224,14 +245,14 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/media-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane and a Preview pane with an audio player on the left; the Media pane on the right shows the playing track with cover art and a playlist with album and audiobook folders.">
+                <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane and a Content pane with an audio player on the left; the Media pane on the right shows the playing track with cover art and a playlist with album and audiobook folders.">
               </picture>
             </figure>
         </div>
       </div>
     </section>
 
-    <section id="get">
+    <section id="get" class="alt">
       <div class="wrap center">
         <h2><a class="self" href="#get">Try it</a></h2>
         <p class="sub">Installers for Windows, macOS and Linux are attached to each GitHub release; the <a href="download.html">download page</a> says which file to pick. FileManagerUltra is in beta and free under the Apache License 2.0.</p>

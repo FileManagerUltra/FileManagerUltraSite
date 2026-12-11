@@ -19,6 +19,7 @@ BIN = Path(os.environ.get(
     "FM_BIN", "/home/remko/code/FileManagerUltra/target/agent-site/release/filemanagerultra"))
 DISPLAY = os.environ.get("CAP_DISPLAY", ":97")
 SIZE = (1440, 900)
+DEMO_USER = "/tmp/demo_user.so"  # gcc -shared -fPIC -O2 -o /tmp/demo_user.so tools/demo_user.c -ldl
 
 
 def sh(*cmd, **kw):
@@ -34,9 +35,29 @@ def env(extra=None):
              XDG_RUNTIME_DIR=str(HOME / ".run"))
     e.pop("WAYLAND_DISPLAY", None)
     e["WINIT_UNIX_BACKEND"] = "x11"
+    if Path(DEMO_USER).exists():  # owner and group show as "demo" (see demo_user.c)
+        e["LD_PRELOAD"] = " ".join(x for x in (e.get("LD_PRELOAD"), DEMO_USER) if x)
+        e["DEMO_PASSWD"], e["DEMO_GROUP"] = demo_accounts()
     if extra:
         e.update(extra)
     return e
+
+
+def demo_accounts():
+    """Write a demo /etc/passwd and /etc/group (root, system accounts, demo = you)."""
+    uid, gid = os.getuid(), os.getgid()
+    d = HOME / ".run"
+    d.mkdir(mode=0o700, parents=True, exist_ok=True)
+    pw, gr = d / "passwd", d / "group"
+    pw.write_text("root:x:0:0:root:/root:/bin/bash\n"
+                  "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+                  "www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
+                  "backup:x:34:34:backup:/var/backups:/usr/sbin/nologin\n"
+                  f"demo:x:{uid}:{gid}:Demo:{HOME}:/bin/bash\n"
+                  "photos:x:1002:1002:Photo library:/srv/photos:/usr/sbin/nologin\n")
+    gr.write_text("root:x:0:\nadm:x:4:demo\nwww-data:x:33:\nbackup:x:34:\n"
+                  f"users:x:100:demo\ndemo:x:{gid}:\nphotos:x:1002:demo\n")
+    return str(pw), str(gr)
 
 
 def write_prefs(theme="dark", extra=""):
@@ -151,8 +172,14 @@ class App:
         self.key("Return", wait=0.8)
 
     def kind(self, btn_x, name, btn_y=74):
-        """Pick a pane type from the dropdown of the pane whose button is at btn_x."""
-        order = ["Files", "Terminal", "Preview", "SFTP", "Network", "Trash", "Media"]
+        """Pick a pane type from the dropdown of the pane whose button is at btn_x.
+
+        btn_x is where the dropdown sat before 0.5.0; since then the maximize button
+        next to the close button pushes it 40 px to the left.
+        """
+        order = ["Files", "Terminal", "Content", "SFTP", "Network", "Trash", "Media", "Git"]
+        name = {"Preview": "Content"}.get(name, name)
+        btn_x -= 40
         self.click(btn_x, btn_y)
         self.click(btn_x - 9, btn_y + 29 + 26 * order.index(name))
         time.sleep(0.5)

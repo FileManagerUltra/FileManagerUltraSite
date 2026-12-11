@@ -60,11 +60,37 @@ def art(seed, size):
     return img
 
 
+CAMERAS = [  # fictional cameras, for the photo columns of the Details view
+    ("Lumora", "Lumora S5", "Lumora 24-70mm F2.8", [24, 35, 50, 70]),
+    ("Lumora", "Lumora X2 Mini", "Lumora 35mm F1.8", [35]),
+    ("Kestrel Imaging", "Kestrel K9", "Kestrel 70-200mm F4", [70, 135, 200]),
+]
+
+
+def camera_exif(seed, days_ago):
+    """EXIF for a demo photo: camera, lens, date taken and exposure, all made up."""
+    from PIL.TiffImagePlugin import IFDRational as Fraction
+    r = random.Random(seed)
+    make, model, lens, focal = CAMERAS[seed % len(CAMERAS)]
+    taken = time.strftime("%Y:%m:%d %H:%M:%S",
+                          time.localtime(NOW - days_ago * 86400 - r.randint(3600, 30000)))
+    exif = Image.Exif()
+    exif[0x010F], exif[0x0110], exif[0x0132] = make, model, taken
+    ifd = exif.get_ifd(0x8769)
+    ifd[0x9003] = ifd[0x9004] = taken
+    ifd[0x829A] = Fraction(1, r.choice([60, 125, 250, 500, 1000]))  # exposure time
+    ifd[0x829D] = Fraction(r.choice([40, 56, 80]), 10)  # f-number
+    ifd[0x8827] = r.choice([100, 200, 400, 800, 1600])  # ISO
+    ifd[0x920A] = Fraction(r.choice(focal), 1)  # focal length
+    ifd[0xA434] = lens
+    return exif
+
+
 def picture(name, seed, size=(1280, 853), days_ago=1.0):
     img = art(seed, size)
     p = home / "Pictures" / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    img.save(p, quality=88)
+    img.save(p, quality=88, exif=camera_exif(seed, days_ago))
     t = NOW - days_ago * 86400
     os.utime(p, (t, t))
 
@@ -110,7 +136,7 @@ See also [the packing list](packing.md).
 put("Documents/packing.md", "# Packing list\n\n- Rain jacket\n- Wool socks\n- Camera\n", 9)
 put("Documents/budget-2026.csv", "month,income,spend\n" + "\n".join(
     f"{m},{3000 + rng.randint(0, 400)},{2100 + rng.randint(0, 600)}" for m in
-    ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]) + "\n", 20)
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]) + "\n", 20).chmod(0o444)  # read-only: Properties
 put("Documents/notes.txt", "Remember to renew the passport.\nCall the landlord.\n", 12)
 # The old placeholder used these random bytes; drawing them keeps the rest of the home unchanged.
 for _ in range(40000):

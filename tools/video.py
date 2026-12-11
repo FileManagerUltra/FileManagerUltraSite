@@ -63,16 +63,16 @@ def main():
     def open_saved(y, text):
         mark(text)
         a.click(152, 12)
-        a.click(180, 181)
-        a.click(332, y)
+        a.click(180, 207)  # Workspace > Open saved (below Reopen Closed Workspace since 0.5.0)
+        a.click(425, y)
         a.move(700, 450)
         time.sleep(3.5)
 
     try:
         time.sleep(1)
-        open_saved(181, "Code: files, a Git-aware preview and a terminal side by side")
-        open_saved(207, "Ops: a log file with level colouring and filters")
-        open_saved(233, "Media: pictures as thumbnails, ready to select and compare")
+        open_saved(207, "Code: files, a Git-aware preview and a terminal side by side")
+        open_saved(233, "Ops: a log file with level colouring and filters")
+        open_saved(259, "Media: pictures as thumbnails, ready to select and compare")
         mark("Saved workspaces reopen the layout you left")
         a.click(40, 38)
         a.move(700, 450)

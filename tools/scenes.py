@@ -605,6 +605,68 @@ def sync_activity(a):
     return "sync-activity"
 
 
+def column_menu(a, group_y, items, sub_x, dy=0):
+    """Toggle Details columns: open the header menu, hover a group, click items in it.
+
+    The y values are for a pane whose column header is at y 118; dy moves them down.
+    """
+    a.click(1200, 118 + dy, button=3)
+    time.sleep(0.6)
+    a.move(1300, group_y + dy)
+    time.sleep(0.6)
+    a.move(sub_x + 40, group_y + dy)
+    for y in items:
+        a.click(sub_x, y + dy)
+        time.sleep(0.3)
+    a.key("Escape")
+
+
+@scene
+def details(a):
+    a.go(f"{H}/Pictures")
+    a.click(1418, 118)  # view button: Regular -> Details
+    a.move(600, 500)
+    time.sleep(1)
+    a.drag(236, 500, 196, 500)  # narrower folder tree
+    column_menu(a, 135, [187], 1060)  # off: Type
+    column_menu(a, 187, [186, 239, 264], 1059)  # off: Permissions, Owner, Group
+    column_menu(a, 161, [161, 239], 1092)  # off: Modified; on: Date taken
+    column_menu(a, 213, [239], 1151)  # Dimensions
+    column_menu(a, 239, [293, 319, 345, 371, 397], 1080)  # model, lens, exposure, f, ISO
+    a.drag(628, 118, 430, 118)  # narrower Name column, so every column fits
+    a.click(300, 328)  # glacier.jpg
+    a.key("ctrl+shift+o")  # split down: an album with its music tags
+    a.go(f"{H}/Music/Northern Lights Ensemble/Tidal Hours")
+    a.click(1418, 544)  # Details, with the columns of the pane it was split from
+    a.move(600, 800)
+    time.sleep(1)
+    d = 426
+    a.click(1200, 118 + d, button=3)
+    a.click(1300, 329 + d)  # Reset to default columns
+    column_menu(a, 135, [187], 1060, d)  # off: Type
+    column_menu(a, 187, [186, 239, 264], 1059, d)  # off: Permissions, Owner, Group
+    column_menu(a, 161, [161], 1092, d)  # off: Modified
+    # Audio opens upward here: Artist, Album, Track, Year, Genre, Duration, Bitrate
+    column_menu(a, 265, [y - d for y in (431, 457, 509, 561, 587, 613, 639)], 1120, d)
+    a.drag(628, 118 + d, 430, 118 + d)
+    a.click(300, 664)  # 02 Saltwater.mp3
+    a.move(600, 800)
+    time.sleep(1.5)
+    return "details"
+
+
+@scene
+def properties(a):
+    # budget-2026.csv is read-only (0444) in the demo home, so Access explains a "no"
+    a.go(f"{H}/Documents")
+    a.click(330, row(1))
+    a.key("alt+Return", wait=1.5)
+    a.click(720, 651)  # the Permissions line opens the panel beside the window
+    time.sleep(1.2)
+    a.move(1000, 820)
+    return "properties"
+
+
 def accent(a, x, name):
     a.go(f"{H}/Projects/api-server/src")
     a.key("ctrl+shift+e")

@@ -42,6 +42,7 @@
         <h1>Features</h1>
         <p class="sub">Screenshots come straight from the app. Most match the page theme, and a few show the other one, so you see both. The Auto / Light / Dark switch at the top changes the page and its screenshots; click any screenshot to enlarge it.</p>
         <nav class="subnav" aria-label="On this page">
+          <a href="#views">Views &amp; Details</a>
           <a href="#archives">Archives</a>
           <a href="#editor">Editor</a>
           <a href="#previews">Previews &amp; Git</a>
@@ -55,7 +56,53 @@
       </div>
     </section>
 
-    <section id="archives">
+    <section id="views">
+      <div class="wrap">
+        <h2><a class="self" href="#views">List, Regular and Details views</a> <span class="tag">Next release</span></h2>
+        <p class="sub">Every Files pane can show its folder three ways: List (names only, in columns you scroll sideways), Regular, and Details with the columns you choose. Switch with View ▸ View mode, the button at the right of the column header, or Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces.</p>
+        <div class="showcase">
+          <div class="feature" id="details">
+            <div class="text">
+              <h3><a class="self" href="#details">Over 50 columns to choose from</a></h3>
+              <p>Right-click the column header in Details view and pick from times, permissions, owner and attributes, image size, photo details (date taken, camera, lens, exposure, aperture, ISO, GPS), music tags (artist, album, track, duration, bitrate) and PDF info (pages, title, author).</p>
+              <p>Click any column to sort by it, drag its edge to resize it and double-click the edge to fit it. Photo, music and PDF details are read from local files in the background, so the listing never waits for them. Point at a value that does not fit to see it in full, and at the Permissions or Attributes header to see what each letter means.</p>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screens/details-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes in Details view. Above, the Pictures folder with the columns Size, Date taken, Dimensions, Camera model, Lens, Exposure time, F-number and ISO, for example glacier.jpg: 1280 × 853, Kestrel K9, Kestrel 70-200mm F4, 1/250 s. Below, the album Tidal Hours with Artist, Album, Track, Year, Genre, Duration and Bitrate for each song.">
+              </picture>
+            </figure>
+          </div>
+
+          <div class="feature" id="properties">
+            <div class="text">
+              <h3><a class="self" href="#properties">Properties that explain what you can do</a></h3>
+              <p>Properties says in plain words whether you can open an item, change it, delete it and change who has access, each with its own coloured icon, and gives the reason when something is not allowed: the Read-only mark, or the item's permissions or security settings. Network shares (SMB) show the owner, the group and who has access too.</p>
+              <p>Click the Permissions line to open a panel with the permission checkboxes, the owner and the group. On Linux and macOS choose the owner and group from a list; a change only an administrator may make is applied with &ldquo;Apply as administrator&hellip;&rdquo;, after the system asks for your password. SFTP servers offer their own users and groups, and on Windows you can take ownership or give it to Administrators. A folder's change can include everything inside it, and you are warned before you give away your own ownership.</p>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screens/properties-light.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/properties-dark.webp" width="1440" height="900" loading="lazy" alt="Properties of budget-2026.csv. Under Access: Open and read it, Delete it and Change its permissions are ticked, Change it is crossed out as not allowed, with the reason: Its permissions do not allow this for your account. Its owner can change them. Beside the window the Permissions panel shows r--r--r-- 0444 as checkboxes for owner, group and others, and Owner and Group lists set to demo.">
+              </picture>
+            </figure>
+          </div>
+        </div>
+        <div class="grid more-cards">
+          <div class="card" id="list-view"><h3><a class="self" href="#list-view">List view</a></h3><p>Names only, in columns that fill the pane and scroll sideways, so a big folder fits on one screen. Drag a column edge to make all columns wider or narrower for the folder you are in; double-click it to fit the names again.</p></div>
+          <div class="card" id="maximize"><h3><a class="self" href="#maximize">Maximize a pane</a></h3><p>Every pane has a maximize button next to its close button: it shows that pane alone and brings the others back when you click it again (Ctrl+Shift+X does the same). Preferences ▸ Appearance ▸ Pane headers ▸ Minimal hides the header buttons for a calmer look; their shortcuts keep working.</p></div>
+          <div class="card" id="pane-headers"><h3><a class="self" href="#pane-headers">Headers that say what a pane holds</a></h3><p>The Preview pane is now the Content pane. Its header starts with what it is doing (Editing, Read-only, Compare, Live log, Folder, Preview), and other headers name what they hold: a terminal its current folder, the Git pane its repository, the Media pane the current track.</p></div>
+          <div class="card" id="reopen-tabs"><h3><a class="self" href="#reopen-tabs">Reopen a closed tab</a></h3><p>Closed a workspace tab by accident? Ctrl+Alt+W, Workspace ▸ Reopen closed, or a right-click on a tab or the + button brings back the last ten closed tabs where they were. While you drag a tab, a bar shows where it will land.</p></div>
+          <div class="card" id="git-add-ignore"><h3><a class="self" href="#git-add-ignore">Add and Ignore in the Git pane</a></h3><p>Add puts new files under version control without staging them; Ignore adds a file or folder to the nearest <code>.gitignore</code>, creating one in the repository root if needed. A button at the end of each row jumps to it in the Files pane, and a right-click copies its name or path.</p></div>
+          <div class="card" id="terminal-scroll"><h3><a class="self" href="#terminal-scroll">Smoother terminals</a></h3><p>Terminals get a scroll bar when there is history, smooth line-by-line scrolling with the wheel or a touchpad, and adjustable line spacing (100–200&nbsp;%) and scroll speed in Preferences ▸ Terminal. Box and block characters drawn by programs such as mc and btop join without gaps.</p></div>
+          <div class="card" id="scripts"><h3><a class="self" href="#scripts">Chinese, Japanese, Korean and more</a></h3><p>Text in many more scripts shows in file names and previews when a suitable font is installed on your computer, such as Noto Sans CJK, instead of boxes.</p></div>
+          <div class="card" id="safer-edits"><h3><a class="self" href="#safer-edits">Safer drag and edit</a></h3><p>Files you drag into another application are copied there; hold Shift to move them. A file you may not change opens in the editor as Read-only, and F4 keeps your place when you switch between the preview and the editor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="archives" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#archives">Archives that open like folders</a></h2>
         <p class="sub">Zip, tar (gz, bz2, xz, zst), 7z, RAR and ISO files open in any pane like a folder, local or remote, and zip, tar and 7z archives can be changed and saved. New in 0.4.0.</p>
@@ -65,12 +112,12 @@
               <h3><a class="self" href="#browse-archives">Press Enter to look inside</a></h3>
               <p>Enter or a double-click opens a zip, tar, tar.gz, tar.bz2, tar.xz, tar.zst, 7z or ISO file; Backspace leaves it with the cursor on the archive. Preview files inside, copy them out, and open archives inside archives, also on a network share or an SFTP server.</p>
               <p>Archives and everything in them are shown in a shade of your accent colour, and opened archives join the folder tree. Type or paste a path through an archive, such as <code>/home/me/site.zip/www</code>, into the address bar, and bookmarks, tabs and workspaces that point inside an archive open there again after a restart.</p>
-              <p>Selecting an archive with a Preview pane open shows what it holds without opening it: format, compression, number of files, packed and unpacked size, encryption and the top-level entries.</p>
+              <p>Selecting an archive with a Content pane open shows what it holds without opening it: format, compression, number of files, packed and unpacked size, encryption and the top-level entries.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/archive-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane inside archive-2025.zip in the Documents folder: the archive appears in the folder tree as a folder with Letters, Photos and Receipts below it, all in the archive colour. The Preview pane beside it renders Year in review.md from inside the zip, with a highlights list and a spending table.">
+                <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane inside archive-2025.zip in the Documents folder: the archive appears in the folder tree as a folder with Letters, Photos and Receipts below it, all in the archive colour. The Content pane beside it renders Year in review.md from inside the zip, with a highlights list and a spending table.">
               </picture>
             </figure>
           </div>
@@ -99,9 +146,9 @@
       </div>
     </section>
 
-    <section id="editor" class="alt">
+    <section id="editor">
       <div class="wrap">
-        <h2><a class="self" href="#editor">A text editor in the Preview pane</a></h2>
+        <h2><a class="self" href="#editor">A text editor in the Content pane</a></h2>
         <p class="sub">Press F4 or double-click a text file and the preview becomes an editor; F4 again switches back. New in 0.4.0.</p>
         <div class="showcase">
           <div class="feature" id="edit">
@@ -114,15 +161,15 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/editor-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/editor-light.webp" width="1440" height="900" loading="lazy" alt="The Preview pane editing routes.rs, framed in the accent colour with an Editing badge: line numbers, Rust syntax colouring, three folded blocks showing four lines each, and the find bar searching for Response with 13 matches highlighted.">
+                <img src="assets/screens/editor-light.webp" width="1440" height="900" loading="lazy" alt="The Content pane editing routes.rs, framed in the accent colour with an Editing badge: line numbers, Rust syntax colouring, three folded blocks showing four lines each, and the find bar searching for Response with 13 matches highlighted.">
               </picture>
             </figure>
           </div>
           <div class="feature" id="live-preview">
             <div class="text">
               <h3><a class="self" href="#live-preview">Live preview while you type</a></h3>
-              <p>The editor's Live button opens a second Preview pane that shows your unsaved text rendered a moment after you stop typing: Markdown, HTML, SVG, Mermaid diagrams, tables and more, without saving the file.</p>
-              <p>Code in the Preview pane and in the editor uses the same colours, so a file looks the same when you start editing it.</p>
+              <p>The editor's Live button opens a second Content pane that shows your unsaved text rendered a moment after you stop typing: Markdown, HTML, SVG, Mermaid diagrams, tables and more, without saving the file.</p>
+              <p>Code in the Content pane and in the editor uses the same colours, so a file looks the same when you start editing it.</p>
             </div>
             <figure class="shot">
               <picture>
@@ -140,10 +187,10 @@
       </div>
     </section>
 
-    <section id="previews">
+    <section id="previews" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#previews">Previews, Git and terminals</a></h2>
-        <p class="sub">Modified files, documents (Markdown, RTF), PDFs, tables, images and logs open in a Preview pane next to the listing, and a terminal is one split away.</p>
+        <p class="sub">Modified files, documents (Markdown, RTF), PDFs, tables, images and logs open in a Content pane next to the listing, and a terminal is one split away.</p>
         <div class="grid more-cards">
           <div class="card" id="rtf"><h3><a class="self" href="#rtf">RTF documents, formatted</a></h3><p>RTF files preview as documents: headings, bold and italic text, lists, tables laid out as in the document (column widths, merged cells, borders), the first page's letterhead and footer, links and pictures, in any code page. Source shows the RTF itself. Nothing in a document (objects, linked pictures, field codes) is ever opened or fetched. New in 0.4.6.</p></div>
           <div class="card" id="git-renames"><h3><a class="self" href="#git-renames">Moved files stay one row</a></h3><p>A file moved or renamed outside git shows in the Git pane as one renamed row with the path it came from, not a deleted file plus a new one. Stage records the move, Roll Back moves it back, and the diff shows only what changed. New in 0.4.6.</p></div>
@@ -159,7 +206,7 @@
         <div class="showcase">
           <div class="feature" id="git-diff">
             <div class="text">
-              <h3><a class="self" href="#git-diff">Git diff in the Preview pane</a></h3>
+              <h3><a class="self" href="#git-diff">Git diff in the Content pane</a></h3>
               <p>Modified files open as a side-by-side diff against HEAD or any branch or tag, with word highlights and F7 / Shift+F7 to jump between changes.</p>
               <p>Comparing two files works the same way: swap the sides so the newer file sits on the right, and save the diff as a .patch file. New in 0.4.3.</p>
               <p>Pictures (PNG, JPEG, WebP, GIF, SVG and more) are compared visually: side by side at the same zoom, with a swipe divider, or as a map of changed pixels, over a transparency checkerboard if you like, for photos up to 64 megapixels. SVGs can switch to the text diff of their source. New in 0.4.5.</p>
@@ -214,14 +261,14 @@
           <div class="feature" id="pdf">
             <div class="text">
               <h3><a class="self" href="#pdf">PDFs you can fill in and sign</a></h3>
-              <p>PDFs open in the Preview pane with continuous pages, bookmarks, working links, Find and text selection. Fit the width or the page, or show dark pages or high contrast for easier reading; the file itself is not changed.</p>
+              <p>PDFs open in the Content pane with continuous pages, bookmarks, working links, Find and text selection. Fit the width or the page, or show dark pages or high contrast for easier reading; the file itself is not changed.</p>
               <p>Fill &amp; Sign fills in form fields (text, checkboxes, radio buttons and lists) and adds a drawn, typed or image signature, or a digital signature with a <code>.p12</code>/<code>.pfx</code> certificate. Nothing is written until you save: Save copy puts &ldquo;&hellip; (filled).pdf&rdquo; next to the original, or use Save as or Replace. It is not a full PDF editor.</p>
               <p>Signed PDFs show whether each signature is intact, changed after signing or broken, with the signer, time and reason, and explain why a signature is broken. New in 0.3.1.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/pdf-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/pdf-dark.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Preview pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
+                <img src="assets/screens/pdf-dark.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Content pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
               </picture>
             </figure>
           </div>
@@ -258,7 +305,7 @@
       </div>
     </section>
 
-    <section id="media" class="alt">
+    <section id="media">
       <div class="wrap">
         <h2><a class="self" href="#media">Media</a></h2>
         <p class="sub">A music, audiobook and video player that is just another pane. New in 0.2.0; media keys and audio speed arrived in 0.2.1, picture subtitles and hardware video decoding in 0.2.2.</p>
@@ -266,14 +313,14 @@
           <div class="feature" id="playback">
             <div class="text">
               <h3><a class="self" href="#playback">Play from the files you are looking at</a></h3>
-              <p>Drop files or whole folders on the player to play them right away, or on the playlist to add them exactly where the line shows. Play, Play next and Add to queue work from Files and Preview too. Each added folder becomes a playlist folder you can collapse, lock, rename and reorder by drag and drop.</p>
+              <p>Drop files or whole folders on the player to play them right away, or on the playlist to add them exactly where the line shows. Play, Play next and Add to queue work from Files and Content panes too. Each added folder becomes a playlist folder you can collapse, lock, rename and reorder by drag and drop.</p>
               <p>Gapless playback between tracks, shuffle and repeat, and playback that carries on in the background with Previous, Play/Pause, Next, volume and the playing time in the status bar. Import M3U, M3U8 and PLS playlists or save the queue as M3U8. Files on SFTP and SMB play too.</p>
               <p>Your keyboard's media keys work while you use other apps, and the system's media controls show the title, artist, album and cover art: the GNOME or KDE media widget, the Windows media overlay and macOS Now Playing.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/media-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane and a Preview pane with an audio player on the left; the Media pane on the right shows the playing track with cover art and a playlist with album and audiobook folders.">
+                <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane and a Content pane with an audio player on the left; the Media pane on the right shows the playing track with cover art and a playlist with album and audiobook folders.">
               </picture>
             </figure>
           </div>
@@ -362,15 +409,15 @@
       </div>
     </section>
 
-    <section id="ai">
+    <section id="ai" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#ai">A terminal beside your files, for AI coding agents too</a></h2>
-        <p class="sub">A terminal is just another pane. Run a terminal coding agent such as <a href="https://opencode.ai">opencode</a> in one pane, keep your project in a Files pane, and review what changed in a Preview pane.</p>
+        <p class="sub">A terminal is just another pane. Run a terminal coding agent such as <a href="https://opencode.ai">opencode</a> in one pane, keep your project in a Files pane, and review what changed in a Content pane.</p>
         <div class="feature">
           <div class="text">
             <h3>Agent, files and diff in one window</h3>
             <p>The terminal pane runs any command-line tool, including full-screen TUIs, with application mouse support and up to 1,000,000 rows of scrollback.</p>
-            <p>Git status markers in the listing show which files were touched, and the Preview pane opens a side-by-side diff against HEAD, so you can read every change before you commit it.</p>
+            <p>Git status markers in the listing show which files were touched, and the Content pane opens a side-by-side diff against HEAD, so you can read every change before you commit it.</p>
             <p>Split as many panes as you need: a second agent, a test runner, or a log tail.</p>
           </div>
           <figure class="shot">
@@ -383,7 +430,7 @@
       </div>
     </section>
 
-    <section id="remote" class="alt">
+    <section id="remote">
       <div class="wrap">
         <h2><a class="self" href="#remote">SFTP, SMB and network panes</a></h2>
         <p class="sub">Point any pane at <code>sftp://user@host/…</code> or <code>smb://server/share</code>. Remote folders behave like local ones: split, drag &amp; drop, copy and move as background jobs.</p>
@@ -408,7 +455,7 @@
       </div>
     </section>
 
-    <section id="sync">
+    <section id="sync" class="alt">
       <div class="wrap">
         <div class="feature">
           <div class="text">
@@ -427,7 +474,7 @@
       </div>
     </section>
 
-    <section id="accents" class="alt">
+    <section id="accents">
       <div class="wrap">
         <h2><a class="self" href="#accents">Make it yours</a></h2>
         <p class="sub">The 0.4.2 look, Sumi &amp; Washi, is gold on night-indigo ink in the dark theme and vermilion on warm paper in the light one. On top of either theme you can choose your own accent colour: pick one of the presets in Preferences &#9656; Appearance, or enter a custom #rrggbb value. Default restores the theme colour.</p>
