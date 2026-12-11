@@ -7,6 +7,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Preferences › Terminal › Line spacing sets how roomy terminal rows are (100–200 %, default 130 %) for every terminal.
+- Terminals have a scroll bar on the right edge when there is history: drag the handle or click the track. Scrolling with the mouse wheel or a touchpad is now smooth, line by line and below. Preferences › Terminal sets the scroll speed (50–300 %) and whether quick wheel turns accelerate. The bar is announced to screen readers as "Terminal history".
+- Properties can change who owns a file or folder. On Linux and macOS choose the owner and group from a list; a change only an administrator may make is applied with "Apply as administrator…", and the system asks for your password. On SFTP servers choose from the server's users and groups (or type a number the server does not name). On Windows take ownership, give it to Administrators, or type an account name. For a folder you can also apply the change to everything inside it; files only stay or become programs (Execute) if they already were. You are warned before you give away your own ownership.
+- Properties shows the owner, the group and who has access for files on network shares (SMB).
+- Properties explains, in plain words, what you can do with an item: open it, change it, delete it and change who has access, with the reason when something is not allowed (the Read-only mark, or the item's permissions or security settings). On Windows it also lists who has access (for example "Administrators of this PC: Full control"), whether that comes from the folder above, and the item's attributes (Read-only, Hidden, System, Archive) with what each means. Each kind of right has its own coloured icon (eye: open, pencil: change, bin: delete, key: who has access) so you can see it at a glance.
+- Git pane: an Ignore button (and Add to .gitignore when you right-click an unversioned file or folder) adds it to the nearest .gitignore file, creating one in the repository root if there is none, so git stops listing it.
+- Details view: point at the Permissions or Attributes header to see what each letter means, and at a cell to have it spelled out (for example "Owner: read, write · Group: read" or "Read-only, Archive").
+- Git pane: an Add button (and Add to Git when you right-click an unversioned file or folder) puts new files under version control without staging them, so they move to Changes and you stage them when you are ready.
+- Every pane has a maximize button in its header, next to the close button: it shows that pane alone and brings the others back when you click it again (Ctrl+Shift+X does the same).
+- Preferences › Appearance › Pane headers › Minimal hides the zoom, maximize, close and back/forward buttons in pane headers, for a calmer look; their shortcuts and menu entries keep working.
+- In List view, drag a column edge to make all columns wider or narrower for the folder you are in; double-click the edge to fit the names again.
+- Reopen a workspace tab you closed by accident: Ctrl+Alt+W, Workspace › Reopen closed, or right-click a tab or the + button. The last ten closed tabs come back where they were.
+- While you drag a workspace tab, a bar shows where it will land.
+- Files panes have three views: List (names only, in columns you scroll sideways), Regular (as before) and Details (extra columns such as permissions, owner and group). Switch with View → View mode, with the button at the right of the column header, or with Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces; Preferences → Files sets the view new panes start in.
+- Details view: right-click the column header to choose from over 50 columns: times, permissions, owner and attributes, image size, photo details (date taken, camera, lens, exposure, aperture, ISO, GPS), music tags (artist, album, track, duration, bitrate) and PDF info (pages, title, author). Drag a column's edge to resize it, double-click it to fit, and click any column to sort by it. Photo, music and PDF details are read from local files in the background. Columns widen to fit their values, and a value that is still too long shows in full when you point at it.
+- Git pane: point at a file or folder row and click the folder button at its end to jump to it in the Files pane. Right-click a row to copy its name, its path from the repository root or its full path, and press Ctrl+C to copy the selected file (paste it into a folder, or paste its path as text).
+- Text in Chinese, Japanese, Korean and many other scripts now shows in file names and previews when a suitable font is installed on your computer (such as Noto Sans CJK), instead of boxes.
+
+### Changed
+
+- Selecting text in a terminal past its top or bottom edge scrolls faster the further you drag.
+- Terminal rows are slightly roomier, and the box, double-line, heavy and block characters that programs such as mc and btop draw now join without gaps at any line spacing and display scaling.
+- Properties is shorter: what you can do with an item is shown two by two, and on Windows (and network shares) the list of who has access moved into the panel of the Owner line. Each access rule takes one line (who, what they may do and, for a folder, where it applies), grouped into rules set on the item and rules from the folder above, and a rule Windows stores twice for a folder (once for the folder, once for what is inside) is shown once.
+- Properties: click the Permissions line (for example "Permissions rwxr-xr-x (0755)") to open a panel beside the window with the permission checkboxes, the owner and the group.
+- Properties shows setuid, setgid and sticky in the permission letters (s, S, t, T), like the Details view.
+- Properties counts "1 file" and "1 folder" instead of "1 files" and "1 folders".
+- Revert, Reset and Clear buttons show a clearer undo arrow.
+- Dialogs center themselves again when the app window changes size, for example after moving it to a smaller screen, instead of staying pushed against an edge.
+- Details view on Windows: a folder's read-only flag now shows as C (customized folder). Windows sets it on folders with their own name or icon, such as Pictures and Screenshots; it never made the folder read-only.
+- Details view on Windows shows Attributes (read-only, hidden, system, archive) instead of the Permissions column, which Windows files do not have. Panes still on the old default switch over by themselves; Permissions stays available for SFTP folders in the column chooser.
+- "Zoom Pane" in the Panes menu is now called "Maximize Pane", so it is no longer confused with zooming a pane's text. The shortcut is still Ctrl+Shift+X.
+- The close button in pane headers is larger and easier to hit, and Ctrl+Shift+W now closes the focused pane.
+- Pane header icons are drawn in a quieter colour until you point at them.
+- Files you drag from the app into another application are copied there; the receiving application no longer moves them by default. Hold Shift while dragging out of the window to move them instead (Linux on Wayland and Windows).
+- The Preview pane is now called the Content pane, and the Pane Switcher picks it with C. Ctrl+Shift+P still opens and closes it, and saved workspaces, settings and shortcuts keep working.
+- The Content pane's header starts with a label that says what the pane is doing (Editing, Read-only, Compare, Live log, a number of files, Folder or Preview), followed by the file or folder it shows.
+- Pane headers name what the pane holds instead of repeating the pane type: a terminal shows its current folder, the Git pane its repository and the Media pane the current track.
+- View menu: the submenu with the Content pane's zoom, find, thumbnail, video and log controls is now called "Content Controls", so it is no longer confused with the "Content" entry that opens and closes the pane.
+
+### Fixed
+
+- Leaving a compressed tar archive (.tar.gz, .tar.xz…) while it is still being opened stops reading it at once, instead of after the next few hundred files or a large file inside it.
+- Content pane: choosing a numbered pane in the source list ("Pane 1", "Pane 2") works again; before, the choice was ignored and the pane kept following focus.
+- Details view: double-clicking the line after a column fits that column to its values again, as in Regular view; before, the click sorted the column instead.
+- Details view: dragging the line between two columns now resizes like Regular view: the line stays under the pointer, the columns on either side give and take width, and Name keeps its size, also when the columns are wider than the pane. The edge between Name and the first column now shows a line too.
+- Terminal: a long link that a program such as a chat assistant wrapped onto the next line itself now opens in full when you Ctrl+click it, instead of stopping at the end of the first line.
+- Git pane: the diff of a changed file with nothing staged labelled its older side "staged", which read as the newer copy; it now says HEAD.
+- On Linux with Wayland, files dragged out of the app (for example onto the desktop) no longer wait until you move the mouse back over the window before they arrive.
+- Files dragged in from another application onto a folder now land in that folder, in every view. Before, they always went into the folder the pane showed.
+- Files whose names contain a line break or other control character no longer go missing from the listing, and names that are not valid text no longer point at the wrong file. Such files are shown with the odd characters written out (like `\n`), and the app refuses to act on them, explaining that you can rename them from a terminal.
+- A file you do not have permission to change (a read-only file, someone else's file, a read-only drive) now opens in the editor as Read-only. Before, it could be edited and saving silently replaced it.
+- Switching a file between preview and Edit mode (F4) keeps your place: the editor opens at the line the preview was scrolled to, and the preview comes back where the editor was.
+
 ## [0.4.6] - 2026-12-08
 
 ### Added
