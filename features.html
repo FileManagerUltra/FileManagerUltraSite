@@ -90,6 +90,7 @@
           </div>
         </div>
         <div class="grid more-cards">
+          <div class="card" id="find-files"><h3><a class="self" href="#find-files">Find Files results like a file list</a></h3><p>Results show one line per file with Name, Folder, Size and Modified columns: click a header to sort, and narrow them with a filter field. The Look in field suggests folders as you type. New in 0.6.0.</p></div>
           <div class="card" id="list-view"><h3><a class="self" href="#list-view">List view</a></h3><p>Names only, in columns that fill the pane and scroll sideways, so a big folder fits on one screen. Drag a column edge to make all columns wider or narrower for the folder you are in; double-click it to fit the names again. New in 0.5.0.</p></div>
           <div class="card" id="maximize"><h3><a class="self" href="#maximize">Maximize a pane</a></h3><p>Every pane has a maximize button next to its close button: it shows that pane alone and brings the others back when you click it again (Ctrl+Shift+X does the same). Preferences ▸ Appearance ▸ Pane headers ▸ Minimal hides the header buttons for a calmer look; their shortcuts keep working. New in 0.5.0.</p></div>
           <div class="card" id="pane-headers"><h3><a class="self" href="#pane-headers">Headers that say what a pane holds</a></h3><p>The Preview pane is now the Content pane. Its header starts with what it is doing (Editing, Read-only, Compare, Live log, Folder, Preview), and other headers name what they hold: a terminal its current folder, the Git pane its repository, the Media pane the current track. New in 0.5.0.</p></div>
@@ -192,6 +193,9 @@
         <h2><a class="self" href="#previews">Previews, Git and terminals</a></h2>
         <p class="sub">Modified files, documents (Markdown, RTF), PDFs, tables, images and logs open in a Content pane next to the listing, and a terminal is one split away.</p>
         <div class="grid more-cards">
+          <div class="card" id="overview-strips"><h3><a class="self" href="#overview-strips">See where changes and matches are</a></h3><p>A narrow strip beside the scroll bar stands for the whole file: in a diff it marks every change (green added, red removed, yellow changed), and while Find is open in a diff, a preview or the editor it has a tick for every match. Click or drag on it to go there. New in 0.6.0.</p></div>
+          <div class="card" id="diff-wrap"><h3><a class="self" href="#diff-wrap">Diffs that wrap long lines</a></h3><p>The Wrap button works for diffs too, side by side and in one column: both sides of a row stay level, and copying gives back the original line. New in 0.6.0.</p></div>
+          <div class="card" id="git-filter"><h3><a class="self" href="#git-filter">Filter the Git pane</a></h3><p>Start typing in the Git pane to show only the changes whose path matches, such as <code>*.rs</code> or <code>docs/*</code>. Files you checked earlier stay checked while hidden, and the pane says how many, so a commit never leaves them out by surprise. New in 0.6.0.</p></div>
           <div class="card" id="rtf"><h3><a class="self" href="#rtf">RTF documents, formatted</a></h3><p>RTF files preview as documents: headings, bold and italic text, lists, tables laid out as in the document (column widths, merged cells, borders), the first page's letterhead and footer, links and pictures, in any code page. Source shows the RTF itself. Nothing in a document (objects, linked pictures, field codes) is ever opened or fetched. New in 0.4.6.</p></div>
           <div class="card" id="git-renames"><h3><a class="self" href="#git-renames">Moved files stay one row</a></h3><p>A file moved or renamed outside git shows in the Git pane as one renamed row with the path it came from, not a deleted file plus a new one. Stage records the move, Roll Back moves it back, and the diff shows only what changed. New in 0.4.6.</p></div>
           <div class="card" id="wrap-lines"><h3><a class="self" href="#wrap-lines">Wrap long lines by default</a></h3><p>Preferences ▸ Text ▸ Wrap long lines sets the default for previews, like the editor's setting; a pane's own Word Wrap toggle still overrides it. New in 0.4.6.</p></div>
@@ -427,6 +431,11 @@
               </picture>
           </figure>
         </div>
+        <div class="grid more-cards">
+          <div class="card" id="screen-readers"><h3><a class="self" href="#screen-readers">Terminals for screen readers</a></h3><p>Screen readers can review a terminal's text by character, word and line, and new output is read out when a command finishes, without the command you typed. Terminal ▸ Read Last Output repeats it. Buttons, menus and dialogs are named too; reading the file list with the arrow keys comes in a later version. New in 0.6.0.</p></div>
+          <div class="card" id="terminal-menu"><h3><a class="self" href="#terminal-menu">Copy and paste with a right-click</a></h3><p>In a terminal the pointer is a text cursor, and a right-click opens Copy and Paste. When a program such as htop or vim uses the mouse, hold Shift. New in 0.6.0.</p></div>
+          <div class="card" id="busy-terminals"><h3><a class="self" href="#busy-terminals">No surprise endings</a></h3><p>Quitting, closing a terminal pane or closing a workspace tab asks first while a program still runs in a terminal, such as a build or a server. On Linux it names the program; not on Windows yet. New in 0.6.0.</p></div>
+        </div>
       </div>
     </section>
 
@@ -450,7 +459,12 @@
           <figure><picture>
             <source srcset="assets/screens/network-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="assets/screens/network-light.webp" width="1440" height="900" loading="lazy" alt="The Network pane listing hosts discovered on the local network.">
-          </picture><figcaption>The Network pane lists file-sharing and remote-login hosts found on your LAN.</figcaption></figure>
+          </picture><figcaption>The Network pane lists file-sharing hosts found on your LAN.</figcaption></figure>
+        </div>
+        <div class="grid more-cards">
+          <div class="card" id="phones"><h3><a class="self" href="#phones">Phones as drives</a></h3><p>Plug in a phone over USB with File transfer on and it shows in Devices by name, its storages as folders: browse, copy both ways, rename, move and delete as on any drive. Thumbnails come from the phone itself. Optional fast transfers over USB debugging speed up big copies. Tested on Linux and Windows, not yet on macOS. New in 0.6.0.</p></div>
+          <div class="card" id="network-discovery"><h3><a class="self" href="#network-discovery">Finds your NAS when announcements do not arrive</a></h3><p>Devices show by name in the Network folder even when a firewall, a Wi-Fi driver or the router drops their announcements: the app asks them directly. View ▸ Probe Network reports what it finds and how, and on Windows the Activity panel suggests a firewall fix only when the app's own rules do not cover your network. New in 0.6.0.</p></div>
+          <div class="card" id="sftp-found"><h3><a class="self" href="#sftp-found">SFTP servers found for you</a></h3><p>SFTP servers on your network appear in the SFTP pane after your saved servers. New in 0.6.0.</p></div>
         </div>
       </div>
     </section>
@@ -477,7 +491,7 @@
     <section id="accents">
       <div class="wrap">
         <h2><a class="self" href="#accents">Make it yours</a></h2>
-        <p class="sub">The 0.4.2 look, Sumi &amp; Washi, is gold on night-indigo ink in the dark theme and vermilion on warm paper in the light one. On top of either theme you can choose your own accent colour: pick one of the presets in Preferences &#9656; Appearance, or enter a custom #rrggbb value. Default restores the theme colour.</p>
+        <p class="sub">The 0.4.2 look, Sumi &amp; Washi, is night-indigo ink in the dark theme and warm paper in the light one, with a blue accent in both since 0.6.0 (gold and vermilion before; some screenshots here still show them). On top of either theme you can choose your own accent colour: pick one of the presets in Preferences &#9656; Appearance, or enter a custom #rrggbb value. Default restores the theme colour.</p>
         <div class="pair trio">
           <figure><picture>
             <img src="assets/screens/accent-purple.webp" width="1440" height="900" loading="lazy" alt="Preferences open on Appearance with the purple accent selected; selections and the active pane border are purple.">

@@ -33,7 +33,7 @@
 - **Trash with undo** and **live directory updates**.
 - **Commander-style shortcuts.** F5–F8 for copy, move, new folder and delete; Tab swaps panes. Every action is a command with a searchable shortcut reference in Preferences.
 - **Workspaces.** Keep different layouts in tabs, save them and reopen them later.
-- **Dark and light themes** with a custom accent colour. Local file times follow your operating system's timezone.
+- **Dark and light themes** with a blue accent you can change to any colour. Local file times follow your operating system's timezone.
 
 ## Content
 
@@ -44,7 +44,7 @@ Open any file in a Content pane next to the listing, from the context menu or th
   <img src="docs/screenshots/diff-light.webp" alt="Side-by-side Git diff in the Content pane">
 </picture>
 
-- **Git status and diff.** Tinted names, status letters, folder dots and the branch in the status bar. Modified files open as a side-by-side diff against HEAD or any branch or tag, with word highlights and F7 / Shift+F7 to jump between changes. Read-only, pure-Rust `gix`; nothing runs from repository config.
+- **Git status and diff.** Tinted names, status letters, folder dots and the branch in the status bar. Changes picked in the Git pane open as a side-by-side diff, and any file can be compared with HEAD or any branch or tag, with word highlights and F7 / Shift+F7 to jump between changes. Read-only, pure-Rust `gix`; nothing runs from repository config.
 - **Markdown** with nested lists, tasks, aligned tables and syntax-highlighted code with copy buttons. Links are clickable, and a toggle shows the source. Zoom from 50% to 400%.
 - **Images and thumbnails.** Preview one image, or switch to a thumbnail grid of the folder. Include subfolders, group files under a heading per folder, and sort by name, modified date or type.
 - **Logs** with live tail, search, severity filters and UTC time ranges from 5 minutes to 7 days.
@@ -93,7 +93,7 @@ That makes it a good place for a terminal coding agent: run it in one pane, keep
 
 ## SFTP, SMB and the network
 
-Point any pane at `sftp://user@host/…` or `smb://server/share`. Remote folders behave like local ones: split, drag & drop, and copy or move as background jobs. Connect with a password or key file, and save the server. SFTP host keys are confirmed on first use and a changed key is refused. The Network pane lists file-sharing and remote-login hosts found on your LAN.
+Point any pane at `sftp://user@host/…` or `smb://server/share`. Remote folders behave like local ones: split, drag & drop, and copy or move as background jobs. Connect with a password or key file, and save the server. SFTP host keys are confirmed on first use and a changed key is refused. The Network pane lists the file shares found on your LAN, by mDNS and WS-Discovery, and also asks devices directly so they show up when a firewall or a Wi-Fi driver drops their announcements; SFTP servers it finds appear in the SFTP pane. View › Probe Network writes a report to the Console of how each device was found.
 
 <table>
   <tr>
