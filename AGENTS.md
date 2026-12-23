@@ -78,7 +78,7 @@ Bugs or rough edges in the app that you notice while capturing media or checking
 
 ## Before you finish
 
-Open every page locally, including the ones in `docs/` (`python3 tools/serve.py . 8330`; unlike `http.server` it answers byte ranges, which jumping to a step in a film needs), check dark and light, narrow (360 px) and wide widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
+Open every page locally, including the ones in `docs/` (`python3 tools/serve.py . 8330`; unlike `http.server` it answers byte ranges, which jumping to a step in a film needs), check dark and light, narrow (360 px), normal and ultra-wide (3400×1400; its layout starts at 2000 px in `assets/style.css`) widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
 
 ## Extra media notes
 

@@ -12,7 +12,7 @@
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { show(i); });
     t.addEventListener("keydown", function (e) {
-      var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
     });
   });
@@ -67,3 +67,19 @@
     cards.forEach(function (_, i) { var s = document.createElement("s"); if (i < n) s.className = "on"; meter.querySelector("i").appendChild(s); });
   }
 })();
+
+// Manual pages on very wide screens: the headings of this page, at the right (hidden by CSS below 2000px)
+const book = document.querySelector(".book");
+if (book) {
+  const here = document.createElement("nav");
+  here.className = "here";
+  here.setAttribute("aria-label", "On this page");
+  here.innerHTML = "<b>On this page</b>";
+  for (const h of book.querySelectorAll(".prose h2[id]")) {
+    const a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent;
+    here.append(a);
+  }
+  book.append(here);
+}

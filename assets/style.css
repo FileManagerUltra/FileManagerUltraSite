@@ -84,7 +84,7 @@ a.self:hover::after, a.self:focus-visible::after { opacity: 1; }
 /* Screenshots and videos sit in a black frame with a hard shadow */
 .screen, .shot, .video-wrap, .pair picture { display: block; background: var(--ink); border: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--rule), 11px 11px 0 var(--drop); }
 .hero .screen { border-color: #000; box-shadow: 0 0 0 1px #2b313e, 14px 14px 0 #000; }
-.screen > *, .shot img, .video-wrap video { width: 100%; }
+.screen > *, .screen img, .shot img, .video-wrap video { width: 100%; }
 
 section { position: relative; padding: clamp(3.8rem, 7.5vw, 7rem) var(--gutter); background: var(--bg); color: var(--fg); }
 section.alt { background: var(--bg-alt); }
@@ -277,6 +277,11 @@ th { font-weight: 800; }
 .lightbox img { max-width: 96vw; max-height: 96vh; width: auto; cursor: zoom-out; }
 .lightbox-close { position: fixed; top: 12px; right: 16px; font-size: 2rem; line-height: 1; color: var(--ink); background: var(--orange); border: 0; width: 2.8rem; height: 2.8rem; cursor: pointer; }
 
+.here { display: none; }
+.here b { display: block; padding: 0 1rem .4rem; }
+.here a { display: block; padding: .3rem 1rem; color: var(--muted); text-decoration: none; font-weight: 600; }
+.here a:hover { color: var(--fg); text-decoration: underline; }
+
 @media (max-width: 1120px) {
   .top { flex-wrap: wrap; gap: .8rem 1.2rem; }
   .top nav { order: 5; width: 100%; margin: 0; }
@@ -306,4 +311,41 @@ th { font-weight: 800; }
   .keys kbd { white-space: normal; }
 }
 @media (max-width: 480px) { .top .btn { display: none; } .theme-toggle button { padding: .4rem .5rem; } .getit .em { opacity: .25; } }
+/* Ultra-wide screens: one content width, lined up with the header; pictures never taller than the screen */
+@media (min-width: 2000px) {
+  html { font-size: 112.5%; }
+  :root { --gutter: max(4.5rem, (100vw - 2300px) / 2); }
+  .wrap, .issue, .book { max-width: none; }
+  h1, h2 { font-size: 6.2rem; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4rem; align-items: center; padding-block: 2.5rem 4.5rem; background: linear-gradient(172deg, transparent 0 calc(100% - 11vw), var(--orange) calc(100% - 11vw + 1px)), var(--ink); }
+  .lock { grid-template-columns: 15rem 1fr; gap: 2.5rem; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero h1 b { font-size: 14.5rem; }
+  .tag-line::before { flex-basis: 3rem; }
+  .go { margin-bottom: 0; }
+  .go small { flex-basis: 100%; }
+  #workspaces { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 2.4fr); column-gap: 4rem; }
+  #workspaces .stage { grid-area: 1 / 2 / 4 / 3; }
+  #workspaces .tabs { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  #workspaces .tabs button { font-size: 1.25rem; min-width: 16rem; text-align: left; }
+  .strip { height: 34rem; }
+  .strip figure { --s: 4rem; }
+  .git { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); padding-right: var(--gutter); padding-block: 7vw; margin-block: -3vw; clip-path: polygon(0 3vw, 100% 0, 100% calc(100% - 3vw), 0 100%); }
+  .duo { padding-top: 7vw; }
+  .getit .em { right: var(--gutter); top: 2.5rem; width: 27rem; }
+  .page-head { background: linear-gradient(172deg, transparent 0 calc(100% - 6vw), var(--orange) calc(100% - 6vw + 1px)), var(--ink); padding-bottom: calc(3vw + 1rem); }
+  .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .showcase .feature:nth-child(even) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(36rem, 1fr)); }
+  .wrap > .shot, .video-wrap { max-width: calc(72vh * 1.6); margin-inline: auto; }
+  .cover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5vw), 0 100%); }
+  .eps { grid-template-columns: repeat(5, 1fr); }
+  .eps li, .eps li:nth-child(5n+1), .eps li:nth-child(5n+2) { grid-column: span 1; }
+  .eps .bam { font-size: 2.8rem; }
+  .books { grid-template-columns: repeat(5, 1fr); }
+  .player, .under { max-width: calc(72vh * 1.6 + 25rem); }
+  .player { grid-template-columns: minmax(0, 1fr) 25rem; }
+  .book { grid-template-columns: 17rem minmax(0, 1fr) 17rem; }
+  .here { display: block; position: sticky; top: 1.5rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
