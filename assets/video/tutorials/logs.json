@@ -1,5 +1,5 @@
 {
- "duration": 32.3,
+ "duration": 61.8,
  "steps": [
   [
    0.0,
@@ -10,20 +10,36 @@
    "Pick a level to hide the rest."
   ],
   [
-   7.6,
+   7.4,
    "Search narrows the list further. Tick .* to use a regular expression."
   ],
   [
-   12.9,
+   12.7,
    "Time limits the log to the last minutes, hours or days, or to dates you type."
   ],
   [
-   20.4,
+   20.0,
    "Live tail shows new lines the moment they are written, also over SFTP."
   ],
   [
-   26.0,
+   25.5,
    "Mark draws a line in the log, so you can see what came after it."
+  ],
+  [
+   32.6,
+   "Rotated logs open too: select a .gz file and read it. Nothing to unpack first."
+  ],
+  [
+   47.3,
+   "Select several logs, zipped or not, and they become one list."
+  ],
+  [
+   51.7,
+   "Search looks through all the selected logs together."
+  ],
+  [
+   55.7,
+   "The level filter works on all of them too: here, every failed checkout in three days."
   ]
  ]
 }

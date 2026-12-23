@@ -1,12 +1,12 @@
 {
- "duration": 31.1,
+ "duration": 31.5,
  "steps": [
   [
    0.0,
    "Put a Content pane beside your files (Ctrl+Shift+P). It shows whatever you select."
   ],
   [
-   2.7,
+   2.6,
    "CSV files open as a table. Click a column to sort it, filter the rows, or go to a row number."
   ],
   [
@@ -14,23 +14,23 @@
    "The Pretty button lays out JSON that comes on one long line."
   ],
   [
-   10.4,
+   10.5,
    "Markdown shows tasks, tables, pictures and Mermaid diagrams."
   ],
   [
-   15.5,
+   15.6,
    "SVG drawings show as pictures. The code button shows their source."
   ],
   [
-   18.3,
+   18.5,
    "PDFs open with their bookmarks and links. Fill & Sign fills in forms and adds a signature."
   ],
   [
-   21.3,
+   21.6,
    "RTF documents keep their headings, tables and letterhead."
   ],
   [
-   23.7,
+   24.1,
    "Thumbnails turns the pane into a grid of the folder."
   ]
  ]

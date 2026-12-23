@@ -49,10 +49,14 @@
           <ol class="steps">
             <li><button type="button" data-t="0.0">Select a log file. Errors are red and warnings are amber.</button></li>
             <li><button type="button" data-t="2.8">Pick a level to hide the rest.</button></li>
-            <li><button type="button" data-t="7.6">Search narrows the list further. Tick .* to use a regular expression.</button></li>
-            <li><button type="button" data-t="12.9">Time limits the log to the last minutes, hours or days, or to dates you type.</button></li>
-            <li><button type="button" data-t="20.4">Live tail shows new lines the moment they are written, also over SFTP.</button></li>
-            <li><button type="button" data-t="26.0">Mark draws a line in the log, so you can see what came after it.</button></li>
+            <li><button type="button" data-t="7.4">Search narrows the list further. Tick .* to use a regular expression.</button></li>
+            <li><button type="button" data-t="12.7">Time limits the log to the last minutes, hours or days, or to dates you type.</button></li>
+            <li><button type="button" data-t="20.0">Live tail shows new lines the moment they are written, also over SFTP.</button></li>
+            <li><button type="button" data-t="25.5">Mark draws a line in the log, so you can see what came after it.</button></li>
+            <li><button type="button" data-t="32.6">Rotated logs open too: select a .gz file and read it. Nothing to unpack first.</button></li>
+            <li><button type="button" data-t="47.3">Select several logs, zipped or not, and they become one list.</button></li>
+            <li><button type="button" data-t="51.7">Search looks through all the selected logs together.</button></li>
+            <li><button type="button" data-t="55.7">The level filter works on all of them too: here, every failed checkout in three days.</button></li>
           </ol>
         </div>
       </div>
@@ -65,6 +69,8 @@
           <tr><td><kbd>F3</kbd> <kbd>Shift+F3</kbd></td><td>Next and previous match</td></tr>
         </tbody></table>
           <p>Live tail works for logs on SFTP servers and network shares too: only the new lines are read.</p>
+          <h2>Rotated and zipped logs</h2>
+          <p>Select <code>access.log</code>, <code>access.log.1.gz</code> and <code>access.log.2.gz</code> together and they become one list, with the file name in front of every line. Search, level and time work on all of them. The list shows one file after the other; choose Chronological instead of Concatenate to put the lines in order of time. Live tail is for a single log that isn't zipped.</p>
           <p>More in the manual: <a href="content-pane.html#logs">Logs</a>.</p>
         </div>
         <aside class="try"><h2>Your turn</h2>
@@ -72,6 +78,7 @@
           <label><input type="checkbox"><span>Show only errors</span></label>
           <label><input type="checkbox"><span>Turn on Live tail</span></label>
           <label><input type="checkbox"><span>Mark a moment</span></label>
+          <label><input type="checkbox"><span>Search two logs at once</span></label>
           <div class="win" aria-live="polite"></div>
         </aside>
       </div>

@@ -1,5 +1,5 @@
 {
- "duration": 24.9,
+ "duration": 23.8,
  "steps": [
   [
    0.0,
@@ -10,19 +10,19 @@
    "The arrows beside the line numbers fold a block of code."
   ],
   [
-   6.6,
+   6.2,
    "Ctrl+F finds text. The strip on the right shows where all matches are."
   ],
   [
-   9.5,
+   9.0,
    "The eye button, or F4 again, goes back to the preview. Edits are saved when you leave the editor."
   ],
   [
-   13.5,
+   12.8,
    "Markdown works the same way: select it and press F4."
   ],
   [
-   21.8,
+   20.7,
    "Live opens a second pane that shows the finished document while you type."
   ]
  ]

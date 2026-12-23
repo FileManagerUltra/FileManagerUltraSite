@@ -1,5 +1,5 @@
 {
- "duration": 20.8,
+ "duration": 20.6,
  "steps": [
   [
    0.0,
@@ -22,7 +22,7 @@
    "Terminals keep 5,000 to 1,000,000 rows of history. Set it in Preferences, Terminal."
   ],
   [
-   17.1,
+   17.0,
    "Right-click for Copy and Paste. If a program uses the mouse itself, hold Shift."
   ]
  ]

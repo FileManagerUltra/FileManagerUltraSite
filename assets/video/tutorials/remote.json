@@ -1,5 +1,5 @@
 {
- "duration": 32.7,
+ "duration": 33.0,
  "steps": [
   [
    0.0,
@@ -10,19 +10,19 @@
    "Fill in the host, your user name, and a password or key file. Passwords are never written to disk."
   ],
   [
-   11.4,
+   11.5,
    "The first time, compare the key with the one your server's owner gave you. If it ever changes, the app refuses to connect."
   ],
   [
-   17.7,
+   17.9,
    "Browse, rename and delete as if the files were on this computer."
   ],
   [
-   21.2,
+   21.4,
    "Select a file and press F5: it is copied to the server in the background."
   ],
   [
-   25.4,
+   25.7,
    "A Content pane previews remote files too, without a copy to clean up."
   ]
  ]

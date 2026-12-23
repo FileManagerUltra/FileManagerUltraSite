@@ -1,5 +1,5 @@
 {
- "duration": 46.1,
+ "duration": 47.6,
  "steps": [
   [
    0.0,
@@ -10,39 +10,39 @@
    "Ctrl+Shift+G opens the Git pane with every change in the repository. Here it takes the place of the right-hand pane."
   ],
   [
-   6.5,
+   6.6,
    "The lock keeps the Git pane on this repository while you look elsewhere."
   ],
   [
-   9.1,
+   9.3,
    "Turn the left pane into a Content pane and drag the divider to give it room."
   ],
   [
-   14.5,
+   15.1,
    "Click a changed file to see it side by side with the last commit."
   ],
   [
-   17.6,
+   18.3,
    "F7 goes to the next change and Shift+F7 to the previous one. Changed words are highlighted inside the line."
   ],
   [
-   21.0,
+   21.8,
    "A changed picture is compared as a picture: side by side, with a swipe divider, or as a map of changed pixels."
   ],
   [
-   24.3,
+   25.3,
    "Tick a file under Unversioned Files and choose Ignore: it goes into .gitignore and leaves the list."
   ],
   [
-   28.3,
+   29.3,
    "Tick what belongs in this commit, one file or a whole group, and press Stage."
   ],
   [
-   34.8,
+   36.1,
    "Write a message and press Commit. The app runs your own git, so hooks, signing and credentials work as in a terminal."
   ],
   [
-   39.9,
+   41.3,
    "Click the branch name to switch, or type a new name to create a branch."
   ]
  ]

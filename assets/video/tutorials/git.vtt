@@ -3,32 +3,32 @@ WEBVTT
 00:00:00.000 --> 00:00:01.979
 Changed files are tinted, with a letter for what happened: M for modified, ? for new.
 
-00:00:01.979 --> 00:00:06.504
+00:00:01.979 --> 00:00:06.614
 Ctrl+Shift+G opens the Git pane with every change in the repository. Here it takes the place of the right-hand pane.
 
-00:00:06.504 --> 00:00:09.090
+00:00:06.614 --> 00:00:09.321
 The lock keeps the Git pane on this repository while you look elsewhere.
 
-00:00:09.090 --> 00:00:14.541
+00:00:09.321 --> 00:00:15.075
 Turn the left pane into a Content pane and drag the divider to give it room.
 
-00:00:14.541 --> 00:00:17.642
+00:00:15.075 --> 00:00:18.269
 Click a changed file to see it side by side with the last commit.
 
-00:00:17.642 --> 00:00:21.036
+00:00:18.269 --> 00:00:21.828
 F7 goes to the next change and Shift+F7 to the previous one. Changed words are highlighted inside the line.
 
-00:00:21.036 --> 00:00:24.349
+00:00:21.828 --> 00:00:25.263
 A changed picture is compared as a picture: side by side, with a swipe divider, or as a map of changed pixels.
 
-00:00:24.349 --> 00:00:28.284
+00:00:25.263 --> 00:00:29.272
 Tick a file under Unversioned Files and choose Ignore: it goes into .gitignore and leaves the list.
 
-00:00:28.284 --> 00:00:34.850
+00:00:29.272 --> 00:00:36.087
 Tick what belongs in this commit, one file or a whole group, and press Stage.
 
-00:00:34.850 --> 00:00:39.940
+00:00:36.087 --> 00:00:41.327
 Write a message and press Commit. The app runs your own git, so hooks, signing and credentials work as in a terminal.
 
-00:00:39.940 --> 00:00:46.071
+00:00:41.327 --> 00:00:47.639
 Click the branch name to switch, or type a new name to create a branch.

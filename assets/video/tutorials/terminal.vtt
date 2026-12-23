@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.286
+00:00:00.000 --> 00:00:02.275
 Ctrl+Shift+Tab, then T, opens a terminal in the folder you are in.
 
-00:00:02.286 --> 00:00:04.370
+00:00:02.275 --> 00:00:04.359
 Run any command-line tool, full-screen ones too.
 
-00:00:04.370 --> 00:00:07.075
+00:00:04.359 --> 00:00:07.072
 The file list follows what happens in the terminal: todo.md appears by itself.
 
-00:00:07.075 --> 00:00:12.417
+00:00:07.072 --> 00:00:12.364
 Drag a file onto the terminal and its path is typed for you.
 
-00:00:12.417 --> 00:00:17.129
+00:00:12.364 --> 00:00:17.004
 Terminals keep 5,000 to 1,000,000 rows of history. Set it in Preferences, Terminal.
 
-00:00:17.129 --> 00:00:20.777
+00:00:17.004 --> 00:00:20.624
 Right-click for Copy and Paste. If a program uses the mouse itself, hold Shift.

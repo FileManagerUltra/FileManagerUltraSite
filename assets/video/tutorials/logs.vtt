@@ -1,19 +1,31 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.805
+00:00:00.000 --> 00:00:02.768
 Select a log file. Errors are red and warnings are amber.
 
-00:00:02.805 --> 00:00:07.554
+00:00:02.768 --> 00:00:07.444
 Pick a level to hide the rest.
 
-00:00:07.554 --> 00:00:12.912
+00:00:07.444 --> 00:00:12.679
 Search narrows the list further. Tick .* to use a regular expression.
 
-00:00:12.912 --> 00:00:20.405
+00:00:12.679 --> 00:00:20.049
 Time limits the log to the last minutes, hours or days, or to dates you type.
 
-00:00:20.405 --> 00:00:26.010
+00:00:20.049 --> 00:00:25.533
 Live tail shows new lines the moment they are written, also over SFTP.
 
-00:00:26.010 --> 00:00:32.277
+00:00:25.533 --> 00:00:32.583
 Mark draws a line in the log, so you can see what came after it.
+
+00:00:32.583 --> 00:00:47.319
+Rotated logs open too: select a .gz file and read it. Nothing to unpack first.
+
+00:00:47.319 --> 00:00:51.738
+Select several logs, zipped or not, and they become one list.
+
+00:00:51.738 --> 00:00:55.681
+Search looks through all the selected logs together.
+
+00:00:55.681 --> 00:01:01.771
+The level filter works on all of them too: here, every failed checkout in three days.

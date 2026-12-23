@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.535
+00:00:00.000 --> 00:00:03.568
 Ctrl+Shift+E splits a pane to the right. The new pane has its own folder, history and selection.
 
-00:00:03.535 --> 00:00:07.292
+00:00:03.568 --> 00:00:07.333
 Ctrl+Shift+O splits a pane down. Split as often as you like.
 
-00:00:07.292 --> 00:00:12.088
+00:00:07.333 --> 00:00:12.106
 Ctrl+Shift+Tab opens the Switcher. Press the letter of the pane you want: T for a terminal, G for Git, M for Media.
 
-00:00:12.088 --> 00:00:14.651
+00:00:12.106 --> 00:00:14.644
 Drag the line between two panes to give one of them more room.
 
-00:00:14.651 --> 00:00:18.842
+00:00:14.644 --> 00:00:18.870
 Ctrl+Shift+X shows one pane alone. Press it again and the others come back.
 
-00:00:18.842 --> 00:00:22.666
+00:00:18.870 --> 00:00:22.759
 Ctrl+T opens a workspace tab with its own panes, for another job.
 
-00:00:22.666 --> 00:00:25.315
+00:00:22.759 --> 00:00:25.401
 Ctrl+Tab returns to the workspace you came from. Workspace, Save Workspace keeps a layout for later.

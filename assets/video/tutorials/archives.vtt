@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.426
+00:00:00.000 --> 00:00:02.479
 Select a zip, 7z, tar, RAR or ISO file and press Enter.
 
-00:00:02.426 --> 00:00:05.326
+00:00:02.479 --> 00:00:05.418
 Walk through its folders, preview files and copy them out. Nothing is unpacked first.
 
-00:00:05.326 --> 00:00:08.847
+00:00:05.418 --> 00:00:08.951
 Copy a file into the archive from the other pane, just like into a folder.
 
-00:00:08.847 --> 00:00:12.353
+00:00:08.951 --> 00:00:12.442
 Nothing changes in the archive until you press Save. Discard forgets the changes.
 
-00:00:12.353 --> 00:00:20.954
+00:00:12.442 --> 00:00:20.899
 Right-click any selection and choose Archive to extract, compress or add a password.

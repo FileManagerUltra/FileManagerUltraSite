@@ -4,9 +4,12 @@
 Usage: demo_extras.py <demo-home>   (a home made by make_demo_data.py, which also calls this at the end)
 
   Projects/plant-tracker      five commits, a remote, a branch, and a realistic set of open changes
+  Projects/api-server/access  three days of web server logs, two of them gzipped
   Desktop/Kitchen renovation  Markdown with a diagram, CSV, SVG, RTF, PDF, JSON, a photo and a zip
 """
+import gzip
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -22,6 +25,27 @@ NOW = time.time()
 def main(home):
     kitchen(home)
     plants(home)
+    web_logs(home)
+
+
+def web_logs(home):
+    """Three days of web server logs, rotated and compressed the way logrotate does it."""
+    r = random.Random(77)
+    pages = ["/", "/products", "/products/oak-table", "/products/desk-lamp", "/cart", "/checkout", "/images/logo.svg"]
+    for age, name in enumerate(["access.log", "access.log.1.gz", "access.log.2.gz"]):
+        t, rows = NOW - (age + 1) * 86400, []
+        while t < NOW - age * 86400 - 60:
+            page = r.choice(pages)
+            pay = page == "/checkout"
+            status = r.choice([500, 502, 200]) if pay and r.random() < .5 else r.choice([200] * 12 + [304, 404])
+            when = time.strftime("%d/%b/%Y:%H:%M:%S +0000", time.gmtime(t))
+            rows.append(f'192.0.2.{r.randint(1, 254)} - - [{when}] "{"POST" if pay else "GET"} {page} HTTP/1.1" '
+                        f'{status} {r.randint(300, 9000)}')
+            t += r.randint(200, 700)
+        path = write(home / "Projects/api-server/access" / name, "\n".join(rows) + "\n", age)
+        if name.endswith(".gz"):
+            path.write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+            os.utime(path, (NOW - age * 86400,) * 2)
 
 
 def write(path, text, days_ago=1.0):

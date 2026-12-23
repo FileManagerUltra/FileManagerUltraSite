@@ -1,5 +1,5 @@
 {
- "duration": 44.5,
+ "duration": 45.0,
  "steps": [
   [
    0.0,
@@ -10,19 +10,19 @@
    "Choose the two folders. Either can be on a share or a server."
   ],
   [
-   13.5,
+   13.7,
    "Copy what is new, make an exact copy, or merge both ways."
   ],
   [
-   19.0,
+   19.3,
    "Deleted files go to the trash if you like, and files are compared by size and date or by content. The recommended answer is already chosen."
   ],
   [
-   29.1,
+   29.6,
    "Files that match a pattern here are never copied."
   ],
   [
-   34.9,
+   35.4,
    "Review lists every copy and every delete. Nothing changes until you press Start."
   ]
  ]

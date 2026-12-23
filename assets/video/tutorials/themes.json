@@ -1,5 +1,5 @@
 {
- "duration": 19.4,
+ "duration": 19.0,
  "steps": [
   [
    0.0,
@@ -14,11 +14,11 @@
    "Choose an accent, or type any colour as #rrggbb."
   ],
   [
-   11.4,
+   11.1,
    "Density changes the space between rows. Minimal pane headers hide their buttons."
   ],
   [
-   15.2,
+   14.7,
    "Changes apply right away. Press Close when you are happy."
   ]
  ]

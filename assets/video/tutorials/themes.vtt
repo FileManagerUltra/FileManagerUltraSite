@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.806
+00:00:00.000 --> 00:00:01.804
 Ctrl+Shift+T switches between the dark and the light theme.
 
-00:00:01.806 --> 00:00:05.120
+00:00:01.804 --> 00:00:05.086
 Ctrl+comma opens Preferences. Colours are under Appearance.
 
-00:00:05.120 --> 00:00:11.399
+00:00:05.086 --> 00:00:11.067
 Choose an accent, or type any colour as #rrggbb.
 
-00:00:11.399 --> 00:00:15.176
+00:00:11.067 --> 00:00:14.735
 Density changes the space between rows. Minimal pane headers hide their buttons.
 
-00:00:15.176 --> 00:00:19.450
+00:00:14.735 --> 00:00:18.991
 Changes apply right away. Press Close when you are happy.

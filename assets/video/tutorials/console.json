@@ -1,5 +1,5 @@
 {
- "duration": 21.7,
+ "duration": 21.9,
  "steps": [
   [
    0.0,
@@ -10,19 +10,19 @@
    "Every file job, sync, connection and Git command is listed as it happens."
   ],
   [
-   7.5,
+   7.6,
    "Click the triangle to see each file in the job."
   ],
   [
-   10.7,
+   10.8,
    "Show one source only: jobs, sync, SFTP, SMB, Git, phones or the network."
   ],
   [
-   15.6,
+   15.8,
    "Choose Warnings and errors to find a problem quickly."
   ],
   [
-   18.9,
+   19.1,
    "Copy or Save keeps the listed lines. Passwords never appear in the Console."
   ]
  ]

@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.459
+00:00:00.000 --> 00:00:01.458
 Two folders side by side: Downloads on the left, Documents on the right.
 
-00:00:01.459 --> 00:00:05.585
+00:00:01.458 --> 00:00:05.610
 F7 makes a new folder in the pane you are in. Double-click it to open it.
 
-00:00:05.585 --> 00:00:08.662
+00:00:05.610 --> 00:00:08.639
 Click the first file, then hold Shift for a range, or Ctrl to pick files one by one.
 
-00:00:08.662 --> 00:00:10.944
+00:00:08.639 --> 00:00:10.942
 F5 copies the selection to the other pane. F6 moves it.
 
-00:00:10.944 --> 00:00:15.534
+00:00:10.942 --> 00:00:15.621
 F2 changes a name.
 
-00:00:15.534 --> 00:00:18.589
+00:00:15.621 --> 00:00:18.674
 F8 or Delete moves files to the trash, not off the disk.
 
-00:00:18.589 --> 00:00:20.324
+00:00:18.674 --> 00:00:20.400
 Ctrl+Z undoes the last file action: here the deleted file comes back.
 
-00:00:20.324 --> 00:00:23.661
+00:00:20.400 --> 00:00:23.719
 Drag files to a folder or another pane. Hold Ctrl to copy, Shift to move.
 
-00:00:23.661 --> 00:00:28.664
+00:00:23.719 --> 00:00:28.696
 Start typing and the list shows only what matches. Esc shows everything again.
