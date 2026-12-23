@@ -58,6 +58,20 @@
     stage.addEventListener("touchcancel", function () { if (swipe) settle(panels[swipe.i], swipe.dx); swipe = null; });
   }
 
+  // A big play button on every video, until it starts and again when it has ended. Not on pause: then you want to read the picture.
+  all("video").forEach(function (v) {
+    var box = document.createElement("div"), b = document.createElement("button");
+    box.className = "vid";
+    b.type = "button";
+    b.className = "play";
+    b.setAttribute("aria-label", "Play video");
+    v.parentNode.insertBefore(box, v);
+    box.append(v, b);
+    b.addEventListener("click", function () { v.focus(); v.play(); });
+    v.addEventListener("play", function () { b.hidden = true; });
+    v.addEventListener("ended", function () { b.hidden = false; });
+  });
+
   var hero = document.querySelector(".hero video");
   if (hero && !calm) { hero.muted = true; var p = hero.play(); if (p) p.catch(function () {}); }
 
