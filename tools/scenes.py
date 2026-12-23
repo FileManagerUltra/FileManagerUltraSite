@@ -4,10 +4,13 @@
 Usage: scenes.py <scene> [<scene> ...] [--theme dark|light]   (default: both themes)
 See capture.py for the harness and AGENTS.md for the environment.
 """
+import os
+import subprocess
 import sys
 import time
+from pathlib import Path
 
-from capture import App, HOME
+from capture import App, HOME, TMP
 
 H = str(HOME)
 SCENES = {}
@@ -116,7 +119,70 @@ def log(a):
 @scene
 def diff(a):
     files_preview(a, "Projects/webshop/src", 2)
+    a.click(1303, 118)  # Diff
+    a.move(1200, 760)
+    time.sleep(1.5)
     return "diff"
+
+
+def git_layout(a):
+    """plant-tracker in a wide Content pane, its Git pane at the right."""
+    a.go(f"{H}/Projects/plant-tracker/src")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Git")
+    a.click(1384, 118)  # stay on this repository
+    a.kind(675, "Content")
+    a.drag(727, 600, 900, 600)
+
+
+@scene
+def git_pane(a):
+    git_layout(a)
+    a.click(1040, 312)
+    a.move(1200, 640)
+    time.sleep(1.5)
+    return "git-pane"
+
+
+@scene
+def git_picture(a):
+    git_layout(a)
+    a.click(1040, 252)
+    a.move(1200, 640)
+    time.sleep(1.5)
+    return "git-picture"
+
+
+@scene
+def console(a):
+    a.go(f"{H}/Pictures")
+    a.key("ctrl+shift+e")
+    a.go(f"{H}/Projects/plant-tracker")
+    a.key("ctrl+shift+j", wait=1)
+    a.click(400, 600)
+    a.click(330, row(1))
+    a.key("shift+Down", "shift+Down")
+    a.key("F5", wait=1.5)
+    a.click(15, 814)
+    a.move(700, 860)
+    time.sleep(1)
+    return "console"
+
+
+def wall(a, i, name):
+    """One preview for the wall on the home page: only the Content pane is kept (see crop in shot)."""
+    a.go(f"{H}/Desktop/Kitchen renovation")
+    a.key("ctrl+shift+e")
+    a.kind(1389, "Content")
+    a.click(330, row(i))
+    a.move(400, 760)
+    time.sleep(1.5)
+    return name
+
+
+for _i, _n in ((4, "plan"), (0, "costs"), (3, "form"), (2, "floorplan"), (5, "quote")):
+    SCENES[f"wall_{_n}"] = lambda a, i=_i, n=_n: wall(a, i, f"wall-{n}")
+CROP = {"wall-video": (742, 106, 1428, 487), "wall-": (736, 140, 1432, 874)}
 
 
 @scene
@@ -240,14 +306,9 @@ def editor(a):
 
 @scene
 def editor_live(a):
-    a.go(f"{H}/Documents")
-    a.key("ctrl+shift+e")
-    a.key("ctrl+shift+e")
-    a.key("ctrl+shift+b")
-    a.kind(900, "Preview")
-    a.click(300, row(6))
+    files_preview(a, "Documents", 6)
     a.key("F4", wait=1.0)
-    a.click(800, 404)  # end of the "Vik" line
+    a.click(1100, 404)  # end of the "Vik" line
     a.key("End")
     a.key("Return")
     a.key("minus", "space", "bracketleft", "space", "bracketright", "space")
@@ -255,10 +316,32 @@ def editor_live(a):
     a.key("Return")
     a.key("minus", "space", "bracketleft", "space", "bracketright", "space")
     a.type("Whale-watching tour")
-    a.click(692, 120)
+    a.click(1166, 120)  # Live
     time.sleep(1)
+    a.key("ctrl+shift+b", wait=1)
     a.move(1000, 800)
     return "editor-live"
+
+
+def start_sftp():
+    """The demo SFTP server on 127.0.0.1:2222; run inside a sandbox, so it stops with the app."""
+    log = open(TMP / "sftp.log", "w")
+    subprocess.Popen([sys.executable, str(Path(__file__).parent / "demo_sftp_server.py"), str(TMP / "sftp-root"), "2222"],
+                     stdout=log, stderr=log)
+    time.sleep(2)
+
+
+def seed_activity():
+    start_sftp()
+    roll = HOME / "Photos/Camera roll 2024"
+    roll.mkdir(parents=True, exist_ok=True)
+    for i in range(800):
+        (roll / f"IMG_{4000 + i}.jpg").write_bytes(os.urandom(150_000 + i * 250))
+
+
+for _n in ("sftp_hostkey", "sftp"):
+    SEEDS[_n] = start_sftp
+SEEDS["sync_activity"] = seed_activity
 
 
 @scene
@@ -374,7 +457,7 @@ def _seed_video():
     seed_media(VIDEOS, index=0, position=7.0)
 
 
-SEEDS["player_menu"] = SEEDS["subtitles"] = SEEDS["equalizer"] = SEEDS["video"]
+SEEDS["wall_video"] = SEEDS["player_menu"] = SEEDS["subtitles"] = SEEDS["equalizer"] = SEEDS["video"]
 
 
 def play_video(a):
@@ -409,6 +492,12 @@ def video(a):
     time.sleep(1.0)
     a.move(1000, 850)
     return "video"
+
+
+@scene
+def wall_video(a):
+    video(a)
+    return "wall-video"
 
 
 @scene
@@ -572,7 +661,7 @@ def sync_tree(a):
 
 @scene
 def sync_activity(a):
-    # needs tools/demo_sftp_server.py on :2222 and ~800 temporary files in Photos/Camera roll 2024
+    # seed_activity starts the SFTP server and adds 800 files; use a throwaway demo home
     a.go(f"{H}/Photos")
     a.click(1421, 888)  # open the Activity panel from the status bar
     time.sleep(1)
@@ -703,7 +792,8 @@ def run(names, themes):
             a.start()
             try:
                 out = SCENES[n](a)
-                a.shot(out, None if n.startswith("accent") else theme)
+                a.shot(out, None if n.startswith("accent") else theme,
+                       next((c for k, c in CROP.items() if out.startswith(k)), None))
                 print("saved", out, theme)
             finally:
                 a.stop()

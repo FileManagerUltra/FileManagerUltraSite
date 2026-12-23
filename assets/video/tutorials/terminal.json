@@ -1,0 +1,29 @@
+{
+ "duration": 20.8,
+ "steps": [
+  [
+   0.0,
+   "Ctrl+Shift+Tab, then T, opens a terminal in the folder you are in."
+  ],
+  [
+   2.3,
+   "Run any command-line tool, full-screen ones too."
+  ],
+  [
+   4.4,
+   "The file list follows what happens in the terminal: todo.md appears by itself."
+  ],
+  [
+   7.1,
+   "Drag a file onto the terminal and its path is typed for you."
+  ],
+  [
+   12.4,
+   "Terminals keep 5,000 to 1,000,000 rows of history. Set it in Preferences, Terminal."
+  ],
+  [
+   17.1,
+   "Right-click for Copy and Paste. If a program uses the mouse itself, hold Shift."
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "duration": 32.3,
+ "steps": [
+  [
+   0.0,
+   "Select a log file. Errors are red and warnings are amber."
+  ],
+  [
+   2.8,
+   "Pick a level to hide the rest."
+  ],
+  [
+   7.6,
+   "Search narrows the list further. Tick .* to use a regular expression."
+  ],
+  [
+   12.9,
+   "Time limits the log to the last minutes, hours or days, or to dates you type."
+  ],
+  [
+   20.4,
+   "Live tail shows new lines the moment they are written, also over SFTP."
+  ],
+  [
+   26.0,
+   "Mark draws a line in the log, so you can see what came after it."
+  ]
+ ]
+}

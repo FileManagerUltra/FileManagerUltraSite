@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Media player – FileManagerUltra</title>
+  <meta name="description" content="The FileManagerUltra Media pane: queue, playlists, equalizer, audiobooks, video, subtitles, keys and ffmpeg.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/media-player.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html" aria-current="page">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>The Media player</h1>
+        <p>Music, audiobooks and video, in a pane or in the background.</p>
+        <a class="film" href="media.html"><img src="../assets/video/tutorials/media.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Music and video</b>A player in a pane, with a queue</span></a>
+        <h2 id="play"><a class="self" href="#play">Play something</a></h2>
+        <p>Open a Media pane with <kbd>Ctrl+Shift+Tab</kbd>, then <kbd>M</kbd>. Drop files on the player to play them right away, or on the playlist to queue them where the line shows. A folder you add becomes a folder in the playlist, which you can fold, rename and move.</p>
+        <p>Double-clicking a song in a Files pane opens your default player. Preferences, Media, Opening files changes that to the Media pane, separately for audio and video.</p>
+        <p>Playback goes on when you close the pane or switch workspace. The status bar keeps the buttons, and the media keys on your keyboard work too.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/media-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="The Media pane with cover art, a playlist and album folders.">
+        </picture></figure>
+        <h2 id="keys"><a class="self" href="#keys">Keys</a></h2>
+        <table class="keys"><tbody>
+          <tr><td><kbd>Space</kbd> or <kbd>K</kbd></td><td>Play and pause</td></tr>
+          <tr><td><kbd>Left</kbd> <kbd>Right</kbd></td><td>5 seconds back and forward</td></tr>
+          <tr><td><kbd>J</kbd> <kbd>L</kbd></td><td>10 seconds back and forward</td></tr>
+          <tr><td><kbd>0</kbd> to <kbd>9</kbd></td><td>Jump to 0% to 90%</td></tr>
+          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Start and end</td></tr>
+          <tr><td><kbd>Up</kbd> <kbd>Down</kbd> <kbd>M</kbd></td><td>Volume and mute</td></tr>
+          <tr><td><kbd>N</kbd> <kbd>P</kbd></td><td>Next and previous</td></tr>
+          <tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Slower and faster, 0.5× to 3×</td></tr>
+          <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>One frame back and forward, while paused</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Full screen; <kbd>Esc</kbd> leaves it</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Subtitles</td></tr>
+          <tr><td><kbd>G</kbd> <kbd>H</kbd></td><td>Subtitles 0.1 seconds earlier or later</td></tr>
+        </tbody></table>
+        <h2 id="menu"><a class="self" href="#menu">The right-click menu</a></h2>
+        <p>Right-click the player for audio tracks, subtitles, the equalizer, a sleep timer, an A-B loop and speed. Only what applies to the file is shown.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/equalizer-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/equalizer-light.webp" width="1440" height="900" loading="lazy" alt="The ten-band equalizer with the Loudness preset.">
+        </picture></figure>
+        <h2 id="books"><a class="self" href="#books">Audiobooks</a></h2>
+        <p><code>.m4b</code> files, files tagged Audiobook and folders you mark with <b>Treat as audiobook</b> get skip buttons, chapters and bookmarks. The seek bar covers the whole book, even when it is spread over many files, and the app remembers where you stopped and how fast you listen.</p>
+        <h2 id="video"><a class="self" href="#video">Video and subtitles</a></h2>
+        <p>Video needs <a href="../install.html#ffmpeg">ffmpeg</a>. A subtitle file with the same name as the video, such as <code>film.en.srt</code>, is found by itself. Preferences, Media sets the size, colours and position, with a preview that tells you how readable it is.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/video-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/video-light.webp" width="1440" height="900" loading="lazy" alt="A video with a subtitle line in the Media pane.">
+        </picture></figure>
+        <h3 class="ask" id="dvd"><a class="self" href="#dvd">DVDs</a></h3>
+        <p>DVD images (<code>.iso</code>) and <code>.vob</code> files play directly. An image has to be on this computer, not on a server.</p>
+        <p class="nextup"><a class="btn" href="shortcuts.html">Next: Keyboard shortcuts</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

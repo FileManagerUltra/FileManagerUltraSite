@@ -1,0 +1,25 @@
+{
+ "duration": 15.9,
+ "steps": [
+  [
+   0.0,
+   "Ctrl+F searches the folder you are in. Ctrl+Shift+F searches all local drives."
+  ],
+  [
+   1.8,
+   "Type part of a name or a pattern, then press Enter."
+  ],
+  [
+   4.1,
+   "Containing finds files with these words in them."
+  ],
+  [
+   8.7,
+   "Filter results narrows the list by name. Click a column to sort."
+  ],
+  [
+   11.7,
+   "The folder button opens the folder with the file selected."
+  ]
+ ]
+}

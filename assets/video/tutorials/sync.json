@@ -1,0 +1,29 @@
+{
+ "duration": 44.5,
+ "steps": [
+  [
+   0.0,
+   "Highlight a folder and choose File, Synchronize Folders."
+  ],
+  [
+   4.2,
+   "Choose the two folders. Either can be on a share or a server."
+  ],
+  [
+   13.5,
+   "Copy what is new, make an exact copy, or merge both ways."
+  ],
+  [
+   19.0,
+   "Deleted files go to the trash if you like, and files are compared by size and date or by content. The recommended answer is already chosen."
+  ],
+  [
+   29.1,
+   "Files that match a pattern here are never copied."
+  ],
+  [
+   34.9,
+   "Review lists every copy and every delete. Nothing changes until you press Start."
+  ]
+ ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Content pane – FileManagerUltra</title>
+  <meta name="description" content="The FileManagerUltra Content pane: previews, tables, PDFs, images, comparing files, the text editor with live preview, and log viewing.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/content-pane.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html" aria-current="page">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>The Content pane</h1>
+        <p>One pane that shows, compares and edits whatever you select.</p>
+        <a class="film" href="previews.html"><img src="../assets/video/tutorials/previews.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Preview any file</b>Documents, tables, photos, PDFs and more</span></a>
+        <h2 id="show"><a class="self" href="#show">Show a file</a></h2>
+        <p><kbd>Ctrl+Shift+P</kbd> opens a Content pane beside your files. It follows the pane you are in. To keep one file in it, use the <b>Active pane</b> menu at its top left.</p>
+        <p>Its header says what it is doing: Preview, Editing, Read-only, Compare, Live log or Folder. <kbd>Ctrl+F</kbd> finds text, with <kbd>F3</kbd> for the next match, and a strip beside the scroll bar shows where all matches are.</p>
+        <p>Images on web addresses inside a Markdown file load only when you allow it.</p>
+        <h2 id="tables"><a class="self" href="#tables">Tables</a></h2>
+        <p>CSV and TSV files open as a table. Click a header to sort and <kbd>Shift</kbd>+click a second one. Filter the rows, go to a row number, or open the Record panel to read one row in full. Drag over cells and copy them as CSV, Markdown, HTML, Jira or tab-separated text.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/csv-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/csv-light.webp" width="1440" height="900" loading="lazy" alt="A CSV file of orders as a table, filtered and sorted, with the Record panel open.">
+        </picture></figure>
+        <h2 id="pdf"><a class="self" href="#pdf">PDFs</a></h2>
+        <p>Read with bookmarks, links and Find, on light or dark pages. <b>Fill &amp; Sign</b> fills in form fields and adds a signature you draw, type or load from a picture, or a digital one with your certificate. <b>Save copy</b> writes a filled copy next to the original.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/pdf-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/pdf-light.webp" width="1440" height="900" loading="lazy" alt="A PDF form being filled in, with the Fill and Sign buttons at the right.">
+        </picture></figure>
+        <h2 id="images"><a class="self" href="#images">Pictures</a></h2>
+        <p>Fit the picture or show it at 100%, zoom in and drag it around. <b>Thumbnails</b> turns the pane into a grid of the whole folder. Camera RAW photos show the picture the camera stored in them.</p>
+        <h2 id="compare"><a class="self" href="#compare">Compare two files</a></h2>
+        <p>Right-click a file and choose <b>Compare With</b>. The differences show side by side, word by word; <kbd>F7</kbd> and <kbd>Shift+F7</kbd> go to the next and previous one. Pictures are compared as pictures: side by side, with a divider you drag, or as a map of changed pixels.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/diff-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/diff-light.webp" width="1440" height="900" loading="lazy" alt="A side by side diff of a source file in the Content pane.">
+        </picture></figure>
+        <h2 id="editor"><a class="self" href="#editor">The editor</a></h2>
+        <p><kbd>F4</kbd> turns the preview into an editor, at the place you were reading. <kbd>F4</kbd> again goes back. Your edits are saved when you leave the editor; turn that off in Preferences, Editor if you would rather be asked.</p>
+        <table class="keys"><tbody>
+          <tr><td><kbd>Ctrl+F</kbd></td><td>Find and replace, with regular expressions if you like</td></tr>
+          <tr><td><kbd>Ctrl+G</kbd></td><td>Go to a line</td></tr>
+          <tr><td><kbd>Ctrl+/</kbd></td><td>Comment or uncomment</td></tr>
+          <tr><td><kbd>Alt+Up</kbd> <kbd>Alt+Down</kbd></td><td>Move lines</td></tr>
+          <tr><td><kbd>Alt+Shift+Down</kbd></td><td>Duplicate lines</td></tr>
+          <tr><td><kbd>Ctrl+Shift+K</kbd></td><td>Delete lines</td></tr>
+          <tr><td><kbd>Ctrl+Shift+[</kbd> <kbd>Ctrl+Shift+&#93;</kbd></td><td>Fold and unfold</td></tr>
+        </tbody></table>
+        <p><b>Live</b> opens a second Content pane that shows your Markdown, HTML, SVG or diagram while you type. Files up to 1 GB open, on this computer or on a server. A file that another program changed is never overwritten without asking.</p>
+        <a class="film" href="editor.html"><img src="../assets/video/tutorials/editor.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Edit text in place</b>F4 turns the preview into an editor</span></a>
+        <h2 id="logs"><a class="self" href="#logs">Logs</a></h2>
+        <p>Log files get colours by level and their own bar: a level to show, a search field, a time range and <b>Live tail</b>, which adds new lines as they are written. <b>Mark</b> (<kbd>Ctrl+Shift+M</kbd>) draws a line in the log, so you can see what came after it. The time filter works in UTC.</p>
+        <a class="film" href="logs.html"><img src="../assets/video/tutorials/logs.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Follow a log</b>Filter, search and watch it live</span></a>
+        <p class="nextup"><a class="btn" href="git-and-terminals.html">Next: Git and terminals</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

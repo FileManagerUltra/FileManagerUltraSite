@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files and folders – FileManagerUltra</title>
+  <meta name="description" content="Working with files in FileManagerUltra: copy, move, rename, undo, select, filter, views, find, archives, permissions, drag and drop.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/files-and-folders.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html" aria-current="page">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Files and folders</h1>
+        <p>Copy, rename, select, search, zip. The daily work, and how to take it back.</p>
+        <a class="film" href="files.html"><img src="../assets/video/tutorials/files.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Copy, move, undo</b>Everyday file actions, and how to take them back</span></a>
+        <h2 id="actions"><a class="self" href="#actions">File actions</a></h2>
+        <table class="keys"><tbody>
+          <tr><td><kbd>F5</kbd></td><td>Copy to the other pane</td></tr>
+          <tr><td><kbd>F6</kbd></td><td>Move to the other pane</td></tr>
+          <tr><td><kbd>Ctrl+C</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+V</kbd></td><td>Copy, cut and paste</td></tr>
+          <tr><td><kbd>Ctrl+Shift+D</kbd></td><td>Duplicate in the same folder</td></tr>
+          <tr><td><kbd>F2</kbd></td><td>Rename</td></tr>
+          <tr><td><kbd>F7</kbd></td><td>New folder</td></tr>
+          <tr><td><kbd>Shift+F7</kbd></td><td>New file</td></tr>
+          <tr><td><kbd>F8</kbd></td><td>Move to the trash</td></tr>
+          <tr><td><kbd>Shift+Delete</kbd></td><td>Delete permanently, after a question</td></tr>
+          <tr><td><kbd>Ctrl+Z</kbd></td><td>Undo</td></tr>
+        </tbody></table>
+        <h2 id="drag"><a class="self" href="#drag">Drag and drop</a></h2>
+        <p>Drop files on a folder in the list, on the tree or on another pane. Hold <kbd>Ctrl</kbd> to copy or <kbd>Shift</kbd> to move. On Linux and Windows you can also drag files into another program, such as a mail or an upload field.</p>
+        <h2 id="jobs"><a class="self" href="#jobs">While it runs</a></h2>
+        <p>Copies, moves and deletes run in the background. The Activity panel shows how far they are and has a Cancel button. If a file with that name exists already, you choose: keep it, overwrite it, or keep both. <b>Apply to all</b> gives the same answer for the rest.</p>
+        <h2 id="select"><a class="self" href="#select">Select and filter</a></h2>
+        <p>Click with <kbd>Shift</kbd> for a range or <kbd>Ctrl</kbd> for single files. <kbd>Ctrl+A</kbd> selects all, <kbd>Ctrl+Shift+A</kbd> none, <kbd>Ctrl+Shift+I</kbd> the opposite. <kbd>Ctrl+Shift+S</kbd> selects by pattern, for example <code>*.jpg;*.png</code>.</p>
+        <p>Start typing to filter the list. <kbd>Enter</kbd> keeps the filter and goes back to the files, <kbd>Esc</kbd> clears it.</p>
+        <h2 id="views"><a class="self" href="#views">Views and columns</a></h2>
+        <p>The button at the right of the column header switches between three views: <b>List</b> shows names only, <b>Regular</b> adds size, date and type, and <b>Details</b> shows the columns you choose. Right-click the header in Details to pick from more than 50 columns. Click a column to sort by it; drag its edge to resize it and double-click the edge to fit it.</p>
+        <p>Each pane keeps its own view. Preferences, Files sets the one new panes start in.</p>
+        <a class="film" href="views.html"><img src="../assets/video/tutorials/views.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Views and Properties</b>See more per file, and why something is not allowed</span></a>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/details-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Two panes in Details view: photos with camera, lens and exposure, and songs with artist, album and duration.">
+        </picture></figure>
+        <h2 id="properties"><a class="self" href="#properties">Properties and permissions</a></h2>
+        <p><kbd>Alt+Enter</kbd> opens Properties. It says whether you can open, change or delete the item, and why not. Click the Permissions line for the checkboxes, the owner and the group. A change that needs an administrator is offered as <b>Apply as administrator</b>, and your system asks for the password.</p>
+        <h2 id="find"><a class="self" href="#find">Find Files</a></h2>
+        <p><kbd>Ctrl+F</kbd> searches the folder you are in, <kbd>Ctrl+Shift+F</kbd> all local drives. Give part of a name, a pattern such as <code>*.md</code>, text inside the files, or both. Click a column to sort the results and use the filter to narrow them down. Minimize a long search and it goes on in the Activity panel.</p>
+        <p>Find Files also searches SFTP servers and network shares.</p>
+        <a class="film" href="find.html"><img src="../assets/video/tutorials/find.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Find any file</b>By name, by content, then narrow it down</span></a>
+        <h2 id="archives"><a class="self" href="#archives">Archives</a></h2>
+        <p>Press <kbd>Enter</kbd> on a zip, tar, 7z, RAR or ISO file and it opens like a folder; <kbd>Backspace</kbd> leaves it. Zip, tar and 7z archives can be changed: copy files in, rename, delete, then press <b>Save</b> in the bar above the list. Until then nothing is written, and <b>Discard</b> forgets the changes.</p>
+        <p>Right-click, Archive has <b>Extract Here</b>, <b>Extract To</b>, <b>Add to name.zip</b> and <b>Compress To</b>, with a password, a level and parts if you want them.</p>
+        <a class="film" href="archives.html"><img src="../assets/video/tutorials/archives.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Archives as folders</b>Walk into a zip, add a file, save</span></a>
+        <h3 class="ask" id="rar"><a class="self" href="#rar">RAR files do not open</a></h3>
+        <p>RAR needs 7-Zip or unrar on your computer. Install one, for example with <code>sudo apt install 7zip</code>, or choose a program in Preferences, Files, RAR program.</p>
+        <h2 id="bookmarks"><a class="self" href="#bookmarks">Bookmarks</a></h2>
+        <p><kbd>Ctrl+D</kbd> adds the current folder to Bookmarks. Bookmarks can point to a server, a share or a folder inside an archive too.</p>
+        <p class="nextup"><a class="btn" href="content-pane.html">Next: The Content pane</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

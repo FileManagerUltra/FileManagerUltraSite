@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work on a server – FileManagerUltra</title>
+  <meta name="description" content="Work on a server: a short tutorial film for FileManagerUltra with clickable steps. Sign in once and the server is a pane like any other. Copy with F5, read files where they are.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/remote.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body data-film="remote">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="issue">
+      <p class="crumb"><a href="index.html">Documentation</a> / Film 10 of 15</p>
+      <div class="ttl"><h1>Work on a server</h1><span class="bam" aria-hidden="true">Hello?</span></div>
+      <p class="lead">Sign in once and the server is a pane like any other. Copy with F5, read files where they are.</p>
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="../assets/video/tutorials/remote.webp" width="1280" height="800">
+          <source src="../assets/video/tutorials/remote.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/video/tutorials/remote.vtt" srclang="en" label="English">
+          Your browser does not play this video. <a href="../assets/video/tutorials/remote.mp4">Download it</a>.
+        </video>
+        <div class="stepbox">
+          <ol class="steps">
+            <li><button type="button" data-t="0.0">File, Connect to Server opens a connection to any SSH server.</button></li>
+            <li><button type="button" data-t="4.1">Fill in the host, your user name, and a password or key file. Passwords are never written to disk.</button></li>
+            <li><button type="button" data-t="11.4">The first time, compare the key with the one your server's owner gave you. If it ever changes, the app refuses to connect.</button></li>
+            <li><button type="button" data-t="17.7">Browse, rename and delete as if the files were on this computer.</button></li>
+            <li><button type="button" data-t="21.2">Select a file and press F5: it is copied to the server in the background.</button></li>
+            <li><button type="button" data-t="25.4">A Content pane previews remote files too, without a copy to clean up.</button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="under">
+        <div class="prose">
+          <h2>Keys to remember</h2>
+        <table class="keys"><tbody>
+          <tr><td><kbd>Ctrl+L</kbd></td><td>Type an address, such as <code>sftp://me@server/www</code></td></tr>
+          <tr><td><kbd>F5</kbd></td><td>Copy to the other pane, in the background</td></tr>
+          <tr><td><kbd>Ctrl+D</kbd></td><td>Bookmark the folder</td></tr>
+          <tr><td><kbd>Ctrl+R</kbd></td><td>Refresh</td></tr>
+        </tbody></table>
+          <p>Passwords are never written to disk. A saved server keeps its address, user name and key file only.</p>
+          <p>More in the manual: <a href="servers-and-devices.html">Servers, shares and phones</a>.</p>
+        </div>
+        <aside class="try"><h2>Your turn</h2>
+          <label><input type="checkbox"><span>Connect to a server you know</span></label>
+          <label><input type="checkbox"><span>Compare the host key</span></label>
+          <label><input type="checkbox"><span>Copy a file to it with <kbd>F5</kbd></span></label>
+          <label><input type="checkbox"><span>Preview a remote file</span></label>
+          <div class="win" aria-live="polite"></div>
+        </aside>
+      </div>
+      <p class="nextup"><a class="btn secondary" href="index.html">All films</a><a class="btn" href="media.html">Next: Music and video</a></p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

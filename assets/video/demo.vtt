@@ -1,13 +1,16 @@
 WEBVTT
 
-00:00:01.000 --> 00:00:08.663
-Code: files, a Git-aware preview and a terminal side by side
+00:00:00.000 --> 00:00:06.200
+Split the window into as many panes as you need.
 
-00:00:08.663 --> 00:00:16.339
-Ops: a log file with level colouring and filters
+00:00:06.200 --> 00:00:12.200
+Read a change side by side before you commit it.
 
-00:00:16.339 --> 00:00:24.011
-Media: pictures as thumbnails, ready to select and compare
+00:00:12.200 --> 00:00:17.600
+Select a file and see it: documents, tables, photos, PDFs.
 
-00:00:24.011 --> 00:00:28.514
-Saved workspaces reopen the layout you left
+00:00:17.600 --> 00:00:23.200
+Filter a log and follow it live.
+
+00:00:23.200 --> 00:00:30.000
+Drop a video on the player.

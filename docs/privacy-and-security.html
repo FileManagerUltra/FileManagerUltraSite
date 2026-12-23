@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and security – FileManagerUltra</title>
+  <meta name="description" content="How FileManagerUltra handles your data: update checks, passwords, host keys, remote images, untrusted archives, and local files.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/privacy-and-security.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html" aria-current="page">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Privacy and security</h1>
+        <p>What the app keeps, what it sends, and what it checks.</p>
+        <h2 id="sends"><a class="self" href="#sends">What it sends</a></h2>
+        <p>At startup the app asks GitHub whether there is a newer version. GitHub sees your IP address and the app's version. Turn it off with <b>Check for updates at startup</b> in Preferences. It also connects to the servers and devices you open, and it asks devices on your own network for file shares while the Network folder is open. ffmpeg for Windows is downloaded only when you ask for it.</p>
+        <h2 id="keeps"><a class="self" href="#keeps">What it keeps on your computer</a></h2>
+        <ul>
+          <li>Your settings, bookmarks, workspaces and saved servers. On Linux and macOS, only your account can read those files.</li>
+          <li>Thumbnails, and where you stopped in audiobooks and videos. Both can be cleared in Preferences.</li>
+          <li>Host keys of servers you trusted.</li>
+        </ul>
+        <h2 id="passwords"><a class="self" href="#passwords">Passwords</a></h2>
+        <p>Passwords are never written to disk. They stay in memory until you disconnect, or until you quit if you ask for that. They never appear in the Console or in error messages.</p>
+        <h2 id="servers"><a class="self" href="#servers">Servers</a></h2>
+        <p>The first time you connect to an SFTP server you confirm its key. If that key changes later, the app refuses to connect.</p>
+        <h2 id="files"><a class="self" href="#files">Files from others</a></h2>
+        <ul>
+          <li>Extracting an archive never writes outside its own folder, and one that would unpack to over 1,000 times its size asks first.</li>
+          <li>RTF and Markdown documents fetch nothing by themselves: remote pictures load only when you allow them.</li>
+          <li>Scripts ask before they run.</li>
+          <li>A signed PDF shows whether the signature is still intact.</li>
+        </ul>
+        <h2 id="git"><a class="self" href="#git">Git</a></h2>
+        <p>Reading the status of a repository runs nothing from its configuration. Commit, push and switching branches run your own <code>git</code>, including hooks.</p>
+        <h2 id="source"><a class="self" href="#source">See for yourself</a></h2>
+        <p>The app is open source, and every release is built in public by GitHub Actions. If you find a security problem, <a href="https://github.com/FileManagerUltra/FileManagerUltra">tell the project on GitHub</a>.</p>
+        <p class="nextup"><a class="btn" href="first-steps.html">Next: First steps</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

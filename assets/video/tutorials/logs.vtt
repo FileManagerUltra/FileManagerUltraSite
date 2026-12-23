@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.805
+Select a log file. Errors are red and warnings are amber.
+
+00:00:02.805 --> 00:00:07.554
+Pick a level to hide the rest.
+
+00:00:07.554 --> 00:00:12.912
+Search narrows the list further. Tick .* to use a regular expression.
+
+00:00:12.912 --> 00:00:20.405
+Time limits the log to the last minutes, hours or days, or to dates you type.
+
+00:00:20.405 --> 00:00:26.010
+Live tail shows new lines the moment they are written, also over SFTP.
+
+00:00:26.010 --> 00:00:32.277
+Mark draws a line in the log, so you can see what came after it.

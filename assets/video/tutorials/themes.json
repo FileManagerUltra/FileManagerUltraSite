@@ -1,0 +1,25 @@
+{
+ "duration": 19.4,
+ "steps": [
+  [
+   0.0,
+   "Ctrl+Shift+T switches between the dark and the light theme."
+  ],
+  [
+   1.8,
+   "Ctrl+comma opens Preferences. Colours are under Appearance."
+  ],
+  [
+   5.1,
+   "Choose an accent, or type any colour as #rrggbb."
+  ],
+  [
+   11.4,
+   "Density changes the space between rows. Minimal pane headers hide their buttons."
+  ],
+  [
+   15.2,
+   "Changes apply right away. Press Close when you are happy."
+  ]
+ ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File types – FileManagerUltra</title>
+  <meta name="description" content="Which files FileManagerUltra can preview, edit and play: documents, tables, images, camera RAW, PDF, logs, code, audio, video and archives.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/file-types.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html" aria-current="page">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>File types</h1>
+        <p>What the Content pane does with each kind of file.</p>
+        <p>The app chooses by file name. Change that in Preferences, Content: pick a type and add your own patterns, for example <code>*.trace</code> for logs.</p>
+        <div class="scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">Files</th><th scope="col">What you can do</th></tr></thead><tbody>
+          <tr><td>Markdown</td><td><code>.md .markdown</code></td><td>Read it as a document, with tables, tasks, pictures and Mermaid diagrams; edit</td></tr>
+          <tr><td>RTF</td><td><code>.rtf</code></td><td>Read it as a document</td></tr>
+          <tr><td>PDF</td><td><code>.pdf</code></td><td>Read, find, fill in, sign</td></tr>
+          <tr><td>Tables</td><td><code>.csv .tsv .tab</code></td><td>Sort, filter, copy cells, read one record; edit as text</td></tr>
+          <tr><td>Data</td><td><code>.json .geojson .yaml .toml .xml .plist</code></td><td>Read with colours, <b>Pretty</b> layout; edit</td></tr>
+          <tr><td>Web pages</td><td><code>.html .htm</code></td><td>Read the source with colours; edit with Live preview</td></tr>
+          <tr><td>Logs</td><td><code>.log .log.gz syslog dmesg</code> and more</td><td>Filter by level, text and time; Live tail</td></tr>
+          <tr><td>Pictures</td><td><code>.png .jpg .gif .webp .bmp .ico</code></td><td>Zoom, turn, compare, thumbnails</td></tr>
+          <tr><td>Drawings</td><td><code>.svg .svgz</code></td><td>See the drawing or its source, compare; edit</td></tr>
+          <tr><td>Camera RAW</td><td><code>.dng .cr2 .nef .arw .orf</code> and more</td><td>See the picture the camera stored inside</td></tr>
+          <tr><td>Audio</td><td><code>.mp3 .flac .ogg .wav .m4a .aac .m4b</code></td><td>Play. With ffmpeg also <code>.wma .opus .ape</code> and others</td></tr>
+          <tr><td>Video</td><td><code>.mp4 .mkv .mov .avi .webm .m2ts .vob</code> and more</td><td>Play with subtitles; needs ffmpeg</td></tr>
+          <tr><td>Archives</td><td><code>.zip .tar .tar.gz .tar.xz .tar.zst .7z</code></td><td>Open as a folder, change and save</td></tr>
+          <tr><td>Read-only archives</td><td><code>.rar .iso</code></td><td>Open as a folder. RAR needs 7-Zip or unrar</td></tr>
+          <tr><td>Code and text</td><td>Anything that is text</td><td>Read with colours, find; edit</td></tr>
+        </tbody></table></div>
+        <h2 id="code"><a class="self" href="#code">Languages with colours in the editor</a></h2>
+        <p>Rust, Python, JavaScript, TypeScript, C, C++, Go, Java, PHP, SQL, shell, HTML, CSS, XML, Markdown, JSON, YAML and TOML.</p>
+        <h2 id="big"><a class="self" href="#big">Big files</a></h2>
+        <p>Text previews show files up to 1 GB whole, and a part of anything larger. CSV files of several gigabytes open right away and go on loading in the background.</p>
+        <a class="film" href="previews.html"><img src="../assets/video/tutorials/previews.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Preview any file</b>Documents, tables, photos, PDFs and more</span></a>
+        <p class="nextup"><a class="btn" href="troubleshooting.html">Next: Troubleshooting</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -616,17 +616,22 @@ for n in range(1, 6):
            "genre": "Audiobook"}, 77, 25, codec=("-c:a", "libmp3lame", "-b:a", "48k", "-ac", "1"))
 
 
-def video(path, seconds, source, days_ago, seed):
+def video(path, seconds, source, days_ago, seed, look="null"):
     p = home / path
     p.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg("-f", "lavfi", "-t", str(seconds), "-i", f"{source}:s=1280x720:r=25", "-f", "lavfi", "-i", tone(seed, seconds),
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
+           "-vf", look, "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "96k", "-shortest", "-metadata", f"title={p.stem}", str(p))
     stamp(p, days_ago)
     return p
 
 
-v = video("Videos/Fractal Zoom.mp4", 90, "mandelbrot=end_scale=0.01:end_pts=2250", 4, 55)
+# The site's colours: the set is ink, everything around it runs from ink through orange to bone.
+SITE_COLOURS = ("extractplanes=r,format=gbrp,lutrgb="
+                "r='clip(if(lt(val,150),11+244*val/150,255-11*(val-150)/105),0,255)':"
+                "g='clip(if(lt(val,150),13+64*val/150,77+164*(val-150)/105),0,255)':"
+                "b='clip(if(lt(val,150),18+13*val/150,31+203*(val-150)/105),0,255)'")
+v = video("Videos/Fractal Zoom.mp4", 90, "mandelbrot=end_scale=0.01:end_pts=2250:inner=black", 4, 55, SITE_COLOURS)
 subs = [(2, 7, "We start with the whole Mandelbrot set."), (8, 14, "Every point is tested: does it stay bounded?"),
         (15, 21, "The colours show how quickly points escape."), (22, 28, "Zooming in, the edge never gets simpler."),
         (31, 37, "Small copies of the whole set appear."), (40, 46, "There is always more detail to find.")]
@@ -635,4 +640,7 @@ subs = [(2, 7, "We start with the whole Mandelbrot set."), (8, 14, "Every point 
 video("Videos/Colour Gradients.mp4", 45, "gradients=speed=0.02:n=4:seed=5", 11, 63)
 video("Downloads/holiday-video.mp4", 20, "gradients=speed=0.05:seed=9", 6, 12)
 shutil.rmtree(tmp)
+import demo_extras  # noqa: E402  (kept apart so it can be rerun without the slow media part)
+
+demo_extras.main(home)
 print(f"demo home ready: {home}")

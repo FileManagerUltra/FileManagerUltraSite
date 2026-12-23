@@ -1,0 +1,29 @@
+{
+ "duration": 21.7,
+ "steps": [
+  [
+   0.0,
+   "Ctrl+Shift+J, or the terminal icon in the status bar, opens the Console."
+  ],
+  [
+   2.7,
+   "Every file job, sync, connection and Git command is listed as it happens."
+  ],
+  [
+   7.5,
+   "Click the triangle to see each file in the job."
+  ],
+  [
+   10.7,
+   "Show one source only: jobs, sync, SFTP, SMB, Git, phones or the network."
+  ],
+  [
+   15.6,
+   "Choose Warnings and errors to find a problem quickly."
+  ],
+  [
+   18.9,
+   "Copy or Save keeps the listed lines. Passwords never appear in the Console."
+  ]
+ ]
+}

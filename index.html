@@ -30,246 +30,221 @@
   }
   </script>
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script>
     // Sections that moved off this page when the site was split up: keep old links working.
     (function () {
       var moved = { screenshots: "features.html#previews", accents: "features.html#accents", ai: "features.html#ai",
-                    remote: "features.html#remote", install: "install.html", status: "install.html#status" };
+                    remote: "features.html#remote", install: "install.html", status: "install.html#status",
+                    features: "features.html", "views-teaser": "features.html#views", "archives-teaser": "features.html#archives",
+                    "editor-teaser": "features.html#editor", "pdf-csv": "features.html#pdf", "sync-teaser": "sync.html",
+                    "media-teaser": "features.html#media" };
       var to = moved[location.hash.slice(1)];
       if (to) location.replace(to);
     })();
   </script>
   <script src="assets/theme.js" defer></script>
+  <script src="assets/site.js" defer></script>
   <script src="assets/lightbox.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>FileManagerUltra</span></a>
-      <nav aria-label="Main">
-        <a href="features.html">Features</a>
-        <a href="features.html#media">Media</a>
-        <a href="sync.html">Sync</a>
-        <a href="download.html">Download</a>
-        <a href="install.html">Install</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
-      </nav>
-      <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-mode="light" aria-pressed="false">Light</button>
-        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
-      </div>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="sync.html">Sync</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
     </div>
+    <a class="btn" href="download.html">Download</a>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap">
-        <span class="badge">Beta · Apache 2.0 licensed</span>
-        <a class="badge new" href="features.html#phones">New in 0.6.0: phones as drives over USB</a>
-        <h1>FileManagerUltra</h1>
-        <p class="tagline">A multi-pane file manager with as many panes and flexibility as you need.</p>
-        <p class="lead">For Linux, macOS and Windows, written in Rust with a native UI. No Electron, no webview.</p>
-        <div class="cta">
-          <a class="btn" href="download.html">Download</a>
-          <a class="btn secondary" href="https://github.com/FileManagerUltra/FileManagerUltra">View on GitHub</a>
-          <a class="btn secondary sponsor" href="https://github.com/sponsors/FileManagerUltra"><svg class="heart" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.2 6.9 13.2C3 9.7.5 7.4.5 4.6.5 2.3 2.3.5 4.6.5c1.3 0 2.5.6 3.4 1.6C8.9 1.1 10.1.5 11.4.5c2.3 0 4.1 1.8 4.1 4.1 0 2.8-2.5 5.1-6.4 8.6Z"/></svg>Sponsor</a>
-        </div>
-        <figure class="shot">
-          <picture>
-            <source srcset="assets/screens/hero-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/hero-light.webp" width="1440" height="900" alt="FileManagerUltra with two file panes stacked on the left, Downloads above Documents, and a rendered Markdown trip plan in a Content pane on the right.">
-          </picture>
-        </figure>
-      </div>
-    </section>
-
-    <section id="views-teaser" class="alt">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.5.0</p>
-            <h2><a class="self" href="#views-teaser">See more of your files at once</a></h2>
-            <p>Files panes get three views: List puts many names side by side, Regular stays as you know it, and Details shows the columns you pick from over 50: times, permissions and owner, image size, the camera, lens and exposure of a photo, the artist, album and duration of a song, or the pages and author of a PDF.</p>
-            <p>Properties explains in plain words what you can do with an item and why something is not allowed, and changes its permissions, owner and group, locally, on SFTP servers and on Windows.</p>
-            <p><a href="features.html#views">More about views and Properties</a></p>
+    <div class="hero" id="top">
+      <div class="lock">
+        <img src="assets/emblem.svg" alt="" width="390" height="450">
+        <div>
+          <h1>FILEMANAGER<b>ULTRA</b></h1>
+          <p class="tag-line">As many panes as you need: files, terminals, Git, servers, documents and music in one window.</p>
+          <div class="go">
+            <a class="btn" href="download.html">Download free</a>
+            <a class="btn secondary" href="docs/index.html">Watch how it works</a>
+            <small>Linux, macOS and Windows. In beta. <a href="features.html#phones">New in 0.6.0: phones as drives over USB</a></small>
           </div>
-          <figure class="shot">
-            <picture>
-              <source srcset="assets/screens/details-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes in Details view. Above, the Pictures folder with the columns Size, Date taken, Dimensions, Camera model, Lens, Exposure time, F-number and ISO, for example glacier.jpg: 1280 × 853, Kestrel K9, Kestrel 70-200mm F4, 1/250 s. Below, the album Tidal Hours with Artist, Album, Track, Year, Genre, Duration and Bitrate for each song.">
-            </picture>
-          </figure>
+        </div>
+      </div>
+      <div class="screen" id="demo">
+        <video src="assets/video/demo.mp4" poster="assets/video/poster.webp" width="1280" height="800" muted loop playsinline controls preload="metadata" aria-label="A tour of FileManagerUltra: split panes, a Git diff, a log with live tail, previews and the media player.">
+          <track kind="captions" src="assets/video/demo.vtt" srclang="en" label="English">
+          <a href="assets/video/demo.mp4">Download the tour</a>
+        </video>
+      </div>
+    </div>
+
+    <section id="workspaces" class="ink">
+      <h2>Change the job, keep the window</h2>
+      <p class="lead">Set up panes for each kind of work and keep them as workspaces. Ctrl+Tab takes you back to the one you came from.</p>
+      <div class="tabs" role="tablist" aria-label="Workspaces">
+        <button type="button" role="tab" id="tab-0" aria-controls="work-0" aria-selected="true">Review code</button>
+        <button type="button" role="tab" id="tab-1" aria-controls="work-1" aria-selected="false">Follow a log</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="work-2" aria-selected="false">Play music</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="work-3" aria-selected="false">Work on a server</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="work-4" aria-selected="false">Open an archive</button>
+      </div>
+      <div class="stage">
+        <div role="tabpanel" id="work-0" aria-labelledby="tab-0">
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/git-pane-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/git-pane-light.webp" width="1440" height="900" loading="lazy" alt="A side-by-side diff in a Content pane, with the Git pane and its list of changes at the right.">
+          </picture></figure>
+          <div class="cap"><p>Every change in the repository on one side, the exact difference on the other. Tick, write a message, commit.</p><a href="docs/git.html">Watch the Git film</a></div>
+        </div>
+        <div role="tabpanel" id="work-1" aria-labelledby="tab-1" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/log-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/log-light.webp" width="1440" height="900" loading="lazy" alt="A server log with colour-coded INFO, WARN and ERROR lines and a filter bar.">
+          </picture></figure>
+          <div class="cap"><p>Live tail shows new lines as they are written, on this computer or on a server. Filter by level, text or time.</p><a href="docs/logs.html">Watch the log film</a></div>
+        </div>
+        <div role="tabpanel" id="work-2" aria-labelledby="tab-2" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/media-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="The Media pane with cover art and a playlist, next to a folder of songs.">
+          </picture></figure>
+          <div class="cap"><p>Music, audiobooks and video in a pane, with a queue, an equalizer and subtitles. It remembers where you stopped.</p><a href="docs/media.html">Watch the media film</a></div>
+        </div>
+        <div role="tabpanel" id="work-3" aria-labelledby="tab-3" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/sftp-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/sftp-light.webp" width="1440" height="900" loading="lazy" alt="A pane with folders on an SFTP server beside a local pane.">
+          </picture></figure>
+          <div class="cap"><p>Point a pane at an SFTP server or a network share. Copy, preview and edit as if the files were here.</p><a href="docs/remote.html">Watch the server film</a></div>
+        </div>
+        <div role="tabpanel" id="work-4" aria-labelledby="tab-4" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/archive-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A pane inside a zip archive, with a document from the archive in the Content pane.">
+          </picture></figure>
+          <div class="cap"><p>Press Enter on a zip and walk in. Preview a file, add another, save. Nothing to unpack first.</p><a href="docs/archives.html">Watch the archive film</a></div>
         </div>
       </div>
     </section>
 
-    <section id="archives-teaser">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.4.0</p>
-            <h2><a class="self" href="#archives-teaser">Archives open like folders</a></h2>
-            <p>Press Enter on a zip, tar, 7z, RAR or ISO file and browse it like any other folder: preview what is inside, copy files out, open archives inside archives, also on a network share or an SFTP server. Encrypted archives ask for their password, and split sets such as <code>backup.7z.001</code> open as one.</p>
-            <p>Zip, tar and 7z archives can be changed too: copy files in, rename and delete, then Save or Discard. Extract Here, Add to <em>name</em>.zip and Compress To&hellip;, with AES-256 passwords and parts, are in the right-click menu and run as background jobs.</p>
-            <p><a href="features.html#archives">More about archives</a></p>
-          </div>
-          <figure class="shot">
-            <picture>
-              <source srcset="assets/screens/archive-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/archive-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane inside archive-2025.zip in the Documents folder: the archive appears in the folder tree as a folder with Letters, Photos and Receipts below it, all in the archive colour. The Content pane beside it renders Year in review.md from inside the zip, with a highlights list and a spending table.">
-            </picture>
-          </figure>
+    <section id="look">
+      <h2>Select a file. There it is.</h2>
+      <p class="lead">The Content pane shows what you select, beside the list you are in. No other program has to start. <a href="docs/file-types.html">See what it can open</a>.</p>
+      <div class="page">
+        <div class="strip">
+          <figure style="--w:1.5;--p:top left"><picture>
+            <source srcset="assets/screens/wall-plan-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-plan-light.webp" width="696" height="734" loading="lazy" alt="A Markdown document with a checklist, shown as a document.">
+          </picture><figcaption>Plan.md</figcaption></figure>
+          <figure style="--w:1;--p:top left"><picture>
+            <source srcset="assets/screens/wall-costs-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-costs-light.webp" width="696" height="734" loading="lazy" alt="A CSV file shown as a table.">
+          </picture><figcaption>costs.csv</figcaption></figure>
+          <figure style="--w:0.9;--p:top left"><picture>
+            <source srcset="assets/screens/wall-form-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-form-light.webp" width="696" height="734" loading="lazy" alt="A PDF form with a Fill and Sign button.">
+          </picture><figcaption>permit form.pdf</figcaption></figure>
+        </div>
+        <div class="strip">
+          <figure style="--w:0.9;--p:center"><picture>
+            <source srcset="assets/screens/wall-floorplan-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-floorplan-light.webp" width="696" height="734" loading="lazy" alt="A floor plan drawing.">
+          </picture><figcaption>floorplan.svg</figcaption></figure>
+          <figure style="--w:1.7;--p:center"><picture>
+            <source srcset="assets/screens/wall-video-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-video-light.webp" width="686" height="381" loading="lazy" alt="A video playing with a subtitle line.">
+          </picture><figcaption>Fractal Zoom.mp4</figcaption></figure>
+          <figure style="--w:0.8;--p:top left"><picture>
+            <source srcset="assets/screens/wall-quote-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/wall-quote-light.webp" width="696" height="734" loading="lazy" alt="A quote from an electrician, shown as a document.">
+          </picture><figcaption>quote electrician.rtf</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section id="editor-teaser" class="alt">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.4.0</p>
-            <h2><a class="self" href="#editor-teaser">Edit text right in the Content pane</a></h2>
-            <p>Press F4 or double-click a text file and the preview becomes an editor: syntax colouring for many languages, find and replace with regular expressions, code folding, bracket colours, and smooth scrolling in files up to 1 GB, local or remote.</p>
-            <p>Edits save when you leave the editor, and a file another program changed is never overwritten without asking. The Live button opens a second Content pane that renders your Markdown, HTML or SVG as you type.</p>
-            <p><a href="features.html#editor">More about the editor</a></p>
-          </div>
-          <figure class="shot">
-            <picture>
-              <source srcset="assets/screens/editor-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/editor-light.webp" width="1440" height="900" loading="lazy" alt="The Content pane editing routes.rs, framed in the accent colour with an Editing badge: line numbers, Rust syntax colouring, three folded blocks showing four lines each, and the find bar searching for Response with 13 matches highlighted.">
-            </picture>
-          </figure>
-        </div>
+    <section class="git" id="review">
+      <div>
+        <h2>Read the change before you commit it</h2>
+        <p class="lead">Side by side, word by word, against the last commit or any branch or tag. Pictures are compared as pictures. Then commit and push with your own git, hooks and signing included.</p>
+        <a class="more" href="docs/git.html">See the Git workflow</a>
+      </div>
+      <figure class="screen"><picture>
+            <source srcset="assets/screens/git-picture-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/git-picture-light.webp" width="1440" height="900" loading="lazy" alt="Two versions of a plant picture side by side, with the Git pane at the right.">
+          </picture></figure>
+    </section>
+
+    <section class="duo" id="more">
+      <div>
+        <figure class="screen"><picture>
+            <source srcset="assets/screens/sync-review-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/sync-review-light.webp" width="1440" height="900" loading="lazy" alt="The review step of a folder sync, listing the files that will be copied and deleted.">
+          </picture></figure>
+        <h2>Two folders, kept the same</h2>
+        <p class="lead">Compare a folder with a backup disk, a share or a server. You see every copy and delete before anything happens.</p>
+        <a class="more" href="sync.html">About Synchronize Folders</a>
+      </div>
+      <div>
+        <figure class="screen"><picture>
+            <source srcset="assets/screens/terminal-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/terminal-light.webp" width="1440" height="900" loading="lazy" alt="A terminal pane above a file list, next to the changes in a README file.">
+          </picture></figure>
+        <h2>The terminal is already there</h2>
+        <p class="lead">Open one beside any folder, in that folder. Run your tools, or a coding agent, and watch the files change next to it.</p>
+        <a class="more" href="features.html#ai">About terminal panes</a>
       </div>
     </section>
 
-    <section id="demo">
-      <div class="wrap">
-        <h2><a class="self" href="#demo">Watch a 30-second tour</a></h2>
-        <p class="sub">Recorded from the real app: separate workspaces for code, logs and media, saved and reopened on demand, plus a Git diff, a terminal agent, Markdown, images and logs.</p>
-        <div class="video-wrap">
-          <video controls preload="none" poster="assets/video/poster.webp" width="1280" height="800">
-            <source src="assets/video/demo.webm" type="video/webm">
-            <source src="assets/video/demo.mp4" type="video/mp4">
-            <track kind="captions" src="assets/video/demo.vtt" srclang="en" label="English" default>
-            Your browser does not support HTML video. <a href="assets/video/demo.mp4">Download the demo</a>.
-          </video>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="alt">
-      <div class="wrap">
-        <h2><a class="self" href="#features">Built for people who live in their files</a></h2>
-        <p class="sub">Commander-style speed with a modern, native interface.</p>
-        <div class="grid">
-          <div class="card"><h3>Unlimited split panes</h3><p>Split right or down as often as you like. Each pane has its own file tree, file listing and zoom, and Files panes have Back and Forward (the mouse buttons work too). The Switcher (Ctrl+Shift+Tab) opens a terminal, Git or Files pane beside the current one with a single letter. <a href="features.html#switcher">See the Switcher</a></p></div>
-          <div class="card"><h3>List, Regular and Details</h3><p>Three views per pane, switched with Ctrl+F1, F2 and F3. Details adds the columns you choose from over 50, from permissions and owner to camera, lens, music tags and PDF pages. <a href="features.html#views">See the views</a></p></div>
-          <div class="card"><h3>Local, SMB and SFTP</h3><p>Local drives, mounted shares, in-app SMB and SSH/SFTP all behind one virtual filesystem, so every pane feature works across them. <a href="features.html#remote">See remote panes</a></p></div>
-          <div class="card"><h3>Archives as folders</h3><p>Zip, tar, 7z, RAR and ISO files open like folders, also remote and nested. Change zip, tar and 7z archives and Save; extract and compress from the right-click menu. <a href="features.html#archives">See archives</a></p></div>
-          <div class="card"><h3>Built-in text editor</h3><p>F4 turns the preview into an editor with syntax colouring, find and replace, folding and a live Markdown preview, for local and remote files. <a href="features.html#editor">See the editor</a></p></div>
-          <div class="card"><h3>Drag &amp; drop</h3><p>Drop onto a tree node or the listing; hold Ctrl to copy, Shift to move. On Linux and Windows, drag files out into a browser upload field, mail or chat window.</p></div>
-          <div class="card"><h3>Background jobs</h3><p>File operations run as jobs with progress, conflict handling and cancel, so the UI never blocks. Jobs, messages and tips gather in the Activity panel.</p></div>
-          <div class="card"><h3>Folder sync</h3><p>Compare two folders, local or remote, review every copy and delete, then Update, Mirror or Two-way sync. Keep them in sync while the app is open. <a href="sync.html">See Synchronize Folders</a></p></div>
-          <div class="card"><h3>Trash with undo</h3><p>Deleted items go to the trash and can be restored with undo. Directory listings update live.</p></div>
-          <div class="card"><h3>Workspaces</h3><p>Keep different layouts for different workflows in tabs, save them, and open them again later. Ctrl+Tab jumps back to the tab you used before. Up to 10 workspaces persist.</p></div>
-          <div class="card"><h3>Commander shortcuts</h3><p>F5–F8 for copy, move, new folder and delete; Tab swaps panes. Everything is a command, and Preferences works from the keyboard alone.</p></div>
-          <div class="card"><h3>Terminal panes</h3><p>Application mouse support (mc, btop), resize reflow, multi-screen selection and 5,000–1,000,000 rows of scrollback. <a href="features.html#ai">See terminals and AI agents</a></p></div>
-          <div class="card"><h3>Media pane</h3><p>Audio and video from local drives, SFTP and SMB with a queue, playlist folders, gapless playback, a ten-band equalizer, subtitles and DVD images. Double-click a media file to play it right here, if you like. <a href="features.html#media">See Media</a></p></div>
-          <div class="card"><h3>Audiobooks</h3><p>Chapters, skip back/forward, bookmarks and a seek bar that spans a whole book, even across many files. Media remembers where you stopped.</p></div>
-          <div class="card"><h3>Find Files</h3><p>Ctrl+F searches the current folder, Ctrl+Shift+F all local drives, by name or content. Minimise a long search to the Activity panel and keep working; recent searches are one click away.</p></div>
-          <div class="card"><h3>Rich previews</h3><p>Markdown with tables, tasks, images, Mermaid diagrams and syntax-highlighted code; PDFs you can fill in and sign; CSV/TSV tables; images, camera RAW photos and SVG with thumbnails; logs with filters and live tail. <a href="features.html#previews">See previews</a></p></div>
-          <div class="card"><h3>Git aware</h3><p>Status in listings and tree, a diff view against HEAD or any branch or tag that compares pictures visually too, and a Git pane to stage, commit, push and switch branches through your own <code>git</code>. <a href="features.html#git-pane">See the Git pane</a></p></div>
-          <div class="card"><h3>Dark and light themes</h3><p>Switch themes with Ctrl+Shift+T and pick an accent colour. Local file times use your operating system's timezone. <a href="features.html#accents">See themes</a></p></div>
-        </div>
-        <div class="cta more"><a class="btn secondary" href="features.html">See all features</a></div>
-      </div>
-    </section>
-
-    <section id="pdf-csv">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.3.1 and 0.3.2</p>
-            <h2><a class="self" href="#pdf-csv">Fill in and sign PDFs, sort and filter CSV</a></h2>
-            <p>PDFs open in the Content pane. Fill &amp; Sign fills in forms and adds a drawn, typed or image signature, or a digital one with your certificate, and saves a filled copy next to the original. Signed PDFs show whether their signatures are still intact.</p>
-            <p>CSV and TSV files open as a table you can sort, filter and search, with a Record panel that shows a whole row at once. Files of several gigabytes stay quick, also over SFTP.</p>
-            <p><a href="features.html#pdf">More about PDF and CSV previews</a></p>
-          </div>
-          <figure class="shot">
-            <picture>
-              <source srcset="assets/screens/pdf-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/pdf-light.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Content pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
-            </picture>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="sync-teaser" class="alt">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.3</p>
-            <h2><a class="self" href="#sync-teaser">Synchronize folders, safely</a></h2>
-            <p>Keep a backup disk, a NAS share or an SFTP server in step with a folder on your computer. A guided setup asks a few plain questions, compares both sides and shows every file it would copy or delete before anything happens.</p>
-            <p>Choose Update, Mirror or Two-way, change any item's action, leave out what you don't need, and optionally keep the folders in sync while the app is open. Deletes go to the trash, and permanent ones ask first.</p>
-            <p><a href="sync.html">More about Synchronize Folders</a></p>
-          </div>
-          <figure class="shot">
-            <picture>
-              <source srcset="assets/screens/sync-review-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screens/sync-review-light.webp" width="1440" height="900" loading="lazy" alt="The guided sync setup on its last step, Review: a Photos folder on the left and Backup/Photos on the right, with the files that will be copied marked by green arrows and the summary: 22 to the right, 8 deleted on right, 36 equal, 44.4 MiB. Below it, Name and save this sync and the button Start: synchronize now.">
-            </picture>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="media-teaser">
-      <div class="wrap">
-        <div class="feature">
-          <div class="text">
-            <p class="eyebrow">New in 0.2</p>
-            <h2><a class="self" href="#media-teaser">A media player in a pane</a></h2>
-            <p>Drop music, audiobooks or videos on the Media pane and keep browsing while they play. Playlist folders, audiobook chapters and bookmarks, subtitles you can style for readability, and a ten-band equalizer.</p>
-            <p>Your keyboard's media keys and the system's media controls drive it too, audio plays faster or slower without changing pitch, and DVD and Blu-ray picture subtitles show. Video is decoded on the graphics card where it can be.</p>
-            <p><a href="features.html#media">More about Media</a></p>
-          </div>
-            <figure class="shot">
-              <picture>
-                <source srcset="assets/screens/media-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/media-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane and a Content pane with an audio player on the left; the Media pane on the right shows the playing track with cover art and a playlist with album and audiobook folders.">
-              </picture>
-            </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="get" class="alt">
-      <div class="wrap center">
-        <h2><a class="self" href="#get">Try it</a></h2>
-        <p class="sub">Installers for Windows, macOS and Linux are attached to each GitHub release; the <a href="download.html">download page</a> says which file to pick. FileManagerUltra is in beta and free under the Apache License 2.0.</p>
-        <div class="cta">
-          <a class="btn" href="download.html">Download</a>
-          <a class="btn secondary" href="install.html">Install guide</a>
-          <a class="btn secondary sponsor" href="https://github.com/sponsors/FileManagerUltra"><svg class="heart" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.2 6.9 13.2C3 9.7.5 7.4.5 4.6.5 2.3 2.3.5 4.6.5c1.3 0 2.5.6 3.4 1.6C8.9 1.1 10.1.5 11.4.5c2.3 0 4.1 1.8 4.1 4.1 0 2.8-2.5 5.1-6.4 8.6Z"/></svg>Sponsor</a>
-        </div>
+    <section class="getit ink" id="get">
+      <img class="em" src="assets/emblem.svg" alt="" width="390" height="450" loading="lazy">
+      <h2>Get Ultra 0.6.0</h2>
+      <p class="lead">Free, under the Apache License 2.0. It is in beta: the core works, and rough edges are still being fixed.</p>
+      <div class="os">
+        <a href="download.html#windows"><b>Windows</b>Installer, x64</a>
+        <a href="download.html#macos"><b>macOS</b>Apple silicon</a>
+        <a href="download.html#linux"><b>Linux</b>.deb or AppImage, x64</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>FileManagerUltra is open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE">Apache License 2.0</a>.</span>
-      <span><a href="https://github.com/FileManagerUltra/FileManagerUltra">App repository</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltraSite">Site repository</a></span>
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="sync.html">Synchronize Folders</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="docs/index.html">Documentation</a></li>
+        <li><a href="docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
     </div>
   </footer>
 </body>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preferences – FileManagerUltra</title>
+  <meta name="description" content="Every setting in FileManagerUltra Preferences and what it does: appearance, files, content, editor, media, terminal, connections.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/preferences.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html" aria-current="page">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Preferences</h1>
+        <p>Every setting, by topic. Changes apply right away.</p>
+        <p>Open Preferences with <kbd>Ctrl+,</kbd>. It works from the keyboard alone.</p>
+        <a class="film" href="themes.html"><img src="../assets/video/tutorials/themes.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Make it yours</b>Theme, accent colour, density</span></a>
+        <h2 id="general"><a class="self" href="#general">General</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Check for updates at startup</b></td><td>Asks GitHub whether there is a newer version. You always install it yourself.</td></tr>
+        </tbody></table></div>
+        <h2 id="appearance"><a class="self" href="#appearance">Appearance</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Theme</b></td><td>System, Dark or Light.</td></tr>
+          <tr><td><b>Accent</b></td><td>A preset, or your own colour as <code>#rrggbb</code>.</td></tr>
+          <tr><td><b>Density</b></td><td>Compact, Normal or Comfortable rows.</td></tr>
+          <tr><td><b>Pane headers</b></td><td>Minimal hides the buttons in pane headers. Their keys and menus keep working.</td></tr>
+          <tr><td><b>Text size</b></td><td>Text and rows of the whole interface.</td></tr>
+        </tbody></table></div>
+        <h2 id="files"><a class="self" href="#files">Files</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Show hidden files at startup</b></td><td><kbd>Ctrl+H</kbd> switches it any time.</td></tr>
+          <tr><td><b>Open with a single click</b></td><td>Otherwise a double-click or <kbd>Enter</kbd> opens.</td></tr>
+          <tr><td><b>Default view</b></td><td>List, Regular or Details for new panes.</td></tr>
+          <tr><td><b>Sizes and dates</b></td><td>How they are written, for example KiB or bytes.</td></tr>
+          <tr><td><b>Enter browses inside archives</b></td><td>Off: archives open in your default program.</td></tr>
+          <tr><td><b>Show all archives as folders in the tree</b></td><td>Otherwise only the ones you opened.</td></tr>
+          <tr><td><b>Also open as archives</b></td><td>More file endings to open as archives, such as <code>.cbz</code> or <code>.epub</code>.</td></tr>
+          <tr><td><b>RAR program</b></td><td>The program that opens RAR files.</td></tr>
+          <tr><td><b>Confirmations</b></td><td>The questions before deleting permanently and before running a script.</td></tr>
+          <tr><td><b>Show git status</b></td><td>The letters beside names and the colours of names.</td></tr>
+        </tbody></table></div>
+        <h2 id="copy"><a class="self" href="#copy">Copy and move</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Re-target links when copying</b></td><td>Keeps links inside a copied folder pointing to the copy.</td></tr>
+        </tbody></table></div>
+        <h2 id="content"><a class="self" href="#content">Content</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Load remote images in Markdown</b></td><td>Off by default, because loading one tells its server that you opened the document.</td></tr>
+          <tr><td><b>Draw Mermaid diagrams</b></td><td>Shows diagram code as a drawing.</td></tr>
+          <tr><td><b>Wrap long lines</b></td><td>The default for previews and diffs.</td></tr>
+          <tr><td><b>Autoplay previews</b></td><td>Audio and video start when you select them.</td></tr>
+          <tr><td><b>File types</b></td><td>Which file names open as what. See <a href="file-types.html">File types</a>.</td></tr>
+          <tr><td><b>Logs</b></td><td>How much of a log to read first, and how often Live tail looks for new lines.</td></tr>
+        </tbody></table></div>
+        <h2 id="editor"><a class="self" href="#editor">Editor</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Colours and line spacing</b></td><td>App colours, Warm or High contrast, for the editor and code previews.</td></tr>
+          <tr><td><b>What opens what</b></td><td>Per kind of text file: the built-in editor or your own.</td></tr>
+          <tr><td><b>Autosave on focus loss</b></td><td>Saves when you leave the editor. Off: you are asked.</td></tr>
+          <tr><td><b>Rainbow brackets</b></td><td>Colours brackets by depth; one without a partner is red.</td></tr>
+          <tr><td><b>Undo steps to remember</b></td><td>For each open file.</td></tr>
+        </tbody></table></div>
+        <h2 id="media"><a class="self" href="#media">Media</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Opening files</b></td><td>What a double-click on audio and on video does.</td></tr>
+          <tr><td><b>Gapless playback</b></td><td>No pause between tracks on this computer.</td></tr>
+          <tr><td><b>Keep playing in the background</b></td><td>When the pane is closed or you switch workspace.</td></tr>
+          <tr><td><b>Hardware video decoding</b></td><td>Uses the graphics card where it can.</td></tr>
+          <tr><td><b>Skip back and forward</b></td><td>How far the audiobook buttons jump.</td></tr>
+          <tr><td><b>Subtitles</b></td><td>Size, position, colours and background, with a contrast check.</td></tr>
+          <tr><td><b>ffmpeg</b></td><td>Shows whether it was found. On Windows it can be downloaded here.</td></tr>
+        </tbody></table></div>
+        <h2 id="terminal"><a class="self" href="#terminal">Terminal</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Shell</b></td><td>For new terminals.</td></tr>
+          <tr><td><b>Scrollback rows</b></td><td>5,000 to 1,000,000.</td></tr>
+          <tr><td><b>Font size, line spacing, scroll speed</b></td><td>For all terminals.</td></tr>
+          <tr><td><b>Announce new output</b></td><td>For screen readers.</td></tr>
+        </tbody></table></div>
+        <h2 id="connections"><a class="self" href="#connections">Connections</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Refresh interval</b></td><td>How often remote folders are checked for changes.</td></tr>
+          <tr><td><b>Require encrypted connections</b></td><td>Refuses network shares that are not encrypted.</td></tr>
+          <tr><td><b>Trusted hosts</b></td><td>The server keys you accepted. Forget one to be asked again.</td></tr>
+        </tbody></table></div>
+        <h2 id="workspaces"><a class="self" href="#workspaces">Workspaces</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Ctrl+Tab order</b></td><td>The workspace you used last, or the next tab.</td></tr>
+          <tr><td><b>When quitting or closing a tab</b></td><td>Ask, save, or leave changes to a workspace.</td></tr>
+        </tbody></table></div>
+        <h2 id="advanced"><a class="self" href="#advanced">Advanced</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><td><b>Thumbnails</b></td><td>How much memory and disk they may use, and where they are stored.</td></tr>
+          <tr><td><b>Renderer</b></td><td>Windows only: Direct3D or OpenGL.</td></tr>
+          <tr><td><b>Write diagnostic log</b></td><td>Records memory use and what the app does, never file names or passwords. Useful with a bug report.</td></tr>
+        </tbody></table></div>
+        <p class="nextup"><a class="btn" href="file-types.html">Next: File types</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

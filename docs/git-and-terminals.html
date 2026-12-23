@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git and terminals – FileManagerUltra</title>
+  <meta name="description" content="Git and terminal panes in FileManagerUltra: status, diffs, staging, commits, branches, shells, scrollback and coding agents.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/git-and-terminals.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html" aria-current="page">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Git and terminals</h1>
+        <p>Read your changes, commit them, and keep a shell next to your files.</p>
+        <a class="film" href="git.html"><img src="../assets/video/tutorials/git.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: From change to commit</b>Read the diff, stage, commit and branch</span></a>
+        <h2 id="status"><a class="self" href="#status">Status in the list</a></h2>
+        <p>In a Git repository, letters and colours in the file list show what changed, and folders with changes get a dot. The status bar names the branch.</p>
+        <h2 id="pane"><a class="self" href="#pane">The Git pane</a></h2>
+        <p><kbd>Ctrl+Shift+G</kbd> opens it. Changes are grouped as Staged, Changes and Unversioned Files. Select one to see its diff in the Content pane.</p>
+        <ul>
+          <li>Tick files, then <b>Stage</b>, <b>Unstage</b> or <b>Roll Back</b>.</li>
+          <li><b>Ignore</b> adds a file or folder to <code>.gitignore</code>.</li>
+          <li>Write a message and press <b>Commit</b>, or <b>Commit and Push</b>. <b>Amend</b> changes the last commit and warns you if it was already pushed.</li>
+          <li>Start typing to show only paths that match, such as <code>docs/*</code>. Files you ticked stay ticked while hidden.</li>
+        </ul>
+        <p>It runs your own <code>git</code>, so hooks, signing and credentials work as they do in a terminal. While a hook runs you see its output, and Cancel stops it.</p>
+        <h2 id="branches"><a class="self" href="#branches">Branches</a></h2>
+        <p>Click the branch name to switch, or type a new name to create one. If your changes are in the way, the pane names the files and offers to stash them, switch, and put them back.</p>
+        <h2 id="diff"><a class="self" href="#diff">Read a diff</a></h2>
+        <p><kbd>F7</kbd> goes to the next change. The strip beside the scroll bar shows all of them. Compare with the last commit, or with any branch or tag. Press <b>Diff</b> in the Content pane to compare a changed file you selected in a Files pane.</p>
+        <h2 id="terminals"><a class="self" href="#terminals">Terminals</a></h2>
+        <p><kbd>Ctrl+Shift+Tab</kbd>, then <kbd>T</kbd>, opens a terminal in the folder you are in. Full-screen programs with mouse support work, such as <code>mc</code>, <code>vim</code> and <code>btop</code>.</p>
+        <a class="film" href="terminal.html"><img src="../assets/video/tutorials/terminal.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: The terminal pane</b>A real terminal beside your files</span></a>
+        <table class="keys"><tbody>
+          <tr><td><kbd>Ctrl+Shift+C</kbd> <kbd>Ctrl+Shift+V</kbd></td><td>Copy and paste</td></tr>
+          <tr><td><kbd>Ctrl+C</kbd></td><td>Copies when text is selected, otherwise interrupts the program</td></tr>
+          <tr><td>Double-click, triple-click</td><td>Select a word, select a line</td></tr>
+          <tr><td><kbd>Shift</kbd> and drag</td><td>Select while a program uses the mouse</td></tr>
+          <tr><td><kbd>Shift+PageUp</kbd></td><td>Scroll back</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+click</td><td>Open a web link</td></tr>
+        </tbody></table>
+        <p>Drop a file on a terminal to type its path. Choose the shell, the font size, the line spacing and how much history to keep in Preferences, Terminal.</p>
+        <h2 id="agents"><a class="self" href="#agents">Coding agents</a></h2>
+        <p>Run a terminal coding agent in one pane, keep the project in a Files pane, and read each change in a Content pane before you commit it.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/ai-workflow-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/ai-workflow-light.webp" width="1440" height="900" loading="lazy" alt="A project folder, a diff and a terminal running a coding agent, side by side.">
+        </picture></figure>
+        <p class="nextup"><a class="btn" href="servers-and-devices.html">Next: Servers, shares and phones</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting – FileManagerUltra</title>
+  <meta name="description" content="Help with common FileManagerUltra problems: video without ffmpeg, a missing NAS, the Windows warning, permissions, slow graphics, bug reports.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/troubleshooting.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Troubleshooting</h1>
+        <p>Something does not do what you expect? Look here first.</p>
+        <h2 id="first"><a class="self" href="#first">First, ask the Console</a></h2>
+        <p><kbd>Ctrl+Shift+J</kbd> opens the Console, where the app writes down what it did and what failed. Choose <b>Warnings and errors</b> to see only the trouble.</p>
+        <a class="film" href="console.html"><img src="../assets/video/tutorials/console.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: The Console</b>See what the app did, and why something failed</span></a>
+        <h3 class="ask" id="windows-warning"><a class="self" href="#windows-warning">Windows says it protected my PC</a></h3>
+        <p>The Windows installer is not signed yet. If you downloaded it from the GitHub Releases page, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        <h3 class="ask" id="video"><a class="self" href="#video">Video does not play</a></h3>
+        <p>Video needs ffmpeg. On Windows, Preferences, Media downloads it for you. On Linux and macOS, install it with your package manager. The <a href="../install.html#ffmpeg">install page</a> has the commands.</p>
+        <h3 class="ask" id="network"><a class="self" href="#network">My NAS is not in the Network folder</a></h3>
+        <p>Choose <b>View, Probe Network</b>. The Console then shows each device, how it was found, and whether announcements reach this computer.</p>
+        <ul>
+          <li><b>Windows:</b> on a network set to Public, the firewall blocks these announcements. The Activity panel suggests a fix when the app's own rules do not cover your network.</li>
+          <li><b>Give it 30 seconds.</b> The app also asks devices directly, every 30 seconds while the folder is open.</li>
+          <li><b>Type the address:</b> <code>smb://192.168.0.5</code> works without any of this.</li>
+        </ul>
+        <h3 class="ask" id="host-key"><a class="self" href="#host-key">The server's host key has changed</a></h3>
+        <p>Do not go on until its owner confirms the change. Then forget the old key in Preferences, Connections, Trusted hosts.</p>
+        <h3 class="ask" id="not-allowed"><a class="self" href="#not-allowed">I may not change or delete a file</a></h3>
+        <p>Press <kbd>Alt+Enter</kbd>. Properties says what is not allowed and why.</p>
+        <h3 class="ask" id="phone"><a class="self" href="#phone">My phone does not show up</a></h3>
+        <p>Unlock it and choose File transfer in the notification it shows when you plug it in. Phones have not been tested on macOS yet.</p>
+        <h3 class="ask" id="changed"><a class="self" href="#changed">I cannot save: the file changed on disk</a></h3>
+        <p>Another program wrote to it. Choose Reload for their version, Overwrite for yours, or Save As to keep both.</p>
+        <h3 class="ask" id="graphics"><a class="self" href="#graphics">The window is slow or looks wrong on Windows</a></h3>
+        <p>Switch the renderer to OpenGL in Preferences, Advanced, and start the app again.</p>
+        <h3 class="ask" id="appimage"><a class="self" href="#appimage">The AppImage does not start on Linux</a></h3>
+        <p>It needs FUSE 2: <code>sudo apt install libfuse2</code>. Or run it with <code>--appimage-extract-and-run</code>.</p>
+        <h2 id="report"><a class="self" href="#report">Report a problem</a></h2>
+        <ol>
+          <li>Do it again with the Console open, and press <b>Save</b> there. Read the file before you share it: it contains file and server names.</li>
+          <li>For a crash or high memory use, turn on <b>Write diagnostic log</b> in Preferences, Advanced. Help, Open log folder shows the logs.</li>
+          <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Open an issue on GitHub</a> with your system, the version, and what you expected.</li>
+        </ol>
+        <p class="nextup"><a class="btn" href="privacy-and-security.html">Next: Privacy and security</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

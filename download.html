@@ -7,6 +7,7 @@
   <meta name="description" content="Download FileManagerUltra for Windows, macOS or Linux. Which file to pick and how the installers are built and signed.">
   <link rel="canonical" href="https://filemanagerultra.com/download.html">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/theme.js" defer></script>
@@ -15,32 +16,33 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>FileManagerUltra</span></a>
-      <nav aria-label="Main">
-        <a href="features.html">Features</a>
-        <a href="features.html#media">Media</a>
-        <a href="sync.html">Sync</a>
-        <a href="download.html" aria-current="page">Download</a>
-        <a href="install.html">Install</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
-      </nav>
-      <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-mode="light" aria-pressed="false">Light</button>
-        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
-      </div>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="sync.html">Sync</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
     </div>
+    <a class="btn" href="download.html" aria-current="page">Download</a>
   </header>
 
   <main id="main">
-    <section id="download">
+    <section id="download" class="page-head">
       <div class="wrap">
         <h1>Download</h1>
         <p class="sub"><strong>Version <span class="version">0.6.0</span></strong>, released 20 December 2026 (<a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">what's new</a>). FileManagerUltra is free and open source under the Apache License 2.0. Every release is built from the public source code by GitHub Actions, and the installers are attached to the <a href="https://github.com/FileManagerUltra/FileManagerUltra/releases/latest">latest GitHub release</a>. Download only from there. FileManagerUltra is in beta: see the <a href="install.html#status">project status</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
         <div class="platforms">
           <div class="card" id="windows">
             <h2 class="card-title"><a class="self" href="#windows">Windows (x64)</a></h2>
@@ -60,7 +62,7 @@
             <p>Linux packages are not signed.</p>
           </div>
         </div>
-        <div class="cta" style="justify-content:flex-start; margin-top:1.5rem">
+        <div class="cta">
           <a class="btn secondary" href="https://github.com/FileManagerUltra/FileManagerUltra/releases/latest">All files on GitHub</a>
           <a class="btn secondary" href="install.html">Install guide</a>
           <a class="btn secondary" href="install.html#source">Build from source</a>
@@ -71,10 +73,31 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>FileManagerUltra is open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE">Apache License 2.0</a>.</span>
-      <span><a href="https://github.com/FileManagerUltra/FileManagerUltra">App repository</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltraSite">Site repository</a></span>
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="sync.html">Synchronize Folders</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="docs/index.html">Documentation</a></li>
+        <li><a href="docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
     </div>
   </footer>
 </body>

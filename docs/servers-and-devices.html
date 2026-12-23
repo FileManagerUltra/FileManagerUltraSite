@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servers, shares and phones – FileManagerUltra</title>
+  <meta name="description" content="Connect FileManagerUltra to SFTP servers, SMB network shares and phones over USB, and find devices on your network.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/servers-and-devices.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html" aria-current="page">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Servers, shares and phones</h1>
+        <p>Files somewhere else, handled as if they were here.</p>
+        <a class="film" href="remote.html"><img src="../assets/video/tutorials/remote.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Work on a server</b>SFTP folders that feel local</span></a>
+        <h2 id="sftp"><a class="self" href="#sftp">SFTP servers</a></h2>
+        <ol>
+          <li>Choose <b>File, Connect to Server</b>.</li>
+          <li>Fill in the host, your user name, and a password or key file. The start folder is optional.</li>
+          <li>Give it a name under <b>Save as</b> to keep it in the list of servers.</li>
+          <li>The first time, compare the host key with the one you got from the server's owner, then choose <b>Trust and continue</b>.</li>
+        </ol>
+        <p>You can also type <code>sftp://me@server/folder</code> in the address bar. SFTP servers found on your network appear in the SFTP pane below your saved ones.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/sftp-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/sftp-light.webp" width="1440" height="900" loading="lazy" alt="An SFTP pane next to a local one.">
+        </picture></figure>
+        <h3 class="ask" id="host-key"><a class="self" href="#host-key">The host key has changed</a></h3>
+        <p>The app refuses to connect, because someone may be posing as your server. If the owner confirms that the server was reinstalled, forget the old key in Preferences, Connections, Trusted hosts, and connect again.</p>
+        <h2 id="smb"><a class="self" href="#smb">Network shares</a></h2>
+        <p>Open the <b>Network</b> pane to see the devices that share files, or type an address: <code>smb://nas/photos</code> or <code>\\nas\photos</code>. To accept only encrypted connections, turn on <b>Require encrypted connections</b> in Preferences, Connections.</p>
+        <figure class="shot"><picture>
+          <source srcset="../assets/screens/network-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="../assets/screens/network-light.webp" width="1440" height="900" loading="lazy" alt="The Network pane with devices found on the local network.">
+        </picture></figure>
+        <p>Is your NAS missing? See <a href="troubleshooting.html#network">Troubleshooting</a>.</p>
+        <h2 id="phones"><a class="self" href="#phones">Phones over USB</a></h2>
+        <ol>
+          <li>Plug in the phone and unlock it.</li>
+          <li>Choose <b>File transfer</b> on the phone.</li>
+          <li>Open it under <b>Devices</b>.</li>
+        </ol>
+        <p>Browse, copy both ways, rename, move and delete. For big copies, turn on USB debugging on the phone and tick <b>Fast transfers (USB debugging)</b> on the phone in Devices. Phones were tested on Linux and Windows, not yet on macOS.</p>
+        <h2 id="copying"><a class="self" href="#copying">Copies to and from other places</a></h2>
+        <p>They run in the background like any other copy. Servers and shares have no trash, so deleting there is final. To keep a folder and its copy on a server the same, use <a href="../sync.html">Synchronize Folders</a>.</p>
+        <p class="nextup"><a class="btn" href="media-player.html">Next: The Media player</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

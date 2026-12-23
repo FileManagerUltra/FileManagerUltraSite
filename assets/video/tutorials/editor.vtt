@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.719
+Select a text file and press F4. The preview becomes an editor, at the line you were reading.
+
+00:00:01.719 --> 00:00:06.552
+The arrows beside the line numbers fold a block of code.
+
+00:00:06.552 --> 00:00:09.468
+Ctrl+F finds text. The strip on the right shows where all matches are.
+
+00:00:09.468 --> 00:00:13.506
+The eye button, or F4 again, goes back to the preview. Edits are saved when you leave the editor.
+
+00:00:13.506 --> 00:00:21.801
+Markdown works the same way: select it and press F4.
+
+00:00:21.801 --> 00:00:24.950
+Live opens a second pane that shows the finished document while you type.

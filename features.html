@@ -7,6 +7,7 @@
   <meta name="description" content="What FileManagerUltra does: archives that open like folders, a built-in text editor, previews and Git diffs, PDF Fill &amp; Sign, CSV tables, a Media pane with audiobooks, subtitles and an equalizer, terminal panes for AI agents, SFTP and SMB, folder sync and themes.">
   <link rel="canonical" href="https://filemanagerultra.com/features.html">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/theme.js" defer></script>
@@ -15,25 +16,21 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>FileManagerUltra</span></a>
-      <nav aria-label="Main">
-        <a href="features.html" aria-current="page">Features</a>
-        <a href="features.html#media">Media</a>
-        <a href="sync.html">Sync</a>
-        <a href="download.html">Download</a>
-        <a href="install.html">Install</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
-      </nav>
-      <div class="theme-toggle" role="group" aria-label="Theme">
-        <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-mode="light" aria-pressed="false">Light</button>
-        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
-      </div>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="sync.html">Sync</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
     </div>
+    <a class="btn" href="download.html">Download</a>
   </header>
 
   <main id="main">
@@ -59,7 +56,7 @@
     <section id="views">
       <div class="wrap">
         <h2><a class="self" href="#views">List, Regular and Details views</a></h2>
-        <p class="sub">Every Files pane can show its folder three ways: List (names only, in columns you scroll sideways), Regular, and Details with the columns you choose. Switch with View ▸ View mode, the button at the right of the column header, or Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces. New in 0.5.0.</p>
+        <p class="sub">Every Files pane can show its folder three ways: List (names only, in columns you scroll sideways), Regular, and Details with the columns you choose. Switch with View ▸ View mode, the button at the right of the column header, or Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces. New in 0.5.0. <a href="docs/views.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="details">
             <div class="text">
@@ -106,7 +103,7 @@
     <section id="archives" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#archives">Archives that open like folders</a></h2>
-        <p class="sub">Zip, tar (gz, bz2, xz, zst), 7z, RAR and ISO files open in any pane like a folder, local or remote, and zip, tar and 7z archives can be changed and saved. New in 0.4.0.</p>
+        <p class="sub">Zip, tar (gz, bz2, xz, zst), 7z, RAR and ISO files open in any pane like a folder, local or remote, and zip, tar and 7z archives can be changed and saved. New in 0.4.0. <a href="docs/archives.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="browse-archives">
             <div class="text">
@@ -150,7 +147,7 @@
     <section id="editor">
       <div class="wrap">
         <h2><a class="self" href="#editor">A text editor in the Content pane</a></h2>
-        <p class="sub">Press F4 or double-click a text file and the preview becomes an editor; F4 again switches back. New in 0.4.0.</p>
+        <p class="sub">Press F4 or double-click a text file and the preview becomes an editor; F4 again switches back. New in 0.4.0. <a href="docs/editor.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="edit">
             <div class="text">
@@ -191,7 +188,7 @@
     <section id="previews" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#previews">Previews, Git and terminals</a></h2>
-        <p class="sub">Modified files, documents (Markdown, RTF), PDFs, tables, images and logs open in a Content pane next to the listing, and a terminal is one split away.</p>
+        <p class="sub">Modified files, documents (Markdown, RTF), PDFs, tables, images and logs open in a Content pane next to the listing, and a terminal is one split away. <a href="docs/previews.html">Watch the preview film</a>. <a href="docs/git.html">the Git film</a>. <a href="docs/logs.html">the log film</a>.</p>
         <div class="grid more-cards">
           <div class="card" id="overview-strips"><h3><a class="self" href="#overview-strips">See where changes and matches are</a></h3><p>A narrow strip beside the scroll bar stands for the whole file: in a diff it marks every change (green added, red removed, yellow changed), and while Find is open in a diff, a preview or the editor it has a tick for every match. Click or drag on it to go there. New in 0.6.0.</p></div>
           <div class="card" id="diff-wrap"><h3><a class="self" href="#diff-wrap">Diffs that wrap long lines</a></h3><p>The Wrap button works for diffs too, side by side and in one column: both sides of a row stay level, and copying gives back the original line. New in 0.6.0.</p></div>
@@ -199,8 +196,6 @@
           <div class="card" id="rtf"><h3><a class="self" href="#rtf">RTF documents, formatted</a></h3><p>RTF files preview as documents: headings, bold and italic text, lists, tables laid out as in the document (column widths, merged cells, borders), the first page's letterhead and footer, links and pictures, in any code page. Source shows the RTF itself. Nothing in a document (objects, linked pictures, field codes) is ever opened or fetched. New in 0.4.6.</p></div>
           <div class="card" id="git-renames"><h3><a class="self" href="#git-renames">Moved files stay one row</a></h3><p>A file moved or renamed outside git shows in the Git pane as one renamed row with the path it came from, not a deleted file plus a new one. Stage records the move, Roll Back moves it back, and the diff shows only what changed. New in 0.4.6.</p></div>
           <div class="card" id="wrap-lines"><h3><a class="self" href="#wrap-lines">Wrap long lines by default</a></h3><p>Preferences ▸ Text ▸ Wrap long lines sets the default for previews, like the editor's setting; a pane's own Word Wrap toggle still overrides it. New in 0.4.6.</p></div>
-          <div class="card" id="git-pane"><h3><a class="self" href="#git-pane">A Git pane for commits</a></h3><p>View ▸ Git (Ctrl+Shift+G) groups your changes as Staged, Changes and Unversioned Files, with checkboxes per file or folder, Stage, Unstage and Roll Back, a commit message box, Commit and Commit and Push, and an Amend option that warns when the last commit was already pushed. A selected row shows its diff in the Preview. It runs your own <code>git</code>, so hooks, signing and credentials work as in a terminal. New in 0.4.4.</p></div>
-          <div class="card" id="console"><h3><a class="self" href="#console">A Console that shows what the app did</a></h3><p>The terminal icon in the status bar (or Ctrl+Shift+J) logs every file copied, moved, replaced, skipped, trashed or deleted, folder syncs, Git commands and SFTP connections down to the SSH handshake. Filter by source, level or text, copy or save the log. Passwords never appear in it. New in 0.4.4.</p></div>
           <div class="card" id="paste-path"><h3><a class="self" href="#paste-path">Paste a path to jump there</a></h3><p>Paste the path of a file into the location bar to open its folder with that file selected. Quotes and <code>file://</code> are ignored. New in 0.4.4.</p></div>
           <div class="card" id="switcher"><h3><a class="self" href="#switcher">The Switcher: a new pane in two keys</a></h3><p>Ctrl+Shift+Tab opens the Switcher. Press a letter to open a pane of that type beside the one you are in (T for a terminal, G for Git, F for files&hellip;), even when one is already open, or a number to switch to a workspace (W adds one). The arrow keys, Enter and the mouse work too, and Panes ▸ New Pane does the same from the menu. New in 0.4.5.</p></div>
           <div class="card" id="git-branches"><h3><a class="self" href="#git-branches">Switch branches in the Git pane</a></h3><p>Click the branch name to search recent, local and remote branches, or type a new name to create one. Changes that would be overwritten are named, and the pane offers to stash them, switch and put them back; nothing is ever discarded, and conflicts get their own group until you resolve them. New in 0.4.5.</p></div>
@@ -208,6 +203,18 @@
           <div class="card" id="git-ignored"><h3><a class="self" href="#git-ignored">See why a file is ignored</a></h3><p>A folded Ignored group lists the files git ignores, each with the rule and the file it comes from. Staging one first explains that rule, and lets you stage it anyway. Your personal ignore file now counts too. New in 0.4.5.</p></div>
         </div>
         <div class="showcase">
+          <div class="feature" id="git-pane">
+            <div class="text">
+              <h3><a class="self" href="#git-pane">A Git pane for commits</a></h3>
+              <p>View ▸ Git (Ctrl+Shift+G) groups your changes as Staged, Changes and Unversioned Files, with checkboxes per file or folder, Stage, Unstage and Roll Back, a commit message box, Commit and Commit and Push, and an Amend option that warns when the last commit was already pushed. A selected row shows its diff in the Content pane. It runs your own <code>git</code>, so hooks, signing and credentials work as in a terminal. New in 0.4.4.</p>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screens/git-pane-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/git-pane-light.webp" width="1440" height="900" loading="lazy" alt="A side-by-side diff of plants.ts in a wide Content pane; at the right the Git pane with changes and unversioned files, checkboxes, a message box and a Commit button.">
+              </picture>
+            </figure>
+          </div>
           <div class="feature" id="git-diff">
             <div class="text">
               <h3><a class="self" href="#git-diff">Git diff in the Content pane</a></h3>
@@ -291,6 +298,18 @@
               </picture>
             </figure>
           </div>
+          <div class="feature" id="console">
+            <div class="text">
+              <h3><a class="self" href="#console">A Console that shows what the app did</a></h3>
+              <p>The terminal icon in the status bar (or Ctrl+Shift+J) logs every file copied, moved, replaced, skipped, trashed or deleted, folder syncs, Git commands and SFTP connections down to the SSH handshake. Filter by source, level or text, copy or save the log. Passwords never appear in it. New in 0.4.4.</p>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screens/console-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/console-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes above the Console, which lists a finished copy job with every file that was copied.">
+              </picture>
+            </figure>
+          </div>
           <div class="feature" id="terminals">
             <div class="text">
               <h3><a class="self" href="#terminals">Terminals are just panes</a></h3>
@@ -312,7 +331,7 @@
     <section id="media">
       <div class="wrap">
         <h2><a class="self" href="#media">Media</a></h2>
-        <p class="sub">A music, audiobook and video player that is just another pane. New in 0.2.0; media keys and audio speed arrived in 0.2.1, picture subtitles and hardware video decoding in 0.2.2.</p>
+        <p class="sub">A music, audiobook and video player that is just another pane. New in 0.2.0; media keys and audio speed arrived in 0.2.1, picture subtitles and hardware video decoding in 0.2.2. <a href="docs/media.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="playback">
             <div class="text">
@@ -416,7 +435,7 @@
     <section id="ai" class="alt">
       <div class="wrap">
         <h2><a class="self" href="#ai">A terminal beside your files, for AI coding agents too</a></h2>
-        <p class="sub">A terminal is just another pane. Run a terminal coding agent such as <a href="https://opencode.ai">opencode</a> in one pane, keep your project in a Files pane, and review what changed in a Content pane.</p>
+        <p class="sub">A terminal is just another pane. Run a terminal coding agent such as <a href="https://opencode.ai">opencode</a> in one pane, keep your project in a Files pane, and review what changed in a Content pane. <a href="docs/terminal.html">Watch the terminal film</a>.</p>
         <div class="feature">
           <div class="text">
             <h3>Agent, files and diff in one window</h3>
@@ -442,7 +461,7 @@
     <section id="remote">
       <div class="wrap">
         <h2><a class="self" href="#remote">SFTP, SMB and network panes</a></h2>
-        <p class="sub">Point any pane at <code>sftp://user@host/…</code> or <code>smb://server/share</code>. Remote folders behave like local ones: split, drag &amp; drop, copy and move as background jobs.</p>
+        <p class="sub">Point any pane at <code>sftp://user@host/…</code> or <code>smb://server/share</code>. Remote folders behave like local ones: split, drag &amp; drop, copy and move as background jobs. <a href="docs/remote.html">Watch the film</a>.</p>
         <div class="pair">
           <figure><picture>
             <source srcset="assets/screens/sftp-connect-light.webp" media="(prefers-color-scheme: dark)">
@@ -491,7 +510,7 @@
     <section id="accents">
       <div class="wrap">
         <h2><a class="self" href="#accents">Make it yours</a></h2>
-        <p class="sub">The 0.4.2 look, Sumi &amp; Washi, is night-indigo ink in the dark theme and warm paper in the light one, with a blue accent in both since 0.6.0 (gold and vermilion before; some screenshots here still show them). On top of either theme you can choose your own accent colour: pick one of the presets in Preferences &#9656; Appearance, or enter a custom #rrggbb value. Default restores the theme colour.</p>
+        <p class="sub">The 0.4.2 look, Sumi &amp; Washi, is night-indigo ink in the dark theme and warm paper in the light one, with a blue accent in both. On top of either theme you can choose your own accent colour: pick one of the presets in Preferences &#9656; Appearance, or enter a custom #rrggbb value. Default restores the theme colour. <a href="docs/themes.html">Watch the film</a>.</p>
         <div class="pair trio">
           <figure><picture>
             <img src="assets/screens/accent-purple.webp" width="1440" height="900" loading="lazy" alt="Preferences open on Appearance with the purple accent selected; selections and the active pane border are purple.">
@@ -507,10 +526,31 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>FileManagerUltra is open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE">Apache License 2.0</a>.</span>
-      <span><a href="https://github.com/FileManagerUltra/FileManagerUltra">App repository</a> · <a href="https://github.com/FileManagerUltra/FileManagerUltraSite">Site repository</a></span>
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="FileManagerUltra home"><img src="assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="sync.html">Synchronize Folders</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="docs/index.html">Documentation</a></li>
+        <li><a href="docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
     </div>
   </footer>
 </body>

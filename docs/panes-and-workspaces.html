@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panes and workspaces – FileManagerUltra</title>
+  <meta name="description" content="How panes and workspaces work in FileManagerUltra: split, resize, maximize, the Switcher, tabs, saving and reopening layouts.">
+  <link rel="canonical" href="https://filemanagerultra.com/docs/panes-and-workspaces.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/emblem.svg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/lightbox.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+    <nav aria-label="Main">
+      <a href="../features.html">Features</a>
+      <a href="../docs/index.html" aria-current="page">Documentation</a>
+      <a href="../sync.html">Sync</a>
+      <a href="../roadmap.html">Roadmap</a>
+      <a href="https://github.com/FileManagerUltra/FileManagerUltra">GitHub</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <a class="btn" href="../download.html">Download</a>
+  </header>
+
+  <main id="main">
+    <div class="book">
+      <nav class="toc" aria-label="Manual">
+        <ul>
+          <li><a href="index.html">All documentation</a></li>
+          <li><a href="../install.html">Install</a></li>
+          <li><a href="first-steps.html">First steps</a></li>
+          <li><a href="panes-and-workspaces.html" aria-current="page">Panes and workspaces</a></li>
+          <li><a href="files-and-folders.html">Files and folders</a></li>
+          <li><a href="content-pane.html">The Content pane</a></li>
+          <li><a href="git-and-terminals.html">Git and terminals</a></li>
+          <li><a href="servers-and-devices.html">Servers, shares and phones</a></li>
+          <li><a href="media-player.html">The Media player</a></li>
+          <li><a href="../sync.html">Synchronize Folders</a></li>
+          <li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+          <li><a href="preferences.html">Preferences</a></li>
+          <li><a href="file-types.html">File types</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="privacy-and-security.html">Privacy and security</a></li>
+        </ul>
+      </nav>
+      <article class="prose">
+        <h1>Panes and workspaces</h1>
+        <p>Put things side by side, and keep the arrangement for next time.</p>
+        <a class="film" href="panes.html"><img src="../assets/video/tutorials/panes.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Panes and workspaces</b>Split the window, jump around, keep a layout</span></a>
+        <h2 id="split"><a class="self" href="#split">Split and close</a></h2>
+        <table class="keys"><tbody>
+          <tr><td><kbd>Ctrl+Shift+E</kbd></td><td>Split to the right</td></tr>
+          <tr><td><kbd>Ctrl+Shift+O</kbd></td><td>Split downwards</td></tr>
+          <tr><td><kbd>Ctrl+Shift+W</kbd></td><td>Close the pane</td></tr>
+          <tr><td><kbd>Ctrl+Shift+R</kbd></td><td>Turn the split: side by side becomes above and below</td></tr>
+          <tr><td><kbd>Ctrl+Shift+B</kbd></td><td>Make all panes equal</td></tr>
+          <tr><td><kbd>Ctrl+Shift+X</kbd></td><td>One pane alone, and back</td></tr>
+        </tbody></table>
+        <p>Drag the line between two panes to resize them, or hold <kbd>Ctrl+Shift</kbd> and press an arrow key. There is no limit to the number of splits. <kbd>Tab</kbd> goes to the other pane.</p>
+        <h2 id="kinds"><a class="self" href="#kinds">Kinds of pane</a></h2>
+        <div class="scroll"><table><thead><tr><th scope="col">Pane</th><th scope="col">What it is for</th></tr></thead><tbody>
+          <tr><td>Files</td><td>Folders on this computer, on shares and on phones</td></tr>
+          <tr><td>Content</td><td>Shows, compares and edits the file you select</td></tr>
+          <tr><td>Terminal</td><td>A shell, in the folder you came from</td></tr>
+          <tr><td>Git</td><td>Stage, commit, push and switch branches</td></tr>
+          <tr><td>SFTP</td><td>Saved servers and the ones found on your network</td></tr>
+          <tr><td>Network</td><td>File shares found on your network</td></tr>
+          <tr><td>Media</td><td>Music, audiobooks and video</td></tr>
+          <tr><td>Trash</td><td>What you threw away, to restore or remove</td></tr>
+        </tbody></table></div>
+        <h2 id="switcher"><a class="self" href="#switcher">The Switcher</a></h2>
+        <p><kbd>Ctrl+Shift+Tab</kbd> opens a small menu. Press a letter to open that kind of pane beside the one you are in: <kbd>F</kbd> Files, <kbd>T</kbd> Terminal, <kbd>C</kbd> Content, <kbd>S</kbd> SFTP, <kbd>N</kbd> Network, <kbd>B</kbd> Trash, <kbd>M</kbd> Media, <kbd>G</kbd> Git. Press a number to go to a workspace, or <kbd>W</kbd> to add one.</p>
+        <h2 id="zoom"><a class="self" href="#zoom">Zoom one pane</a></h2>
+        <p>The magnifying glass in a pane's header makes that pane's text larger or smaller; so does <kbd>Ctrl</kbd> with the mouse wheel. <kbd>Ctrl+Shift++</kbd> and <kbd>Ctrl+Shift+-</kbd> zoom the whole window.</p>
+        <h2 id="workspaces"><a class="self" href="#workspaces">Workspaces</a></h2>
+        <p>A workspace is a tab with its own panes: one for code, one for photos. <kbd>Ctrl+T</kbd> opens a new one, <kbd>Ctrl+W</kbd> closes it, and <kbd>Ctrl+Tab</kbd> returns to the one you used before. <kbd>Ctrl+1</kbd> to <kbd>Ctrl+9</kbd> go straight to a tab.</p>
+        <p>Up to 10 workspaces come back when you start the app again. To keep one for later, choose <b>Workspace, Save Workspace</b>. A saved workspace opens from the same menu, with its terminals in the folders they were in.</p>
+        <h3 class="ask" id="closed-tab"><a class="self" href="#closed-tab">I closed a tab by accident</a></h3>
+        <p><kbd>Ctrl+Alt+W</kbd> opens it again where it was. The last ten closed tabs are kept under Workspace, Reopen closed.</p>
+        <p class="nextup"><a class="btn" href="files-and-folders.html">Next: Files and folders</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../index.html" aria-label="FileManagerUltra home"><img src="../assets/emblem.svg" alt="" width="39" height="45"><span>FILEMANAGER<b>ULTRA</b></span></a>
+        <p>Free and open source under the <a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/LICENSE"><u>Apache License 2.0</u></a>. In beta.</p>
+      </div>
+      <div><h2>The app</h2><ul>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="../sync.html">Synchronize Folders</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../install.html">Install</a></li>
+      </ul></div>
+      <div><h2>Learn</h2><ul>
+        <li><a href="../docs/index.html">Documentation</a></li>
+        <li><a href="../docs/index.html#watch">Tutorial films</a></li>
+        <li><a href="../docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="../docs/troubleshooting.html">Troubleshooting</a></li>
+      </ul></div>
+      <div><h2>The project</h2><ul>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra">App on GitHub</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltra/issues">Report an issue</a></li>
+        <li><a href="https://github.com/sponsors/FileManagerUltra">Sponsor</a></li>
+        <li><a href="https://github.com/FileManagerUltra/FileManagerUltraSite">This site's source</a></li>
+      </ul></div>
+    </div>
+  </footer>
+</body>
+</html>

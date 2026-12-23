@@ -13,13 +13,16 @@ from pathlib import Path
 
 from PIL import Image
 
-HOME = Path("/dev/shm/home")
-OUT = Path(__file__).resolve().parent.parent / "assets" / "screens"
+HOME = Path(os.environ.get("DEMO_HOME", "/dev/shm/home"))
+OUT = Path(os.environ.get("CAP_OUT") or Path(__file__).resolve().parent.parent / "assets" / "screens")
 BIN = Path(os.environ.get(
-    "FM_BIN", "/home/remko/code/FileManagerUltra/target/agent-site/release/filemanagerultra"))
+    "FM_BIN", "/home/remko/code/personal/FileManagerUltra/target/agent-site/release/filemanagerultra"))
 DISPLAY = os.environ.get("CAP_DISPLAY", ":97")
 SIZE = (1440, 900)
-DEMO_USER = "/tmp/demo_user.so"  # gcc -shared -fPIC -O2 -o /tmp/demo_user.so tools/demo_user.c -ldl
+DEMO_USER = os.environ.get("DEMO_USER_SO", "/tmp/demo_user.so")  # gcc -shared -fPIC -O2 -o /tmp/demo_user.so tools/demo_user.c -ldl
+
+
+TMP = Path(os.environ.get("CAP_TMP", "/dev/shm"))  # raw frames and recordings
 
 
 def sh(*cmd, **kw):
@@ -76,6 +79,8 @@ class App:
             shutil.rmtree(HOME / ".local/share/filemanagerultra", ignore_errors=True)
         write_prefs(theme, extra_prefs)
         self.args = list(args)
+        self.smooth = False  # True while recording a video
+        self.clicks, self.keys = [], []  # (time, x, y) and (time, combo), for the overlay
         self.proc = None
 
     def start(self):
@@ -91,9 +96,26 @@ class App:
         else:
             raise RuntimeError("no window")
         sh("xdotool", "windowmove", self.win, "0", "0")
-        time.sleep(2)
-        self.focus()
+        self.wait_ready()
         return self
+
+    def wait_ready(self):
+        """Wait until the app answers keys: on a busy machine the first ones are lost otherwise."""
+        def bar():
+            with Image.open(self.raw("_ready")) as im:
+                return im.convert("L").crop((10, 60, 300, 90)).tobytes()
+        for _ in range(30):
+            self.focus()
+            before = bar()
+            sh("xdotool", "key", "ctrl+l")  # opens the location editor, which looks different
+            time.sleep(0.6)
+            opened = bar()
+            sh("xdotool", "key", "Escape")
+            time.sleep(0.6)
+            if max(before) > 90 and opened != before and bar() == before:
+                time.sleep(0.5)
+                return
+        raise RuntimeError("the app does not answer keys")
 
     def stop(self):
         if self.proc:
@@ -111,9 +133,25 @@ class App:
         sh("xdotool", "mousemove_relative", "--", "-1", "0")
 
     def move(self, x, y):
-        sh("xdotool", "mousemove", str(x), str(y))
+        if self.smooth:
+            self.glide(x, y)
+        else:
+            sh("xdotool", "mousemove", str(x), str(y))
         time.sleep(0.15)
         self.nudge()
+
+    def glide(self, x, y):
+        """Move the pointer along an eased path, so recordings show where it goes."""
+        got = dict(line.split("=") for line in sh("xdotool", "getmouselocation", "--shell").stdout.split())
+        x0, y0 = int(got["X"]), int(got["Y"])
+        dist = ((x - x0) ** 2 + (y - y0) ** 2) ** 0.5
+        steps = max(2, min(40, int(dist / 14)))
+        cmd = ["xdotool"]
+        for i in range(1, steps + 1):
+            t = i / steps
+            t = t * t * (3 - 2 * t)
+            cmd += ["mousemove", str(round(x0 + (x - x0) * t)), str(round(y0 + (y - y0) * t)), "sleep", "0.012"]
+        sh(*cmd)
 
     def click(self, x, y, button=1, double=False):
         self.move(x, y)
@@ -121,6 +159,7 @@ class App:
         self.nudge()
         time.sleep(0.2)
         for _ in range(2 if double else 1):
+            self.clicks.append((time.time(), x, y))
             sh("xdotool", "mousedown", str(button))
             time.sleep(0.1)
             sh("xdotool", "mouseup", str(button))
@@ -131,6 +170,7 @@ class App:
     def key(self, *keys, wait=0.5):
         self.focus()
         for k in keys:
+            self.keys.append((time.time(), k))
             sh("xdotool", "key", "--delay", "60", k)
             time.sleep(0.12)
         time.sleep(wait)
@@ -155,6 +195,7 @@ class App:
         time.sleep(0.4)
         self.nudge()
         time.sleep(0.2)
+        self.clicks.append((time.time(), x1, y1))
         sh("xdotool", "mousedown", "1")
         time.sleep(0.2)
         for i in range(1, 16):
@@ -188,19 +229,19 @@ class App:
         self.nudge()
         time.sleep(0.5)
         self.nudge()
-        p = Path(f"/dev/shm/{name}.png")
+        p = TMP / f"{name}.png"
         sh("ffmpeg", "-y", "-loglevel", "error", "-f", "x11grab", "-video_size", "1440x900",
            "-i", DISPLAY, "-frames:v", "1", str(p))
         return p
 
-    def shot(self, name, theme):
+    def shot(self, name, theme, crop=None):
         """Save assets/screens/<name>-<theme>.webp (name already holds any suffix rules)."""
         p = self.raw(f"{name}-{theme}")
         if os.environ.get("PROBE"):
-            dest = Path(f"/dev/shm/probe-{name}-{theme}.png")
+            dest = TMP / f"probe-{name}-{theme}.png"
             p.rename(dest)
             return dest
         dest = OUT / (f"{name}-{theme}.webp" if theme else f"{name}.webp")
-        Image.open(p).convert("RGB").save(dest, "WEBP", quality=88, method=6)
+        Image.open(p).convert("RGB").crop(crop or (0, 0, 1440, 900)).save(dest, "WEBP", quality=88, method=6)
         p.unlink()
         return dest

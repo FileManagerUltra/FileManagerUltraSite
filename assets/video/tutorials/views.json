@@ -1,0 +1,29 @@
+{
+ "duration": 31.0,
+ "steps": [
+  [
+   0.0,
+   "The button at the right of the column header switches the view. Details shows the columns you choose."
+  ],
+  [
+   3.0,
+   "Right-click the column header for more than 50 columns: times, owner, camera, lens, artist, pages."
+  ],
+  [
+   12.8,
+   "Click a column to sort by it, and again to turn the order around."
+  ],
+  [
+   15.9,
+   "Click the view button again for List view: names in columns, so a big folder fits on one screen."
+  ],
+  [
+   19.4,
+   "Alt+Enter opens Properties. It says in plain words what you can do with a file, and why something is not allowed."
+  ],
+  [
+   27.1,
+   "The Permissions line opens a panel with the checkboxes, the owner and the group."
+  ]
+ ]
+}

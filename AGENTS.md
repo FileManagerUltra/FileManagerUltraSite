@@ -1,6 +1,6 @@
 # AGENTS.md: FileManagerUltraSite
 
-Marketing/documentation website for **FileManagerUltra** (app repo: `FileManagerUltra/FileManagerUltra`, local checkout `/home/remko/code/FileManagerUltra`), published with GitHub Pages from this repo (`FileManagerUltra/FileManagerUltraSite`).
+Marketing/documentation website for **FileManagerUltra** (app repo: `FileManagerUltra/FileManagerUltra`, local checkout `/home/remko/code/personal/FileManagerUltra`), published with GitHub Pages from this repo (`FileManagerUltra/FileManagerUltraSite`).
 
 ## Product in one paragraph
 
@@ -9,15 +9,20 @@ A cross-platform (Linux, macOS, Windows) multi-pane file manager written in Rust
 ## Layout
 
 ```text
-index.html            landing page: hero, demo video, feature cards, Media teaser, download
+index.html            landing page: hero with the tour video, workspace tabs, preview wall, Git, sync and terminal, download
 features.html         screenshot sections: views & Details, archives, editor, previews & Git, Media, terminal & AI, SFTP/SMB, themes
 sync.html             Synchronize Folders: guided setup, modes, review, keep in sync, safety, FAQ
 download.html         which file to pick and how each installer is signed
 install.html          per-OS install, ffmpeg for video, project status
 roadmap.html          planned work: next release, now, next, later
+docs/index.html       Documentation: the films and the manual
+docs/<film>.html      one page per tutorial film (panes, files, views, previews, editor, git, terminal, logs, console, remote, media, archives, find, sync, themes)
+docs/<topic>.html     the manual (first-steps, panes-and-workspaces, files-and-folders, content-pane, …, privacy-and-security)
 assets/               shared CSS/JS/images (no build step, no JS framework, relative URLs only)
 assets/screens/       screenshots (dark + light)
-assets/video/         demo video (mp4 + webm) and poster
+assets/video/         tour for the home page (demo.mp4, poster.webp, demo.vtt)
+assets/video/tutorials/  the films: <name>.mp4, .webp (poster), .vtt (captions), .json (steps)
+assets/fonts/         self-hosted fonts (Atkinson Hyperlegible Next and Mono, Anton) and their licences
 tools/                scripts that regenerate demo data, screenshots and video from the real app
 context/              product docs copied from the app repo (read-only reference)
 .github/workflows/    Pages deployment
@@ -37,10 +42,11 @@ context/              product docs copied from the app repo (read-only reference
 
 With every app release, one "Site for release X.Y.Z" commit updates:
 
-- [ ] The version: `install.html#status` ("latest release"), `softwareVersion` in the JSON-LD of `index.html`, the download line near the end of `sync.html`, and "latest release" in rule 5 above.
+- [ ] The version: `install.html#status` ("latest release"), `softwareVersion` in the JSON-LD of `index.html`, the download line near the end of `sync.html`, the home page (`#get` heading), and "latest release" in rule 5 above.
 - [ ] `download.html`: the version and release date at the top, and the four direct download links (`releases/download/vX.Y.Z/<file>`, file names include the version) with their file names and sizes (`gh release view vX.Y.Z --json assets`). Check that each link answers 302.
-- [ ] The "New in X.Y.Z" pill in the `index.html` hero (`<a class="badge new">`): the release's headline feature, linking to its card or section id on `features.html` or `sync.html`.
+- [ ] The "New in X.Y.Z" link beside the buttons in the `index.html` hero: the release's headline feature, linking to its card or section id on `features.html` or `sync.html`.
 - [ ] Features: cards or sections for what shipped, each saying "New in X.Y.Z"; drop the `Next release` tag from features that shipped.
+- [ ] `docs/`: the manual pages for what changed (`shortcuts.html`, `preferences.html` and `file-types.html` are complete lists), and a new take of any film whose screens changed.
 - [ ] `roadmap.html`, as described below.
 - [ ] The `<lastmod>` dates in `sitemap.xml`.
 - [ ] The `context/` snapshots, copied from the release tag (`CHANGELOG.md`, `README.md`, `ROADMAP.md`, `docs/install.md`).
@@ -72,14 +78,15 @@ Bugs or rough edges in the app that you notice while capturing media or checking
 
 ## Before you finish
 
-Open `index.html`, `features.html`, `sync.html`, `download.html`, `install.html` and `roadmap.html` locally, check dark and light, narrow (360 px) and wide widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
+Open every page locally, including the ones in `docs/` (`python3 tools/serve.py . 8330`; unlike `http.server` it answers byte ranges, which jumping to a step in a film needs), check dark and light, narrow (360 px) and wide widths, and that every link/asset resolves. Commit with the `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` trailer.
 
 ## Extra media notes
 
 - `tools/demo_sftp_server.py` (asyncssh, user/password `demo`, port 2222) serves fake data for the SFTP screenshots.
-- The demo video (`assets/video/demo.{mp4,webm}`, `poster.webp`, `demo.vtt`) is a scripted xdotool + `ffmpeg -f x11grab` capture of the real app (workspaces: build Code/Ops/Media layouts, save each via Workspace ▸ Save Workspace, restart the app, then record Workspace ▸ Open saved); keep it at 1280 px wide and around 1–2 MB. Put `PS1='demo $ '` in the demo HOME's `.bashrc` and `.bash_profile` so terminals do not leak the real user and host.
+- **Films:** `python3 tools/tutorials.py <name>…` records a film with its captions and steps. Each script is a generator: `yield say("Balloon", "Step text", at=(x, y), side=…)` starts a step. `tools/overlay.py` draws the pointer, clicks, key caps and balloons, and trims waiting time. `PROBE=1` writes one still per step instead; use it to check positions first. Record at most four at a time: a busy machine loses key presses, and the film then shows the wrong folder. Look at every take before you copy it in. Then run `tools/stamp.py`, and `tools/tour.py` if the film is in the tour.
+- **Sandbox for captures:** run them under `bwrap` with the demo home mounted at `/home/demo`, an empty `/tmp`, and a private network namespace (loopback only). Then no screenshot can show your own account, folders or network.
 - Keep the demo home at `/dev/shm/home`: the folder tree shows the siblings of every ancestor, and `/tmp` is full of real user/session names. `/dev/shm` is empty and its siblings are device nodes.
-- The header, nav and footer are repeated in each HTML page (no templates); change all six pages together. `index.html` has a tiny inline script that forwards old one-page anchors (`#install`, `#screenshots`, …) to the new pages.
+- The header and footer are repeated in every page. Change them in `tools/stamp.py` and run it: it rewrites them in all pages, and fills the step list of each film page from its `.json`. The HTML in the repo stays the source; nothing runs at deploy time. `index.html` has a tiny inline script that forwards old one-page anchors (`#install`, `#screenshots`, …) to the new pages.
 - Screenshot `<picture>` sources intentionally alternate: most match the page theme, every other one shows the opposite theme so readers see both (this is stated in the Features intro).
 - Capture gotchas: there is no window manager, so call `xdotool windowfocus --sync <win>` before typing; egui repaints only on input, so nudge the pointer before each capture; resizing the window afterwards leaves a stale GL surface, so set `[window_geometry] size = [1440.0, 900.0]` in `$XDG_CONFIG_HOME/filemanagerultra/prefs.toml` before launch (and `check_updates = false`). Set the theme with `theme = "dark"` there, or toggle Ctrl+Shift+T and then nudge the pointer.
 - Media scenes: seed `$XDG_CONFIG_HOME/filemanagerultra/media-queue.json` (mode 600; `paths`, `index`, `position`, `groups` for playlist folders, `items` for audiobook positions) instead of building the playlist by hand. Give the app a private `XDG_RUNTIME_DIR` and a `~/.asoundrc` with `pcm.!default { type null }` so demo audio never reaches real speakers; the null sink drains faster than real time, so pause right after Play. Stop only the instance you started (track its PID), never `pkill` by name: the user may be running the app.
@@ -92,3 +99,5 @@ Open `index.html`, `features.html`, `sync.html`, `download.html`, `install.html`
 - Since 0.5.0 each pane header has a maximize button left of the close button, which pushes the pane-type dropdown 40 px left; `App.kind()` takes the old x and corrects it, and "Preview" is called "Content" in the dropdown.
 - Shareable anchors: every feature block (`.feature` or `.card`) on `features.html` and `sync.html`, and every section with an `id`, has a heading that links to itself (`<a class="self" href="#id">`, a "#" shows on hover). Links like `features.html#pdf` go out in release notes, so never rename or remove an id once published; give each new feature its own short id.
 - `assets/theme.js` powers the Auto/Light/Dark toggle (swaps `data-theme` and the `<picture>` source media).
+- Look: ink, bone and orange (`--ink`, `--bone`, `--orange` in `assets/style.css`), slanted Anton capitals for headings only, the shield (`assets/emblem.svg`: the app's own yellow folder with the blue pane, cut by a lightning bolt; keep those colours), hard shadows, and comic touches in `docs/` only. `.ink` forces the dark colours on a section. Orange on bone is too light for text: use `--link`.
+- `assets/site.js`: workspace tabs and the tour on the home page, the steps and the "Your turn" list on film pages, and the watched meter (kept in `localStorage`, never sent).
