@@ -60,7 +60,8 @@
         <p>One pane that shows, compares and edits whatever you select.</p>
         <a class="film" href="previews.html"><img src="../assets/video/tutorials/previews.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Preview any file</b>Documents, tables, photos, PDFs and more</span></a>
         <h2 id="show"><a class="self" href="#show">Show a file</a></h2>
-        <p><kbd>Ctrl+Shift+P</kbd> opens a Content pane beside your files. It follows the pane you are in. To keep one file in it, use the <b>Active pane</b> menu at its top left.</p>
+        <p><kbd>Ctrl+Shift+P</kbd> opens a Content pane beside the pane you are in; press it again for another one. It shows what you select in the Files or Git pane you used last.</p>
+        <p>To keep it on one pane, click the <b>pin</b> in its header; click again to let it follow you. Hover the pin to see which pane it belongs to.</p>
         <p>Its header says what it is doing: Preview, Editing, Read-only, Compare, Live log or Folder. <kbd>Ctrl+F</kbd> finds text, with <kbd>F3</kbd> for the next match, and a strip beside the scroll bar shows where all matches are.</p>
         <p>Images on web addresses inside a Markdown file load only when you allow it.</p>
         <h2 id="tables"><a class="self" href="#tables">Tables</a></h2>
@@ -78,13 +79,13 @@
         <h2 id="images"><a class="self" href="#images">Pictures</a></h2>
         <p>Fit the picture or show it at 100%, zoom in and drag it around. <b>Thumbnails</b> turns the pane into a grid of the whole folder. Camera RAW photos show the picture the camera stored in them.</p>
         <h2 id="compare"><a class="self" href="#compare">Compare two files</a></h2>
-        <p>Right-click a file and choose <b>Compare With</b>. The differences show side by side, word by word; <kbd>F7</kbd> and <kbd>Shift+F7</kbd> go to the next and previous one. Pictures are compared as pictures: side by side, with a divider you drag, or as a map of changed pixels.</p>
+        <p>Right-click a file and choose <b>Compare With</b>. The differences show side by side, word by word; <kbd>F7</kbd> and <kbd>Shift+F7</kbd> go to the next and previous one. Pictures are compared as pictures: side by side, with a divider you drag, or as a map of changed pixels. Text files can be up to 32 MB and 1,000,000 lines.</p>
         <figure class="shot"><picture>
           <source srcset="../assets/screens/diff-dark.webp" media="(prefers-color-scheme: dark)">
           <img src="../assets/screens/diff-light.webp" width="1440" height="900" loading="lazy" alt="A side by side diff of a source file in the Content pane.">
         </picture></figure>
         <h2 id="editor"><a class="self" href="#editor">The editor</a></h2>
-        <p><kbd>F4</kbd> turns the preview into an editor, at the place you were reading. <kbd>F4</kbd> again goes back. Your edits are saved when you leave the editor; turn that off in Preferences, Editor if you would rather be asked.</p>
+        <p><kbd>F4</kbd> turns the preview into an editor, at the place you were reading. <kbd>F4</kbd> again goes back. Your edits are saved when you leave the editor; turn that off in Preferences, Editor if you would rather save yourself. Unsaved edits then stay in the editor, and you are asked when you close the pane, leave the editor or quit.</p>
         <table class="keys"><tbody>
           <tr><td><kbd>Ctrl+F</kbd></td><td>Find and replace, with regular expressions if you like</td></tr>
           <tr><td><kbd>Ctrl+G</kbd></td><td>Go to a line</td></tr>
@@ -94,7 +95,7 @@
           <tr><td><kbd>Ctrl+Shift+K</kbd></td><td>Delete lines</td></tr>
           <tr><td><kbd>Ctrl+Shift+[</kbd> <kbd>Ctrl+Shift+&#93;</kbd></td><td>Fold and unfold</td></tr>
         </tbody></table>
-        <p><b>Live</b> opens a second Content pane that shows your Markdown, HTML, SVG or diagram while you type. Files up to 1 GB open, on this computer or on a server. A file that another program changed is never overwritten without asking.</p>
+        <p><b>Live</b> opens a second Content pane that shows your Markdown, HTML, SVG or diagram while you type, for files up to 64 MB. Content panes that are not pinned follow the editor too. Files up to 1 GB open, on this computer or on a server. A file that another program changed is never overwritten without asking.</p>
         <a class="film" href="editor.html"><img src="../assets/video/tutorials/editor.webp" width="1280" height="800" loading="lazy" alt=""><span><b>Watch: Edit text in place</b>F4 turns the preview into an editor</span></a>
         <h2 id="logs"><a class="self" href="#logs">Logs</a></h2>
         <p>Log files get colours by level and their own bar: a level to show, a search field, a time range and <b>Live tail</b>, which adds new lines as they are written. <b>Mark</b> (<kbd>Ctrl+Shift+M</kbd>) draws a line in the log, so you can see what came after it. The time filter works in UTC.</p>
