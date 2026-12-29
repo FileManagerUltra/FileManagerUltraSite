@@ -142,35 +142,49 @@
 
     <section id="look">
       <h2>Select a file. There it is.</h2>
-      <p class="lead">The Content pane shows what you select, beside the list you are in. No other program has to start. <a href="docs/file-types.html">See what it can open</a>.</p>
-      <div class="page">
-        <div class="strip">
-          <figure style="--w:1.5;--p:top left"><picture>
-            <source srcset="assets/screens/wall-plan-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-plan-light.webp" width="696" height="734" loading="lazy" alt="A Markdown document with a checklist, shown as a document.">
-          </picture><figcaption>Plan.md</figcaption></figure>
-          <figure style="--w:1;--p:top left"><picture>
-            <source srcset="assets/screens/wall-costs-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-costs-light.webp" width="696" height="734" loading="lazy" alt="A CSV file shown as a table.">
-          </picture><figcaption>costs.csv</figcaption></figure>
-          <figure style="--w:0.9;--p:top left"><picture>
-            <source srcset="assets/screens/wall-form-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-form-light.webp" width="696" height="734" loading="lazy" alt="A PDF form with a Fill and Sign button.">
-          </picture><figcaption>permit form.pdf</figcaption></figure>
+      <p class="lead">Your files on the left, what is in them on the right. Pick one of these files to see it open beside the list. <a href="docs/file-types.html">See what it can open</a>.</p>
+      <div class="tabs files" role="tablist" aria-label="Files">
+        <button type="button" role="tab" id="file-0" aria-controls="seen-0" aria-selected="true">Plan.md</button>
+        <button type="button" role="tab" id="file-1" aria-controls="seen-1" aria-selected="false">costs.csv</button>
+        <button type="button" role="tab" id="file-2" aria-controls="seen-2" aria-selected="false">permit form.pdf</button>
+        <button type="button" role="tab" id="file-3" aria-controls="seen-3" aria-selected="false">floorplan.svg</button>
+        <button type="button" role="tab" id="file-4" aria-controls="seen-4" aria-selected="false">quote electrician.rtf</button>
+      </div>
+      <div class="stage">
+        <div role="tabpanel" id="seen-0" aria-labelledby="file-0">
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/pick-plan-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/pick-plan-light.webp" width="1440" height="900" loading="lazy" alt="Plan.md is selected in the file list; beside it the plan shows as a document, with a checklist, a diagram and a budget table.">
+          </picture></figure>
+          <div class="cap"><p>Markdown reads as a document, with checklists, tables and diagrams.</p><a href="docs/previews.html">Watch the preview film</a></div>
         </div>
-        <div class="strip">
-          <figure style="--w:0.9;--p:center"><picture>
-            <source srcset="assets/screens/wall-floorplan-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-floorplan-light.webp" width="696" height="734" loading="lazy" alt="A floor plan drawing.">
-          </picture><figcaption>floorplan.svg</figcaption></figure>
-          <figure style="--w:1.7;--p:center"><picture>
-            <source srcset="assets/screens/wall-video-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-video-light.webp" width="686" height="381" loading="lazy" alt="A video playing with a subtitle line.">
-          </picture><figcaption>Fractal Zoom.mp4</figcaption></figure>
-          <figure style="--w:0.8;--p:top left"><picture>
-            <source srcset="assets/screens/wall-quote-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="assets/screens/wall-quote-light.webp" width="696" height="734" loading="lazy" alt="A quote from an electrician, shown as a document.">
-          </picture><figcaption>quote electrician.rtf</figcaption></figure>
+        <div role="tabpanel" id="seen-1" aria-labelledby="file-1" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/pick-costs-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/pick-costs-light.webp" width="1440" height="900" loading="lazy" alt="costs.csv is selected in the file list; beside it the costs show as a table with a filter field.">
+          </picture></figure>
+          <div class="cap"><p>CSV files are tables you can sort, filter and copy from.</p><a href="docs/previews.html">Watch the preview film</a></div>
+        </div>
+        <div role="tabpanel" id="seen-2" aria-labelledby="file-2" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/pick-form-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/pick-form-light.webp" width="1440" height="900" loading="lazy" alt="permit form.pdf is selected in the file list; beside it the form shows with its fields and a Fill and Sign button.">
+          </picture></figure>
+          <div class="cap"><p>Read a PDF, fill in the form and sign it, right there.</p><a href="docs/previews.html">Watch the preview film</a></div>
+        </div>
+        <div role="tabpanel" id="seen-3" aria-labelledby="file-3" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/pick-floorplan-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/pick-floorplan-light.webp" width="1440" height="900" loading="lazy" alt="floorplan.svg is selected in the file list; beside it the drawing of the kitchen.">
+          </picture></figure>
+          <div class="cap"><p>Drawings and photos show at once. Zoom in, or compare two versions.</p><a href="docs/previews.html">Watch the preview film</a></div>
+        </div>
+        <div role="tabpanel" id="seen-4" aria-labelledby="file-4" hidden>
+          <figure class="screen"><picture>
+            <source srcset="assets/screens/pick-quote-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/pick-quote-light.webp" width="1440" height="900" loading="lazy" alt="quote electrician.rtf is selected in the file list; beside it the quote shows as a document with a price table.">
+          </picture></figure>
+          <div class="cap"><p>Letters and quotes keep their layout. No word processor has to start.</p><a href="docs/previews.html">Watch the preview film</a></div>
         </div>
       </div>
     </section>

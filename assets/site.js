@@ -1,62 +1,66 @@
-// Workspace tabs on the home page; film pages, the "Your turn" list and the watched meter in the documentation.
+// Tabs on the home page (workspaces and files); film pages, the "Your turn" list and the watched meter in the documentation.
 (function () {
   var all = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var tabs = all(".tabs [role=tab]"), panels = all(".stage [role=tabpanel]");
-  function show(i, focus) {
-    tabs.forEach(function (t, n) { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; });
-    panels.forEach(function (p, n) { p.hidden = n !== i; });
-    if (focus) tabs[i].focus();
-    var bar = tabs[i].parentNode;  // keep the chosen tab in view when the row is wider than the screen
-    bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { show(i); });
-    t.addEventListener("keydown", function (e) {
-      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+  // Each row of tabs on the home page (workspaces, files) with its own pictures
+  all(".tabs").forEach(function (list) {
+    var box = list.parentNode;
+    var tabs = all("[role=tab]", box), panels = all("[role=tabpanel]", box);
+    function show(i, focus) {
+      tabs.forEach(function (t, n) { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+      panels.forEach(function (p, n) { p.hidden = n !== i; });
+      if (focus) tabs[i].focus();
+      var bar = tabs[i].parentNode;  // keep the chosen tab in view when the row is wider than the screen
+      bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i); });
+      t.addEventListener("keydown", function (e) {
+        var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+      });
     });
-  });
-  if (tabs.length) show(0);
+    if (tabs.length) show(0);
 
-  // Touch: slide the picture itself to the next or previous workspace. Up and down still scrolls the page.
-  var stage = document.querySelector(".stage"), swipe = null;
-  function current() { return panels.findIndex(function (p) { return !p.hidden; }); }
-  function settle(panel, from) {
-    panel.style.transform = "";
-    if (!calm && panel.animate) panel.animate([{ transform: "translateX(" + from + "px)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
-  }
-  if (stage) {
-    stage.addEventListener("touchstart", function (e) {
-      if (swipe) settle(panels[swipe.i], 0);
-      var t = e.touches[0];
-      swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, dx: 0, i: current() } : null;
-      if (swipe) [swipe.i - 1, swipe.i + 1].forEach(function (n) { if (panels[n]) all("img", panels[n]).forEach(function (m) { m.loading = "eager"; }); });
-    }, { passive: true });
-    stage.addEventListener("touchmove", function (e) {
-      if (!swipe) return;
-      var dx = e.touches[0].clientX - swipe.x, dy = e.touches[0].clientY - swipe.y;
-      if (!swipe.on) {
-        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        if (Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }
-        swipe.on = true;
-      }
-      swipe.dx = panels[swipe.i + (dx < 0 ? 1 : -1)] ? dx : dx / 4;  // no neighbour on that side: it only gives a little
-      panels[swipe.i].style.transform = "translateX(" + swipe.dx + "px)";
-    }, { passive: true });
-    stage.addEventListener("touchend", function () {
-      if (!swipe || !swipe.on) { swipe = null; return; }
-      var s = swipe, next = s.i + (s.dx < 0 ? 1 : -1);
-      swipe = null;
-      if (panels[next] && Math.abs(s.dx) > 45) {
-        panels[s.i].style.transform = "";
-        show(next);
-        settle(panels[next], s.dx < 0 ? stage.clientWidth : -stage.clientWidth);
-      } else settle(panels[s.i], s.dx);
-    });
-    stage.addEventListener("touchcancel", function () { if (swipe) settle(panels[swipe.i], swipe.dx); swipe = null; });
-  }
+    // Touch: slide the picture itself to the next or previous tab. Up and down still scrolls the page.
+    var stage = box.querySelector(".stage"), swipe = null;
+    function current() { return panels.findIndex(function (p) { return !p.hidden; }); }
+    function settle(panel, from) {
+      panel.style.transform = "";
+      if (!calm && panel.animate) panel.animate([{ transform: "translateX(" + from + "px)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+    }
+    if (stage) {
+      stage.addEventListener("touchstart", function (e) {
+        if (swipe) settle(panels[swipe.i], 0);
+        var t = e.touches[0];
+        swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, dx: 0, i: current() } : null;
+        if (swipe) [swipe.i - 1, swipe.i + 1].forEach(function (n) { if (panels[n]) all("img", panels[n]).forEach(function (m) { m.loading = "eager"; }); });
+      }, { passive: true });
+      stage.addEventListener("touchmove", function (e) {
+        if (!swipe) return;
+        var dx = e.touches[0].clientX - swipe.x, dy = e.touches[0].clientY - swipe.y;
+        if (!swipe.on) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }
+          swipe.on = true;
+        }
+        swipe.dx = panels[swipe.i + (dx < 0 ? 1 : -1)] ? dx : dx / 4;  // no neighbour on that side: it only gives a little
+        panels[swipe.i].style.transform = "translateX(" + swipe.dx + "px)";
+      }, { passive: true });
+      stage.addEventListener("touchend", function () {
+        if (!swipe || !swipe.on) { swipe = null; return; }
+        var s = swipe, next = s.i + (s.dx < 0 ? 1 : -1);
+        swipe = null;
+        if (panels[next] && Math.abs(s.dx) > 45) {
+          panels[s.i].style.transform = "";
+          show(next);
+          settle(panels[next], s.dx < 0 ? stage.clientWidth : -stage.clientWidth);
+        } else settle(panels[s.i], s.dx);
+      });
+      stage.addEventListener("touchcancel", function () { if (swipe) settle(panels[swipe.i], swipe.dx); swipe = null; });
+    }
+  });
 
   // A big play button on every video, until it starts and again when it has ended. Not on pause: then you want to read the picture.
   all("video").forEach(function (v) {

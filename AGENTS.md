@@ -9,7 +9,7 @@ A cross-platform (Linux, macOS, Windows) multi-pane file manager written in Rust
 ## Layout
 
 ```text
-index.html            landing page: hero with the tour video, workspace tabs, preview wall, Git, sync and terminal, download
+index.html            landing page: hero with the tour video, workspace tabs, file picker, Git, sync and terminal, download
 features.html         screenshot sections: views & Details, archives, editor, previews & Git, Media, terminal & AI, SFTP/SMB, themes
 sync.html             Synchronize Folders: guided setup, modes, review, keep in sync, safety, FAQ
 download.html         which file to pick and how each installer is signed
@@ -100,4 +100,4 @@ Open every page locally, including the ones in `docs/` (`python3 tools/serve.py 
 - Shareable anchors: every feature block (`.feature` or `.card`) on `features.html` and `sync.html`, and every section with an `id`, has a heading that links to itself (`<a class="self" href="#id">`, a "#" shows on hover). Links like `features.html#pdf` go out in release notes, so never rename or remove an id once published; give each new feature its own short id.
 - `assets/theme.js` powers the Auto/Light/Dark toggle (swaps `data-theme` and the `<picture>` source media).
 - Look: ink, bone and orange (`--ink`, `--bone`, `--orange` in `assets/style.css`), slanted Anton capitals for headings only, the shield (`assets/emblem.svg`: the app's own yellow folder with the blue pane, cut by a lightning bolt; keep those colours), hard shadows, and comic touches in `docs/` only. `.ink` forces the dark colours on a section. Orange on bone is too light for text: use `--link`.
-- `assets/site.js`: workspace tabs and the tour on the home page, the steps and the "Your turn" list on film pages, and the watched meter (kept in `localStorage`, never sent).
+- `assets/site.js`: the workspace and file tabs and the tour on the home page, the steps and the "Your turn" list on film pages, and the watched meter (kept in `localStorage`, never sent).

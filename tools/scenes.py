@@ -169,20 +169,20 @@ def console(a):
     return "console"
 
 
-def wall(a, i, name):
-    """One preview for the wall on the home page: only the Content pane is kept (see crop in shot)."""
+def pick(a, i, name):
+    """Home page, "Select a file": the same window each time, with another file selected."""
     a.go(f"{H}/Desktop/Kitchen renovation")
     a.key("ctrl+shift+e")
     a.kind(1389, "Content")
-    a.click(330, row(i))
-    a.move(400, 760)
+    a.drag(236, 600, 122, 600)  # a narrow folder tree leaves room for whole file names
+    a.click(200, row(i))
+    a.move(420, 760)
     time.sleep(1.5)
     return name
 
 
-for _i, _n in ((4, "plan"), (0, "costs"), (3, "form"), (2, "floorplan"), (5, "quote")):
-    SCENES[f"wall_{_n}"] = lambda a, i=_i, n=_n: wall(a, i, f"wall-{n}")
-CROP = {"wall-video": (742, 106, 1428, 487), "wall-": (736, 140, 1432, 874)}
+for _i, _n in ((4, "plan"), (0, "costs"), (3, "form"), (2, "floorplan"), (5, "quote"), (7, "photo")):
+    SCENES[f"pick_{_n}"] = lambda a, i=_i, n=_n: pick(a, i, f"pick-{n}")
 
 
 @scene
@@ -457,7 +457,7 @@ def _seed_video():
     seed_media(VIDEOS, index=0, position=7.0)
 
 
-SEEDS["wall_video"] = SEEDS["player_menu"] = SEEDS["subtitles"] = SEEDS["equalizer"] = SEEDS["video"]
+SEEDS["player_menu"] = SEEDS["subtitles"] = SEEDS["equalizer"] = SEEDS["video"]
 
 
 def play_video(a):
@@ -492,12 +492,6 @@ def video(a):
     time.sleep(1.0)
     a.move(1000, 850)
     return "video"
-
-
-@scene
-def wall_video(a):
-    video(a)
-    return "wall-video"
 
 
 @scene
@@ -792,8 +786,7 @@ def run(names, themes):
             a.start()
             try:
                 out = SCENES[n](a)
-                a.shot(out, None if n.startswith("accent") else theme,
-                       next((c for k, c in CROP.items() if out.startswith(k)), None))
+                a.shot(out, None if n.startswith("accent") else theme)
                 print("saved", out, theme)
             finally:
                 a.stop()

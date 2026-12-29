@@ -112,14 +112,8 @@ section.alt { background: var(--bg-alt); }
 .cap p { color: var(--muted); max-width: 44em; }
 .cap a { font-weight: 700; }
 
-/* Home: the preview wall, a comic page with slanted gutters */
-.page { display: grid; gap: 10px; margin-top: 3rem; padding: 10px; background: var(--orange); }
-.strip { display: flex; height: clamp(230px, 31vw, 520px); }
-.strip figure { --s: 3.2vw; margin: 0 0 0 calc(12px - var(--s)); position: relative; flex: var(--w, 1); background: var(--ink); clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
-.strip figure:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
-.strip figure:last-child { clip-path: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%); }
-.strip img { width: 100%; height: 100%; object-fit: cover; object-position: var(--p, top left); }
-.strip figcaption { position: absolute; left: 0; bottom: 0; padding: .3rem 1.4rem .35rem calc(var(--s) * .5 + .5rem); font: 700 .95rem var(--mono); background: var(--orange); color: var(--ink); }
+/* Home: pick a file. Same tabs as the workspaces, with file names */
+.tabs.files button { font-family: var(--mono); font-size: 1rem; }
 .git { display: grid; grid-template-columns: minmax(20rem, 1fr) 1.8fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-right: 0; overflow: hidden; clip-path: polygon(0 5vw, 100% 0, 100% calc(100% - 5vw), 0 100%); margin-block: -5vw; padding-block: 11vw; z-index: 1; background: var(--orange); color: var(--ink); }
 .git h2 { font-size: clamp(2.5rem, 4.6vw, 4.5rem); }
 .git .lead { color: var(--ink); }
@@ -309,10 +303,6 @@ th { font-weight: 800; }
   .foot .cols { grid-template-columns: 1fr 1fr; }
   .foot .cols > :first-child { grid-column: 1 / -1; }
   .git .screen { width: 135vw; }
-  .strip { height: auto; flex-wrap: wrap; gap: 10px; }
-  .strip figure, .strip figure:first-child, .strip figure:last-child { flex: 0 0 calc(50% - 5px); margin: 0; height: 48vw; clip-path: none; }
-  .strip figure:first-child { flex-basis: 100%; }
-  .strip figcaption { max-width: 100%; font-size: .8rem; padding: .25rem .6rem; }
   .eps li, .eps li:nth-child(5n+1), .eps li:nth-child(5n+2) { grid-column: span 12; }
   .steps, .toc { position: static; max-height: none; }
   .toc ul { display: flex; flex-wrap: wrap; }
@@ -334,12 +324,10 @@ th { font-weight: 800; }
   .tag-line::before { flex-basis: 3rem; }
   .go { margin-bottom: 0; }
   .go small { flex-basis: 100%; }
-  #workspaces { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 2.4fr); column-gap: 4rem; }
-  #workspaces .stage { grid-area: 1 / 2 / 4 / 3; }
-  #workspaces .tabs { flex-direction: column; align-items: flex-start; gap: .5rem; }
-  #workspaces .tabs button { font-size: 1.25rem; min-width: 16rem; text-align: left; }
-  .strip { height: 34rem; }
-  .strip figure { --s: 4rem; }
+  #workspaces, #look { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 2.4fr); column-gap: 4rem; }
+  #workspaces .stage, #look .stage { grid-area: 1 / 2 / 4 / 3; }
+  #workspaces .tabs, #look .tabs { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  #workspaces .tabs button, #look .tabs button { font-size: 1.25rem; min-width: 16rem; text-align: left; }
   .git { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); padding-right: var(--gutter); padding-block: 7vw; margin-block: -3vw; clip-path: polygon(0 3vw, 100% 0, 100% calc(100% - 3vw), 0 100%); }
   .duo { padding-top: 7vw; }
   .getit .em { right: var(--gutter); top: 2.5rem; width: 27rem; }
