@@ -17,7 +17,7 @@ CLIPS = [
     ("logs", 1, .2, 5.6, "Filter a log and follow it live."),
     ("media", 3, .6, 6.8, "Drop a video on the player."),
 ]
-POSTER = 9.5  # seconds into the tour
+POSTER = 8.6  # seconds into the tour
 
 
 def stamp(t):

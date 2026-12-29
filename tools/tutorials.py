@@ -262,7 +262,7 @@ def git(a):
     a.kind(1389, "Git")
     a.move(1080, 640)
     rest(1)
-    yield say("Lock it to this repository", "The lock keeps the Git pane on this repository while you look elsewhere.",
+    yield say("Pin it to this repository", "The pin keeps the Git pane on this repository while you look elsewhere.",
               at=(1384, 118))
     a.click(1384, 118)
     a.move(1200, 640)
@@ -277,7 +277,7 @@ def git(a):
     a.move(1200, 640)
     rest(1.6)
     yield say("F7 jumps through the changes", "F7 goes to the next change and Shift+F7 to the previous one. Changed words "
-              "are highlighted inside the line.", at=(110, 198), zoom=(300, 380, 1.35))
+              "are highlighted inside the line.", at=(110, 206), zoom=(300, 380, 1.35))
     a.click(330, 178)
     for _ in range(3):
         a.key("F7", wait=.35)
