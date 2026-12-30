@@ -37,8 +37,9 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Features</h1>
-        <p class="sub">Screenshots come straight from the app. Most match the page theme, and a few show the other one, so you see both. The Auto / Light / Dark switch at the top changes the page and its screenshots; click any screenshot to enlarge it.</p>
+        <p class="sub">Explore the next layout, then see what’s available in 0.6.1. Select any screenshot to enlarge it. Most follow your theme; a few show the other theme for comparison.</p>
         <nav class="subnav" aria-label="On this page">
+          <a href="#layout">New layout</a>
           <a href="#views">Views &amp; Details</a>
           <a href="#archives">Archives</a>
           <a href="#editor">Editor</a>
@@ -53,8 +54,31 @@
       </div>
     </section>
 
+    <section id="layout" class="alt">
+      <div class="wrap">
+        <span class="tag">Next release</span>
+        <div class="feature">
+          <div class="text">
+            <h2><a class="self" href="#layout">More room for your files</a></h2>
+            <p>Thumbnails moves from Content to Files. Select, drag or copy pictures directly in the grid. Turn on <strong>Include subfolders</strong> to browse a whole collection by date taken.</p>
+            <p>Keep Content beside the grid and switch between <strong>Preview</strong> and <strong>Information</strong>. Press <kbd>Ctrl+Shift+L</kbd> to find the selected item in its folder.</p>
+          </div>
+          <figure class="shot"><picture>
+            <source srcset="assets/screens/layout-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="assets/screens/layout-light.webp" width="1440" height="900" loading="lazy" alt="A Files pane in Thumbnails view beside a Content pane with Preview and Information tabs. Git, Terminal and Jobs are in the status bar.">
+          </picture></figure>
+        </div>
+        <div class="grid">
+          <div class="card" id="pane-controls"><h3><a class="self" href="#pane-controls">Navigate from the header</a></h3><p>Click a folder in the path to go back to it. Use the view menu to change row height or switch views. Press <kbd>F9</kbd> to hide or show the sidebar.</p></div>
+          <div class="card" id="workspace-tabs"><h3><a class="self" href="#workspace-tabs">Keep a workspace handy</a></h3><p>Pin a tab to the front, double-click to rename it or duplicate it to try a different layout. An underline marks the active workspace.</p></div>
+          <div class="card" id="bottom-panel"><h3><a class="self" href="#bottom-panel">Keep a terminal running</a></h3><p>Open Git, Terminal or Jobs below the panes from the status bar. Pin the panel to keep the same terminal open as you switch workspaces.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section id="views">
       <div class="wrap">
+        <span class="tag">Current release · 0.6.1</span>
         <h2><a class="self" href="#views">List, Regular and Details views</a></h2>
         <p class="sub">Every Files pane can show its folder three ways: List (names only, in columns you scroll sideways), Regular, and Details with the columns you choose. Switch with View ▸ View mode, the button at the right of the column header, or Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces. New in 0.5.0. <a href="docs/views.html">Watch the film</a>.</p>
         <div class="showcase">

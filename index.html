@@ -11,7 +11,7 @@
   <meta property="og:title" content="FileManagerUltra – a multi-pane file manager written in Rust">
   <meta property="og:description" content="Free, open-source file manager for Linux, macOS and Windows: unlimited split panes, SMB and SFTP, archives as folders, a text editor, folder sync, terminals, media and previews.">
   <meta property="og:url" content="https://filemanagerultra.com/">
-  <meta property="og:image" content="https://filemanagerultra.com/assets/screens/hero-dark.webp">
+  <meta property="og:image" content="https://filemanagerultra.com/assets/screens/layout-dark.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -72,28 +72,36 @@
   <main id="main">
     <div class="hero" id="top">
       <div class="lock">
-        <img src="assets/emblem.svg" alt="" width="390" height="450">
-        <div>
-          <h1>FILEMANAGER<b>ULTRA</b></h1>
-          <p class="tag-line">As many panes as you need: files, terminals, Git, servers, documents and music in one window.</p>
-          <div class="go">
-            <a class="btn" href="download.html">Download free</a>
-            <a class="btn secondary" href="docs/index.html">Watch how it works</a>
-            <small>Linux, macOS and Windows. In beta. <a href="features.html#terminal-find">New in 0.6.1: find text in the terminal</a></small>
-          </div>
+        <h1>FileManager<b>Ultra</b></h1>
+        <p class="tag-line">A free, open-source file manager for Linux, macOS and Windows. Split the window to browse two folders, preview a file or run a terminal alongside your work.</p>
+        <div class="go">
+          <a class="btn" href="download.html">Download 0.6.1 beta</a>
+          <a class="btn secondary" href="#demo">Watch the tour</a>
+          <small><a href="features.html#terminal-find">New in 0.6.1: find text in the terminal</a></small>
         </div>
       </div>
+      <figure>
+        <picture class="screen">
+          <source srcset="assets/screens/layout-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/layout-light.webp" width="1440" height="900" alt="Thumbnails in the Pictures folder on the left, with lighthouse.jpg selected and a larger preview on the right.">
+        </picture>
+        <figcaption><span class="tag">Next release</span> <a href="features.html#layout">Explore the new layout</a></figcaption>
+      </figure>
+    </div>
+
+    <section class="tour">
+      <h2>Take a tour of 0.6.1</h2>
       <div class="screen" id="demo">
         <video src="assets/video/demo.mp4" poster="assets/video/poster.webp" width="1280" height="800" muted loop playsinline controls preload="metadata" aria-label="A tour of FileManagerUltra: split panes, a Git diff, a log with live tail, previews and the media player.">
           <track kind="captions" src="assets/video/demo.vtt" srclang="en" label="English">
           <a href="assets/video/demo.mp4">Download the tour</a>
         </video>
-      </div>
+      </section>
     </div>
 
     <section id="workspaces" class="ink">
-      <h2>Change the job, keep the window</h2>
-      <p class="lead">Set up panes for each kind of work and keep them as workspaces. Ctrl+Tab takes you back to the one you came from.</p>
+      <h2>A workspace for each project</h2>
+      <p class="lead">Keep one layout for reviewing code and another for managing a server. Press <kbd>Ctrl+Tab</kbd> to return to your previous workspace.</p>
       <div class="tabs" role="tablist" aria-label="Workspaces">
         <button type="button" role="tab" id="tab-0" aria-controls="work-0" aria-selected="true">Review code</button>
         <button type="button" role="tab" id="tab-1" aria-controls="work-1" aria-selected="false">Follow a log</button>
@@ -141,8 +149,8 @@
     </section>
 
     <section id="look">
-      <h2>Select a file. There it is.</h2>
-      <p class="lead">Your files on the left, what is in them on the right. Pick one of these files to see it open beside the list. <a href="docs/file-types.html">See what it can open</a>.</p>
+      <h2>Preview files as you browse</h2>
+      <p class="lead">Choose a sample file to see how it opens beside the folder list. <a href="docs/file-types.html">Browse supported file types</a>.</p>
       <div class="tabs files" role="tablist" aria-label="Files">
         <button type="button" role="tab" id="file-0" aria-controls="seen-0" aria-selected="true">Plan.md</button>
         <button type="button" role="tab" id="file-1" aria-controls="seen-1" aria-selected="false">costs.csv</button>
@@ -207,7 +215,7 @@
             <source srcset="assets/screens/sync-review-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="assets/screens/sync-review-light.webp" width="1440" height="900" loading="lazy" alt="The review step of a folder sync, listing the files that will be copied and deleted.">
           </picture></figure>
-        <h2>Two folders, kept the same</h2>
+        <h2>Compare and sync folders</h2>
         <p class="lead">Compare a folder with a backup disk, a share or a server. You see every copy and delete before anything happens.</p>
         <a class="more" href="sync.html">About Synchronize Folders</a>
       </div>
@@ -216,7 +224,7 @@
             <source srcset="assets/screens/terminal-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="assets/screens/terminal-light.webp" width="1440" height="900" loading="lazy" alt="A terminal pane above a file list, next to the changes in a README file.">
           </picture></figure>
-        <h2>The terminal is already there</h2>
+        <h2>Open a terminal in the current folder</h2>
         <p class="lead">Open one beside any folder, in that folder. Run your tools, or a coding agent, and watch the files change next to it.</p>
         <a class="more" href="features.html#ai">About terminal panes</a>
       </div>

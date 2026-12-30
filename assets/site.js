@@ -76,9 +76,6 @@
     v.addEventListener("ended", function () { b.hidden = false; });
   });
 
-  var hero = document.querySelector(".hero video");
-  if (hero && !calm) { hero.muted = true; var p = hero.play(); if (p) p.catch(function () {}); }
-
   var KEY = "fmu-watched", watched = [];
   try { watched = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
   if (!Array.isArray(watched)) watched = [];
