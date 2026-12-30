@@ -40,7 +40,7 @@ def tutorial(poster, seed=None):
 
 
 def row(i):
-    return 208 + 30 * i
+    return 213 + 30 * i
 
 
 def say(balloon, step, at=None, zoom=None):
@@ -194,9 +194,12 @@ def previews(a):
     a.click(330, row(5))
     a.move(400, 760)
     rest(.6)
-    yield say("A whole folder at once", "Thumbnails turns the pane into a grid of the folder.", at=(1267, 120))
+    yield say("Thumbnails in Files", "Choose Thumbnails in the Files header to browse pictures alongside the preview.",
+              at=(504, 79))
     a.go(f"{H}/Pictures")
-    a.click(1267, 120)
+    a.click(330, row(0))
+    a.click(504, 79)
+    a.click(504, 79)
     a.move(400, 760)
     rest(2)
 
@@ -205,46 +208,29 @@ def previews(a):
 def views(a):
     a.go(f"{H}/Pictures")
     a.move(700, 760)
-    yield say("Want to see more?", "The button at the right of the column header switches the view. Details shows the "
-              "columns you choose.", at=(1418, 118))
-    a.click(1418, 118)
+    yield say("Switch to Details", "Use the view button in the Files header to switch to Details.", at=(1245, 79))
+    a.click(1245, 79)
+    a.move(700, 760)
+    yield say("Choose columns", "Right-click a column heading to open the searchable column chooser.", at=(510, 123))
+    a.click(510, 123, button=3)
+    rest(1)
+    yield say("Try a preset", "The Photography preset brings camera settings and the date taken into view.", at=(1395, 202))
+    a.click(1395, 202)
+    a.click(1300, 300)
+    a.click(1410, 132)
     a.move(700, 760)
     rest(1)
-    yield say("Right-click to pick columns", "Right-click the column header for more than 50 columns: times, owner, camera, "
-              "lens, artist, pages.", at=(1190, 118))
-    a.click(1200, 118, button=3)
-    rest(.4)
-    a.move(1300, 187)
-    a.move(1099, 187)
-    a.click(1059, 239)  # Owner off
-    a.click(1059, 264)  # Group off
-    a.move(1099, 187)
-    a.move(1300, 187)
-    a.move(1300, 239)
-    a.move(1120, 239)
-    a.click(1080, 293)  # Camera model
-    a.click(1080, 397)  # ISO
-    a.key("Escape", wait=.6)
-    rest(.6)
-    yield say("Sort by any column", "Click a column to sort by it, and again to turn the order around.")
-    a.click(640, 118)
-    a.move(700, 760)
-    rest(1)
-    yield say("Or only the names", "Click the view button again for List view: names in columns, so a big folder fits on "
-              "one screen.", at=(1418, 118))
-    a.click(1418, 118)
-    a.move(700, 760)
-    rest(1.4)
-    yield say("Why can't I change this?", "Alt+Enter opens Properties. It says in plain words what you can do with a file, "
-              "and why something is not allowed.", at=(800, 523))
+    yield say("Sort by name", "Click a heading to sort. Click again to reverse the order.")
+    a.click(510, 123)
+    rest(.8)
+    a.click(510, 123)
+    yield say("Check file access", "Select a file and press Alt+Enter to see what you can do with it.", at=(800, 650))
     a.go(f"{H}/Documents")
-    a.click(330, 314)  # budget-2026.csv: List view, still sorted Z to A
+    a.click(330, row(1))
     a.key("alt+Return", wait=1.2)
     a.move(1000, 860)
-    rest(1.4)
-    yield say("Click for permissions", "The Permissions line opens a panel with the checkboxes, the owner and the group.",
-              at=(720, 651))
-    a.click(720, 651)
+    yield say("Open Permissions", "The Permissions tab shows the owner, group and access rights.", at=(596, 163))
+    a.click(596, 163)
     a.move(1000, 860)
     rest(1.6)
 
@@ -263,8 +249,8 @@ def git(a):
     a.move(1080, 640)
     rest(1)
     yield say("Pin it to this repository", "The pin keeps the Git pane on this repository while you look elsewhere.",
-              at=(1384, 118))
-    a.click(1384, 118)
+              at=(750, 125))
+    a.click(750, 125)
     a.move(1200, 640)
     rest(.6)
     yield say("Add a Content pane", "Turn the left pane into a Content pane and drag the divider to give it room.",
@@ -272,8 +258,8 @@ def git(a):
     a.kind(675, "Content")
     a.drag(727, 600, 900, 600)
     yield say("Click a change to compare", "Click a changed file to see it side by side with the last commit.",
-              at=(1040, 312))
-    a.click(1040, 312)
+              at=(1040, 321))
+    a.click(1040, 321)
     a.move(1200, 640)
     rest(1.6)
     yield say("F7 jumps through the changes", "F7 goes to the next change and Shift+F7 to the previous one. Changed words "
@@ -283,21 +269,21 @@ def git(a):
         a.key("F7", wait=.35)
     rest(.6)
     yield say("Pictures too", "A changed picture is compared as a picture: side by side, with a swipe divider, or as a map "
-              "of changed pixels.", at=(1040, 252))
-    a.click(1040, 252)
+              "of changed pixels.", at=(1040, 261))
+    a.click(1040, 261)
     a.move(1200, 640)
     rest(1.6)
     yield say("Not for Git? Ignore it", "Tick a file under Unversioned Files and choose Ignore: it goes into .gitignore and "
               "leaves the list.", at=(1018, 150))
-    a.click(973, 432)
+    a.click(973, 441)
     a.click(1018, 150)
     a.move(1200, 640)
     rest(.9)
     yield say("Tick and stage", "Tick what belongs in this commit, one file or a whole group, and press Stage.",
               at=(1100, 150))
     a.click(952, 521)  # the ignored file is still ticked
-    a.click(952, 191)
-    a.click(952, 431)
+    a.click(952, 200)
+    a.click(952, 440)
     a.click(1100, 150)
     a.move(1200, 640)
     rest(.9)
@@ -310,7 +296,7 @@ def git(a):
     rest(1.6)
     yield say("New branch? Type a name", "Click the branch name to switch, or type a new name to create a branch.",
               at=(960, 118))
-    a.click(975, 118)
+    a.click(1025, 125)
     a.type("winter-schedule", wait=.5)
     a.click(1070, 183)
     a.move(1200, 640)
@@ -597,8 +583,8 @@ def archives(a):
     a.move(400, 760)
     rest(.4)
     yield say("Save when you're ready", "Nothing changes in the archive until you press Save. Discard forgets the changes.",
-              at=(1100, 120))
-    a.click(1100, 120)
+              at=(1030, 127))
+    a.click(1030, 127)
     a.move(1200, 760)
     rest(1.6)
     yield say("Zip a folder", "Right-click any selection and choose Archive to extract, compress or add a password.",
@@ -632,8 +618,9 @@ def find(a):
     a.click(944, 344)
     a.type("watering", wait=.8)
     rest(.6)
-    yield say("Show me where it is", "The folder button opens the folder with the file selected.", at=(434, 416))
+    yield say("Show me where it is", "The Show in Files target opens the folder with the file selected.", at=(692, 753))
     a.click(434, 416)
+    a.click(692, 753)
     a.move(200, 800)
     rest(1.8)
 
@@ -647,26 +634,24 @@ def sync(a):
     rest(.4)
     a.click(108, 415)
     rest(1)
-    yield say("This one, and its backup", "Choose the two folders. Either can be on a share or a server.", at=(950, 402))
-    a.drag(720, 52, 474, 22)
-    a.drag(940, 839, 1436, 892)
-    a.click(950, 402)
+    yield say("This one, and its backup", "Choose the two folders. Either can be on a share or a server.", at=(950, 422))
+    a.click(950, 422)
     a.type(f"{H}/Backup/Photos", wait=.3)
     a.click(700, 600)
     rest(.6)
-    yield say("Say what you want", "Copy what is new, make an exact copy, or merge both ways.", at=(1000, 430))
+    yield say("Say what you want", "Copy what is new, make an exact copy, or merge both ways.", at=(1000, 372))
     scenes.sync_next(a)
-    a.click(700, 430)
+    a.click(700, 372)
     rest(1)
     yield say("Answer, then Next", "Deleted files go to the trash if you like, and files are compared by size and date or "
-              "by content. The recommended answer is already chosen.", at=(330, 836))
+              "by content. The recommended answer is already chosen.", at=(1050, 754))
     scenes.sync_next(a, 3)
     yield say("Leave out the clutter", "Files that match a pattern here are never copied.", at=(400, 480))
-    a.click(32, 374)
+    a.click(550, 334)
     for pat in ("Thumbs.db", ".DS_Store"):
         a.type(pat, wait=.2)
         a.key("Return")
-        a.click(32, 374)
+        a.click(550, 334)
     yield say("See it before it happens", "Review lists every copy and every delete. Nothing changes until you press Start.",
               at=(690, 576))
     scenes.sync_next(a, 2)
@@ -678,34 +663,26 @@ def console(a):
     split(a, "Pictures")
     a.go(f"{H}/Projects/plant-tracker")
     a.click(400, 700)
-    yield say("Open the Console", "Ctrl+Shift+J, or the terminal icon in the status bar, opens the Console.",
-              at=(1395, 888))
-    a.click(1395, 888)
+    yield say("Open the Console", "Press Ctrl+Shift+J to open the Console below the panes.", at=(34, 670))
+    a.key("ctrl+shift+j", wait=1)
     a.move(700, 790)
-    rest(.6)
-    yield say("Everything is written down", "Every file job, sync, connection and Git command is listed as it happens.",
-              at=(300, 712))
+    yield say("Copy three files", "Select the files and press F5. The Console records the copy alongside Git activity.",
+              at=(330, row(1)))
     a.click(330, row(1))
     a.key("shift+Down", "shift+Down")
     a.key("F5", wait=1)
     a.move(700, 800)
     rest(1)
-    yield say("Open a line for details", "Click the triangle to see each file in the job.", at=(15, 814))
-    a.click(15, 814)
-    a.move(700, 860)
-    rest(1.2)
-    yield say("Pick a source", "Show one source only: jobs, sync, SFTP, SMB, Git, phones or the network.", at=(130, 670))
+    yield say("Filter the messages", "Type part of a message to find a specific operation.", at=(412, 668))
+    a.click(412, 668)
+    a.type("copied")
+    rest(1.5)
+    yield say("Show all sources", "Clear the text filter and open the source list to narrow the results by tool.", at=(130, 670))
+    a.key("ctrl+a", "BackSpace")
     a.click(130, 670)
-    rest(1)
-    a.click(97, 726)
-    a.move(900, 800)
-    rest(.8)
-    yield say("Or only what went wrong", "Choose Warnings and errors to find a problem quickly.", at=(293, 670))
-    a.click(293, 670)
-    rest(1.4)
+    rest(1.5)
     a.key("Escape")
-    yield say("Save it for a bug report", "Copy or Save keeps the listed lines. Passwords never appear in the Console.",
-              at=(1283, 672))
+    yield say("Save the results", "Copy or save the listed lines to include them in a bug report.", at=(1283, 672))
     a.move(1283, 672)
     rest(1)
 

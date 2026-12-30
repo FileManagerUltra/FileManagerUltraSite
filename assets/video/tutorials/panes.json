@@ -1,32 +1,32 @@
 {
- "duration": 25.4,
+ "duration": 24.7,
  "steps": [
   [
    0.0,
    "Ctrl+Shift+E splits a pane to the right. The new pane has its own folder, history and selection."
   ],
   [
-   3.6,
+   3.5,
    "Ctrl+Shift+O splits a pane down. Split as often as you like."
   ],
   [
-   7.3,
+   7.1,
    "Ctrl+Shift+Tab opens the Switcher. Press the letter of the pane you want: T for a terminal, G for Git, M for Media."
   ],
   [
-   12.1,
+   11.8,
    "Drag the line between two panes to give one of them more room."
   ],
   [
-   14.6,
+   14.3,
    "Ctrl+Shift+X shows one pane alone. Press it again and the others come back."
   ],
   [
-   18.9,
+   18.4,
    "Ctrl+T opens a workspace tab with its own panes, for another job."
   ],
   [
-   22.8,
+   22.1,
    "Ctrl+Tab returns to the workspace you came from. Workspace, Save Workspace keeps a layout for later."
   ]
  ]

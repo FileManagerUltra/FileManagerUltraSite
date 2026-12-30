@@ -212,15 +212,14 @@ class App:
         self.type(path)
         self.key("Return", wait=0.8)
 
-    def kind(self, btn_x, name, btn_y=74):
+    def kind(self, btn_x, name, btn_y=79):
         """Pick a pane type from the dropdown of the pane whose button is at btn_x.
 
-        btn_x is where the dropdown sat before 0.5.0; since then the maximize button
-        next to the close button pushes it 40 px to the left.
+        btn_x is the historical position; align with the new pane-type button.
         """
         order = ["Files", "Terminal", "Content", "SFTP", "Network", "Trash", "Media", "Git"]
         name = {"Preview": "Content"}.get(name, name)
-        btn_x -= 40
+        btn_x = {675: 653, 655: 653, 900: 895, 1389: 1367, 1380: 1367}.get(btn_x, btn_x)
         self.click(btn_x, btn_y)
         self.click(btn_x - 9, btn_y + 29 + 26 * order.index(name))
         time.sleep(0.5)

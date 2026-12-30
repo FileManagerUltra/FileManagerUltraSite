@@ -1,24 +1,24 @@
 {
- "duration": 20.9,
+ "duration": 20.5,
  "steps": [
   [
    0.0,
    "Select a zip, 7z, tar, RAR or ISO file and press Enter."
   ],
   [
-   2.5,
+   2.4,
    "Walk through its folders, preview files and copy them out. Nothing is unpacked first."
   ],
   [
-   5.4,
+   5.2,
    "Copy a file into the archive from the other pane, just like into a folder."
   ],
   [
-   9.0,
+   8.6,
    "Nothing changes in the archive until you press Save. Discard forgets the changes."
   ],
   [
-   12.4,
+   12.1,
    "Right-click any selection and choose Archive to extract, compress or add a password."
   ]
  ]

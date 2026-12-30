@@ -1,29 +1,25 @@
 {
- "duration": 21.9,
+ "duration": 15.7,
  "steps": [
   [
    0.0,
-   "Ctrl+Shift+J, or the terminal icon in the status bar, opens the Console."
+   "Press Ctrl+Shift+J to open the Console below the panes."
   ],
   [
-   2.7,
-   "Every file job, sync, connection and Git command is listed as it happens."
+   1.7,
+   "Select the files and press F5. The Console records the copy alongside Git activity."
   ],
   [
-   7.6,
-   "Click the triangle to see each file in the job."
+   6.4,
+   "Type part of a message to find a specific operation."
   ],
   [
-   10.8,
-   "Show one source only: jobs, sync, SFTP, SMB, Git, phones or the network."
+   9.5,
+   "Clear the text filter and open the source list to narrow the results by tool."
   ],
   [
-   15.8,
-   "Choose Warnings and errors to find a problem quickly."
-  ],
-  [
-   19.1,
-   "Copy or Save keeps the listed lines. Passwords never appear in the Console."
+   13.4,
+   "Copy or save the listed lines to include them in a bug report."
   ]
  ]
 }

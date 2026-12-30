@@ -1,5 +1,5 @@
 {
- "duration": 28.7,
+ "duration": 27.8,
  "steps": [
   [
    0.0,
@@ -10,31 +10,31 @@
    "F7 makes a new folder in the pane you are in. Double-click it to open it."
   ],
   [
-   5.6,
+   5.5,
    "Click the first file, then hold Shift for a range, or Ctrl to pick files one by one."
   ],
   [
-   8.6,
+   8.4,
    "F5 copies the selection to the other pane. F6 moves it."
   ],
   [
-   10.9,
+   10.6,
    "F2 changes a name."
   ],
   [
-   15.6,
+   15.0,
    "F8 or Delete moves files to the trash, not off the disk."
   ],
   [
-   18.7,
+   17.9,
    "Ctrl+Z undoes the last file action: here the deleted file comes back."
   ],
   [
-   20.4,
+   19.7,
    "Drag files to a folder or another pane. Hold Ctrl to copy, Shift to move."
   ],
   [
-   23.7,
+   22.9,
    "Start typing and the list shows only what matches. Esc shows everything again."
   ]
  ]

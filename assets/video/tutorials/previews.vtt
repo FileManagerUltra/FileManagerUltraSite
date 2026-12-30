@@ -1,25 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.643
+00:00:00.000 --> 00:00:02.550
 Put a Content pane beside your files (Ctrl+Shift+P). It shows whatever you select.
 
-00:00:02.643 --> 00:00:05.663
+00:00:02.550 --> 00:00:05.456
 CSV files open as a table. Click a column to sort it, filter the rows, or go to a row number.
 
-00:00:05.663 --> 00:00:10.468
+00:00:05.456 --> 00:00:10.027
 The Pretty button lays out JSON that comes on one long line.
 
-00:00:10.468 --> 00:00:15.635
+00:00:10.027 --> 00:00:14.976
 Markdown shows tasks, tables, pictures and Mermaid diagrams.
 
-00:00:15.635 --> 00:00:18.465
+00:00:14.976 --> 00:00:17.661
 SVG drawings show as pictures. The code button shows their source.
 
-00:00:18.465 --> 00:00:21.588
+00:00:17.661 --> 00:00:20.590
 PDFs open with their bookmarks and links. Fill & Sign fills in forms and adds a signature.
 
-00:00:21.588 --> 00:00:24.051
+00:00:20.590 --> 00:00:22.916
 RTF documents keep their headings, tables and letterhead.
 
-00:00:24.051 --> 00:00:31.456
-Thumbnails turns the pane into a grid of the folder.
+00:00:22.916 --> 00:00:32.506
+Choose Thumbnails in the Files header to browse pictures alongside the preview.

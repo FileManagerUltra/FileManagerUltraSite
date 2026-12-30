@@ -1,12 +1,12 @@
 {
- "duration": 61.8,
+ "duration": 61.4,
  "steps": [
   [
    0.0,
    "Select a log file. Errors are red and warnings are amber."
   ],
   [
-   2.8,
+   2.7,
    "Pick a level to hide the rest."
   ],
   [
@@ -14,31 +14,31 @@
    "Search narrows the list further. Tick .* to use a regular expression."
   ],
   [
-   12.7,
+   12.6,
    "Time limits the log to the last minutes, hours or days, or to dates you type."
   ],
   [
-   20.0,
+   19.9,
    "Live tail shows new lines the moment they are written, also over SFTP."
   ],
   [
-   25.5,
+   25.4,
    "Mark draws a line in the log, so you can see what came after it."
   ],
   [
-   32.6,
+   32.4,
    "Rotated logs open too: select a .gz file and read it. Nothing to unpack first."
   ],
   [
-   47.3,
+   47.1,
    "Select several logs, zipped or not, and they become one list."
   ],
   [
-   51.7,
+   51.5,
    "Search looks through all the selected logs together."
   ],
   [
-   55.7,
+   55.4,
    "The level filter works on all of them too: here, every failed checkout in three days."
   ]
  ]

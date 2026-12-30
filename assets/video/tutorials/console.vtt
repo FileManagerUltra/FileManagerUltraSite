@@ -1,19 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.687
-Ctrl+Shift+J, or the terminal icon in the status bar, opens the Console.
+00:00:00.000 --> 00:00:01.667
+Press Ctrl+Shift+J to open the Console below the panes.
 
-00:00:02.687 --> 00:00:07.612
-Every file job, sync, connection and Git command is listed as it happens.
+00:00:01.667 --> 00:00:06.407
+Select the files and press F5. The Console records the copy alongside Git activity.
 
-00:00:07.612 --> 00:00:10.815
-Click the triangle to see each file in the job.
+00:00:06.407 --> 00:00:09.455
+Type part of a message to find a specific operation.
 
-00:00:10.815 --> 00:00:15.768
-Show one source only: jobs, sync, SFTP, SMB, Git, phones or the network.
+00:00:09.455 --> 00:00:13.383
+Clear the text filter and open the source list to narrow the results by tool.
 
-00:00:15.768 --> 00:00:19.148
-Choose Warnings and errors to find a problem quickly.
-
-00:00:19.148 --> 00:00:21.898
-Copy or Save keeps the listed lines. Passwords never appear in the Console.
+00:00:13.383 --> 00:00:15.717
+Copy or save the listed lines to include them in a bug report.

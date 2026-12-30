@@ -1,5 +1,5 @@
 {
- "duration": 31.5,
+ "duration": 32.5,
  "steps": [
   [
    0.0,
@@ -10,28 +10,28 @@
    "CSV files open as a table. Click a column to sort it, filter the rows, or go to a row number."
   ],
   [
-   5.7,
+   5.5,
    "The Pretty button lays out JSON that comes on one long line."
   ],
   [
-   10.5,
+   10.0,
    "Markdown shows tasks, tables, pictures and Mermaid diagrams."
   ],
   [
-   15.6,
+   15.0,
    "SVG drawings show as pictures. The code button shows their source."
   ],
   [
-   18.5,
+   17.7,
    "PDFs open with their bookmarks and links. Fill & Sign fills in forms and adds a signature."
   ],
   [
-   21.6,
+   20.6,
    "RTF documents keep their headings, tables and letterhead."
   ],
   [
-   24.1,
-   "Thumbnails turns the pane into a grid of the folder."
+   22.9,
+   "Choose Thumbnails in the Files header to browse pictures alongside the preview."
   ]
  ]
 }

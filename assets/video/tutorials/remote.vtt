@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.149
+00:00:00.000 --> 00:00:04.055
 File, Connect to Server opens a connection to any SSH server.
 
-00:00:04.149 --> 00:00:11.532
+00:00:04.055 --> 00:00:11.095
 Fill in the host, your user name, and a password or key file. Passwords are never written to disk.
 
-00:00:11.532 --> 00:00:17.879
+00:00:11.095 --> 00:00:17.350
 The first time, compare the key with the one your server's owner gave you. If it ever changes, the app refuses to connect.
 
-00:00:17.879 --> 00:00:21.448
+00:00:17.350 --> 00:00:20.826
 Browse, rename and delete as if the files were on this computer.
 
-00:00:21.448 --> 00:00:25.745
+00:00:20.826 --> 00:00:25.072
 Select a file and press F5: it is copied to the server in the background.
 
-00:00:25.745 --> 00:00:33.045
+00:00:25.072 --> 00:00:32.290
 A Content pane previews remote files too, without a copy to clean up.

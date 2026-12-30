@@ -37,7 +37,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Features</h1>
-        <p class="sub">Explore the next layout, then see what’s available in 0.6.1. Select any screenshot to enlarge it. Most follow your theme; a few show the other theme for comparison.</p>
+        <p class="sub">All screenshots show the next release. Some controls are in different places in 0.6.1. Select any screenshot to enlarge it. Most follow your theme; a few show the other theme for comparison.</p>
         <nav class="subnav" aria-label="On this page">
           <a href="#layout">New layout</a>
           <a href="#views">Views &amp; Details</a>
@@ -78,9 +78,8 @@
 
     <section id="views">
       <div class="wrap">
-        <span class="tag">Current release · 0.6.1</span>
-        <h2><a class="self" href="#views">List, Regular and Details views</a></h2>
-        <p class="sub">Every Files pane can show its folder three ways: List (names only, in columns you scroll sideways), Regular, and Details with the columns you choose. Switch with View ▸ View mode, the button at the right of the column header, or Ctrl+F1, Ctrl+F2 and Ctrl+F3. Each pane keeps its own view, also in saved workspaces. New in 0.5.0. <a href="docs/views.html">Watch the film</a>.</p>
+        <h2><a class="self" href="#views">Files views</a></h2>
+        <p class="sub">Use Ctrl+F1 for List, Ctrl+F2 for Regular or Ctrl+F3 for Details. Each pane remembers its view. <span class="tag">Next release</span> The view button in the pane header also offers Thumbnails. <a href="docs/views.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="details">
             <div class="text">
@@ -91,7 +90,7 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/details-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes in Details view. Above, the Pictures folder with the columns Size, Date taken, Dimensions, Camera model, Lens, Exposure time, F-number and ISO, for example glacier.jpg: 1280 × 853, Kestrel K9, Kestrel 70-200mm F4, 1/250 s. Below, the album Tidal Hours with Artist, Album, Track, Year, Genre, Duration and Bitrate for each song.">
+                <img src="assets/screens/details-light.webp" width="1440" height="900" loading="lazy" alt="Pictures in Details view with camera model, ISO, aperture and date taken above a folder of music.">
               </picture>
             </figure>
           </div>
@@ -100,12 +99,12 @@
             <div class="text">
               <h3><a class="self" href="#properties">Properties that explain what you can do</a></h3>
               <p>Properties says in plain words whether you can open an item, change it, delete it and change who has access, each with its own coloured icon, and gives the reason when something is not allowed: the Read-only mark, or the item's permissions or security settings. Network shares (SMB) show the owner, the group and who has access too.</p>
-              <p>Click the Permissions line to open a panel with the permission checkboxes, the owner and the group. On Linux and macOS choose the owner and group from a list; a change only an administrator may make is applied with &ldquo;Apply as administrator&hellip;&rdquo;, after the system asks for your password. SFTP servers offer their own users and groups, and on Windows you can take ownership or give it to Administrators. A folder's change can include everything inside it, and you are warned before you give away your own ownership. New in 0.5.0.</p>
+              <p>Open the Permissions tab with the permission checkboxes, the owner and the group. On Linux and macOS choose the owner and group from a list; a change only an administrator may make is applied with &ldquo;Apply as administrator&hellip;&rdquo;, after the system asks for your password. SFTP servers offer their own users and groups, and on Windows you can take ownership or give it to Administrators. A folder's change can include everything inside it, and you are warned before you give away your own ownership. New in 0.5.0.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/properties-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/properties-dark.webp" width="1440" height="900" loading="lazy" alt="Properties of budget-2026.csv. Under Access: Open and read it, Delete it and Change its permissions are ticked, Change it is crossed out as not allowed, with the reason: Its permissions do not allow this for your account. Its owner can change them. Beside the window the Permissions panel shows r--r--r-- 0444 as checkboxes for owner, group and others, and Owner and Group lists set to demo.">
+                <img src="assets/screens/properties-dark.webp" width="1440" height="900" loading="lazy" alt="Permissions tab for budget-2026.csv, with read permission enabled and write permission disabled.">
               </picture>
             </figure>
           </div>
@@ -275,14 +274,14 @@
           <div class="feature" id="images">
             <div class="text">
               <h3><a class="self" href="#images">Images and thumbnails</a></h3>
-              <p>Preview an image next to the listing, or switch the preview to a thumbnail grid of the whole folder. Photos from phones and cameras appear upright, and Rotate left and Rotate right turn the view without changing the file.</p>
+              <p>Preview an image beside the file list. In the next release, choose Thumbnails in Files to keep the preview open beside the grid. Photos from phones and cameras appear upright, and Rotate left and Rotate right turn the view without changing the file.</p>
               <p>Camera RAW photos (DNG, CR2, NEF, ARW and similar) show the picture the camera stored inside them. SVG drawings show as pictures with Fit and 100% and a choice of background behind transparent parts; turn Preview off to read the source.</p>
               <p>Large photos stay sharp at 100% and when zoomed in; click and drag to move around a picture that is bigger than the pane. Right-click an image and choose Copy Image to paste the full-size original into a browser or editor.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/thumbs-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/thumbs-dark.webp" width="1440" height="900" loading="lazy" alt="A pictures folder listing next to a preview pane showing a grid of image thumbnails.">
+                <img src="assets/screens/thumbs-dark.webp" width="1440" height="900" loading="lazy" alt="Thumbnails in a Files pane beside a full preview of the selected picture.">
               </picture>
             </figure>
           </div>
@@ -308,7 +307,7 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/pdf-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/pdf-dark.webp" width="1440" height="900" loading="lazy" alt="A Documents folder next to a PDF application form in the Content pane, filled in with a name, address, plot size and ticked checkboxes, and a handwritten-style signature placed in the Signature field. A column of Fill &amp; Sign buttons on the right: Signature, Place, Remember, Reset, Save copy, Save as, Replace and Discard.">
+                <img src="assets/screens/pdf-dark.webp" width="1440" height="900" loading="lazy" alt="A garden plot application in Fill &amp; Sign mode with contact details entered.">
               </picture>
             </figure>
           </div>
@@ -323,7 +322,7 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/csv-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/csv-light.webp" width="1440" height="900" loading="lazy" alt="An orders CSV file shown as a table, sorted by total and filtered to rows whose status is delivered: 2,249 of 4,000 rows. The Record panel on the right shows the selected row in full, including the note: Box arrived with a dented corner; the product itself was fine, customer kept it.">
+                <img src="assets/screens/csv-light.webp" width="1440" height="900" loading="lazy" alt="Orders filtered by delivered, with 2,249 matching rows and the selected record on the right.">
               </picture>
             </figure>
           </div>
@@ -335,7 +334,7 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/console-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/console-light.webp" width="1440" height="900" loading="lazy" alt="Two Files panes above the Console, which lists a finished copy job with every file that was copied.">
+                <img src="assets/screens/console-light.webp" width="1440" height="900" loading="lazy" alt="The Console below two Files panes showing Git commands and a copy job.">
               </picture>
             </figure>
           </div>
@@ -349,7 +348,7 @@
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/terminal-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/terminal-dark.webp" width="1440" height="900" loading="lazy" alt="A terminal pane running git commands above a file listing, next to a Markdown preview.">
+                <img src="assets/screens/terminal-dark.webp" width="1440" height="900" loading="lazy" alt="A terminal running Git commands above the file list, beside a README comparison.">
               </picture>
             </figure>
           </div>
@@ -379,13 +378,13 @@
           <div class="feature" id="play-here">
             <div class="text">
               <h3><a class="self" href="#play-here">Your usual player, or right here</a></h3>
-              <p>Double-clicking a song or video opens it in your default app, as always. The first time, a short tip in the Activity panel shows that it can play right here instead: <em>Play here now</em> for this file, <em>Always play here</em> to make it the default.</p>
+              <p>Double-clicking a song or video opens it in your default app, as always. The first time, a short tip in the Jobs panel shows that it can play right here instead: <em>Play here now</em> for this file, <em>Always play here</em> to make it the default.</p>
               <p>Change your mind any time in Preferences ▸ Media ▸ Opening files, separately for audio and video. The tip shows only once and never interrupts you.</p>
             </div>
             <figure class="shot">
               <picture>
                 <source srcset="assets/screens/media-tip-light.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/media-tip-dark.webp" width="1440" height="900" loading="lazy" alt="A Files pane with an album folder next to the Media pane; the Activity panel at the bottom right shows a tip: You can also play audio and video right here in FileManagerUltra, with the buttons Play here now and Always play here, and a close button.">
+                <img src="assets/screens/media-tip-dark.webp" width="1440" height="900" loading="lazy" alt="An album folder beside the Media pane with a playback tip below.">
               </picture>
             </figure>
           </div>
@@ -475,7 +474,7 @@
           <figure class="shot">
             <picture>
                 <source srcset="assets/screens/ai-workflow-dark.webp" media="(prefers-color-scheme: dark)">
-                <img src="assets/screens/ai-workflow-light.webp" width="1440" height="900" loading="lazy" alt="Three panes: a project folder with Git status markers, a side-by-side diff of main.rs, and a terminal running the opencode terminal UI.">
+                <img src="assets/screens/ai-workflow-light.webp" width="1440" height="900" loading="lazy" alt="Project files, a preview of main.rs and a terminal showing git diff --stat.">
               </picture>
           </figure>
         </div>
@@ -513,7 +512,7 @@
         <div class="grid more-cards">
           <div class="card" id="type-a-server"><h3><a class="self" href="#type-a-server">Connect by typing a name</a></h3><p>On the Servers and Network pages, type a name or address in the location bar, such as <code>nas</code>, <code>192.168.0.50</code> or <code>me@files.example.com:2222</code>, and the connection window opens with it filled in. If the server cannot be reached, the app says why instead of asking for a password. New in 0.6.1.</p></div>
           <div class="card" id="phones"><h3><a class="self" href="#phones">Phones as drives</a></h3><p>Plug in a phone over USB with File transfer on and it shows in Devices by name, its storages as folders: browse, copy both ways, rename, move and delete as on any drive. Thumbnails come from the phone itself. Optional fast transfers over USB debugging speed up big copies. Tested on Linux and Windows, not yet on macOS. New in 0.6.0.</p></div>
-          <div class="card" id="network-discovery"><h3><a class="self" href="#network-discovery">Finds your NAS when announcements do not arrive</a></h3><p>Devices show by name in the Network folder even when a firewall, a Wi-Fi driver or the router drops their announcements: the app asks them directly. View ▸ Probe Network reports what it finds and how, and on Windows the Activity panel suggests a firewall fix only when the app's own rules do not cover your network. New in 0.6.0.</p></div>
+          <div class="card" id="network-discovery"><h3><a class="self" href="#network-discovery">Finds your NAS when announcements do not arrive</a></h3><p>Devices show by name in the Network folder even when a firewall, a Wi-Fi driver or the router drops their announcements: the app asks them directly. View ▸ Probe Network reports what it finds and how, and on Windows the Jobs panel suggests a firewall fix only when the app's own rules do not cover your network. New in 0.6.0.</p></div>
           <div class="card" id="sftp-found"><h3><a class="self" href="#sftp-found">SFTP servers found for you</a></h3><p>SFTP servers on your network appear in the SFTP pane after your saved servers. New in 0.6.0.</p></div>
         </div>
       </div>

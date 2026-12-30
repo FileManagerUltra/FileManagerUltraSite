@@ -84,7 +84,7 @@ def hero(a):
 
 
 def row(i):
-    return 208 + 30 * i
+    return 213 + 30 * i
 
 
 def files_preview(a, folder, idx, nopreview=False):
@@ -106,8 +106,26 @@ def markdown(a):
 @scene
 def thumbs(a):
     files_preview(a, "Pictures", 0)
-    a.key("ctrl+a")
+    a.key("ctrl+F3")
+    a.click(504, 79)
+    a.click(504, 79)
+    a.move(1100, 700)
     return "thumbs"
+
+
+@scene
+def layout(a):
+    a.go(f"{H}/Pictures")
+    a.key("ctrl+shift+p")
+    a.click(350, 159)
+    a.key("ctrl+F3")
+    a.key("F9")
+    a.click(345, 394)
+    a.click(562, 79)
+    a.click(562, 79)
+    a.move(1360, 730)
+    time.sleep(2)
+    return "layout"
 
 
 @scene
@@ -130,7 +148,7 @@ def git_layout(a):
     a.go(f"{H}/Projects/plant-tracker/src")
     a.key("ctrl+shift+e")
     a.kind(1389, "Git")
-    a.click(1384, 118)  # stay on this repository
+    a.click(750, 125)  # stay on this repository
     a.kind(675, "Content")
     a.drag(727, 600, 900, 600)
 
@@ -138,7 +156,7 @@ def git_layout(a):
 @scene
 def git_pane(a):
     git_layout(a)
-    a.click(1040, 312)
+    a.click(1040, 321)
     a.move(1200, 640)
     time.sleep(1.5)
     return "git-pane"
@@ -147,7 +165,7 @@ def git_pane(a):
 @scene
 def git_picture(a):
     git_layout(a)
-    a.click(1040, 252)
+    a.click(1040, 261)
     a.move(1200, 640)
     time.sleep(1.5)
     return "git-picture"
@@ -163,7 +181,7 @@ def console(a):
     a.click(330, row(1))
     a.key("shift+Down", "shift+Down")
     a.key("F5", wait=1.5)
-    a.click(15, 814)
+    a.click(15, 790)
     a.move(700, 860)
     time.sleep(1)
     return "console"
@@ -194,13 +212,13 @@ def terminal(a):
     a.click(330, 694)  # README.md in the lower Files pane
     a.kind(1389, "Preview")
     a.click(330, 694)
-    a.kind(655, "Terminal", btn_y=74)
+    a.kind(655, "Terminal")
     a.click(330, 300)
     for cmd in ["cd ~/Projects/webshop", "git status -sb", "git log --oneline"]:
         a.type(cmd)
         a.key("Return", wait=0.8)
     a.click(330, 694)
-    a.click(1304, 120)  # turn the Diff view off to show the rendered Markdown
+    a.click(1304, 127)
     a.move(1300, 700)
     return "terminal"
 
@@ -214,8 +232,8 @@ def ai_workflow(a):
     a.kind(900, "Preview")
     a.kind(1380, "Terminal")
     a.click(1200, 400)
-    a.type("opencode")
-    a.key("Return", wait=6)
+    a.type("git diff --stat")
+    a.key("Return")
     a.click(300, row(2))
     a.move(700, 700)
     return "ai-workflow"
@@ -224,28 +242,13 @@ def ai_workflow(a):
 @scene
 def pdf(a):
     files_preview(a, "Documents", 2)
-    a.click(1371, 215)  # Fill & Sign
-    fields = [(1087, 311, "Maria Jansen"), (1087, 369, "12 Orchard Lane"),
-              (1087, 427, "1234 AB Greenfield"), (1087, 485, "maria@example.com"),
-              (1087, 543, "06 1234 5678"), (1223, 602, "1 March 2027"),
-              (1087, 738, "Near the water tap, please.")]
-    for x, y, text in fields:
-        a.click(x, y)
+    a.click(1371, 255)  # Fill & Sign
+    time.sleep(1)
+    for y, text in [(357, "Maria Jansen"), (415, "12 Orchard Lane"),
+                    (473, "1234 AB Greenfield"), (531, "maria@example.com"),
+                    (589, "06 1234 5678")]:
+        a.click(1087, y)
         a.type(text)
-    a.click(930, 602)
-    a.click(890, 658)  # "Full plot, 100 m2" in the list
-    for x, y in [(825, 665), (1098, 665), (1235, 665), (825, 811)]:
-        a.click(x, y)
-    a.click(1370, 290)  # Signature
-    a.click(609, 345)  # Type
-    a.click(712, 497)
-    a.type("Maria Jansen")
-    a.click(575, 543)  # Use and place
-    a.move(1000, 500)
-    a.scroll(6, 5)
-    a.click(952, 656)  # place the signature
-    a.click(1220, 635)
-    a.type("2 December 2026")
     a.move(1250, 800)
     return "pdf"
 
@@ -254,12 +257,10 @@ def pdf(a):
 def csv(a):
     files_preview(a, "Documents", 4)
     a.drag(727, 450, 330, 450)
-    a.click(605, 163)
-    a.click(570, 454)  # column: status
-    a.click(430, 163)
+    a.click(430, 172)
     a.type("delivered")
-    a.click(1140, 207)  # sort by total
-    a.click(1140, 207)  # descending
+    a.click(1140, 249)
+    a.click(1140, 249)
     a.click(900, 353)  # a row with a note, for the Record panel
     a.click(1254, 120)  # Record
     a.move(900, 700)
@@ -550,9 +551,7 @@ def sync_open(a, right="Backup/Photos"):
     time.sleep(0.5)
     a.click(108, 415)
     time.sleep(1.5)
-    a.drag(720, 52, 474, 22)
-    a.drag(940, 839, 1436, 892)
-    a.click(950, 402)
+    a.click(950, 422)
     a.type(right if right.startswith(("/", "sftp:")) else f"{H}/{right}")
     a.click(700, 600)  # leave the field so Next enables
     time.sleep(1.0)
@@ -562,7 +561,7 @@ def sync_open(a, right="Backup/Photos"):
 
 def sync_next(a, n=1):
     for _ in range(n):
-        a.click(153, 817)
+        a.click(1050, 754)
         time.sleep(0.8)
         a.move(700, 640)
         time.sleep(0.6)
@@ -572,14 +571,13 @@ def sync_guided(a, goal=1):
     """Walk the guided steps to Review; goal 0 copy, 1 exact copy, 2 merge."""
     sync_open(a)
     sync_next(a)
-    a.click(700, 360 + 70 * goal)
+    a.click(700, 290 + 82 * goal)
     sync_next(a, 3)  # goal, deleting, compare
-    a.click(32, 374)
+    a.click(550, 334)
     for pat in ("Thumbs.db", ".DS_Store"):
         a.type(pat)
         a.key("Return")
-        a.click(32, 374)
-    a.key("Escape") if False else None
+        a.click(550, 334)
     sync_next(a, 2)  # leave out, keep in sync -> compare and review
     time.sleep(2.5)
     a.move(700, 700)
@@ -589,7 +587,7 @@ def sync_guided(a, goal=1):
 def sync_goal(a):
     sync_open(a)
     sync_next(a)
-    a.click(700, 430)
+    a.click(700, 372)
     a.move(700, 640)
     return "sync-goal"
 
@@ -602,19 +600,17 @@ def sync_review(a):
 
 def sync_advanced_open(a, goal_y=369):
     sync_open(a)
-    a.click(305, 87)
+    a.click(425, 180)
     time.sleep(1)
     a.move(700, 800)
-    a.drag(720, 56, 720, 26)
-    a.drag(1431, 824, 1436, 893)
-    a.click(325, 275)
+    a.click(650, 286)
     time.sleep(0.6)
     a.move(330, goal_y - 10)
     time.sleep(0.4)
-    a.click(262, goal_y)
-    a.click(325, 396)
+    a.click(515, goal_y)
+    a.click(550, 407)
     a.type("Thumbs.db, .DS_Store")
-    a.click(70, 490)  # Compare
+    a.click(310, 503)  # Compare
     time.sleep(3)
     a.move(700, 860)
 
@@ -622,15 +618,15 @@ def sync_advanced_open(a, goal_y=369):
 @scene
 def sync_advanced(a):
     sync_advanced_open(a)
-    a.click(219, 325)  # Change settings
+    a.click(466, 340)  # Change settings
     a.move(600, 880)
     return "sync-advanced"
 
 
 @scene
 def sync_conflict(a):
-    sync_advanced_open(a)
-    a.click(259, 387)  # Conflicts tab
+    sync_advanced_open(a, goal_y=395)
+    a.click(515, 408)  # Conflicts tab
     time.sleep(0.8)
     a.click(720, 501)
     time.sleep(0.8)
@@ -641,7 +637,7 @@ def sync_conflict(a):
 @scene
 def sync_tree(a):
     sync_advanced_open(a, goal_y=340)
-    a.click(1397, 743)  # expand the list
+    a.click(1150, 699)  # expand the list
     time.sleep(1.5)
     a.click(215, 162)  # Changes tab
     time.sleep(0.8)
@@ -657,14 +653,14 @@ def sync_tree(a):
 def sync_activity(a):
     # seed_activity starts the SFTP server and adds 800 files; use a throwaway demo home
     a.go(f"{H}/Photos")
-    a.click(1421, 888)  # open the Activity panel from the status bar
+    a.click(187, 888)  # Jobs
     time.sleep(1)
     a.move(700, 500)
     sync_open(a, right="sftp://demo@127.0.0.1:2222/backups/Photos")
     sync_next(a)
-    a.click(700, 360)
+    a.click(700, 290)
     sync_next(a, 4)
-    a.click(700, 434)  # keep in sync
+    a.click(447, 337)  # keep in sync
     a.move(700, 700)
     time.sleep(0.5)
     sync_next(a)
@@ -677,64 +673,36 @@ def sync_activity(a):
     a.click(651, 573)  # Trust and continue
     time.sleep(4)
     a.move(700, 640)
-    a.click(266, 723)
+    a.click(455, 609)
     a.key("ctrl+a")
     a.type("Photos to server")
     a.click(700, 640)
-    a.click(1323, 800)  # Start and keep in sync
-    a.click(1377, 61)  # minimize (the window sits 36 px lower once it runs)
+    a.click(1060, 754)
+    a.click(1126, 132)
     time.sleep(0.4)
     a.move(900, 500)
     return "sync-activity"
 
 
-def column_menu(a, group_y, items, sub_x, dy=0):
-    """Toggle Details columns: open the header menu, hover a group, click items in it.
-
-    The y values are for a pane whose column header is at y 118; dy moves them down.
-    """
-    a.click(1200, 118 + dy, button=3)
-    time.sleep(0.6)
-    a.move(1300, group_y + dy)
-    time.sleep(0.6)
-    a.move(sub_x + 40, group_y + dy)
-    for y in items:
-        a.click(sub_x, y + dy)
-        time.sleep(0.3)
-    a.key("Escape")
+def details_preset(a, preset, dy=0):
+    a.click(1245, 79 + dy)
+    a.click(510, 123 + dy, button=3)
+    a.click(1395, 202 + dy)
+    a.click(1300, 236 + 32 * preset + dy)
+    a.click(1410, 132 + dy)
 
 
 @scene
 def details(a):
     a.go(f"{H}/Pictures")
-    a.click(1418, 118)  # view button: Regular -> Details
-    a.move(600, 500)
-    time.sleep(1)
-    a.drag(236, 500, 196, 500)  # narrower folder tree
-    column_menu(a, 135, [187], 1060)  # off: Type
-    column_menu(a, 187, [186, 239, 264], 1059)  # off: Permissions, Owner, Group
-    column_menu(a, 161, [161, 239], 1092)  # off: Modified; on: Date taken
-    column_menu(a, 213, [239], 1151)  # Dimensions
-    column_menu(a, 239, [293, 319, 345, 371, 397], 1080)  # model, lens, exposure, f, ISO
-    a.drag(628, 118, 430, 118)  # narrower Name column, so every column fits
-    a.click(300, 328)  # glacier.jpg
-    a.key("ctrl+shift+o")  # split down: an album with its music tags
+    details_preset(a, 2)
+    a.click(300, row(4))
+    a.key("ctrl+shift+o")
     a.go(f"{H}/Music/Northern Lights Ensemble/Tidal Hours")
-    a.click(1418, 544)  # Details, with the columns of the pane it was split from
+    details_preset(a, 3, 403)
+    a.click(300, 650)
     a.move(600, 800)
     time.sleep(1)
-    d = 426
-    a.click(1200, 118 + d, button=3)
-    a.click(1300, 329 + d)  # Reset to default columns
-    column_menu(a, 135, [187], 1060, d)  # off: Type
-    column_menu(a, 187, [186, 239, 264], 1059, d)  # off: Permissions, Owner, Group
-    column_menu(a, 161, [161], 1092, d)  # off: Modified
-    # Audio opens upward here: Artist, Album, Track, Year, Genre, Duration, Bitrate
-    column_menu(a, 265, [y - d for y in (431, 457, 509, 561, 587, 613, 639)], 1120, d)
-    a.drag(628, 118 + d, 430, 118 + d)
-    a.click(300, 664)  # 02 Saltwater.mp3
-    a.move(600, 800)
-    time.sleep(1.5)
     return "details"
 
 
@@ -744,7 +712,7 @@ def properties(a):
     a.go(f"{H}/Documents")
     a.click(330, row(1))
     a.key("alt+Return", wait=1.5)
-    a.click(720, 651)  # the Permissions line opens the panel beside the window
+    a.click(596, 163)  # Permissions tab
     time.sleep(1.2)
     a.move(1000, 820)
     return "properties"
