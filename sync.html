@@ -173,8 +173,8 @@
           <div class="text">
             <h2><a class="self" href="#keep">Keep in sync while you work</a></h2>
             <p>Turn on <em>Keep in sync</em> and the first run works as usual: compare, confirm what will be applied, start. After that the app keeps an eye on both folders while it is open. Local folders are watched for changes and remote ones are checked at an interval; new changes are compared and applied for you.</p>
-            <p>Only safe changes are applied automatically. Conflicts, permanent deletes and large deletes stop and wait for your review.</p>
-            <p>Minimize the window to the Jobs panel and keep browsing, during a one-time sync too. The status bar shows what the sync is doing, the Jobs panel shows the amount done, speed, elapsed and remaining time, and Stop is one click away. There is no background service: syncing stops when you quit the app, and quitting while a sync is still running asks first.</p>
+            <p>Only safe changes are applied automatically. Conflicts, permanent deletes and deletes that would empty a folder wait for your review: the window opens, says why and has an <em>Apply changes</em> button.</p>
+            <p>Choose <em>Hide window</em> and keep browsing; Jobs opens the window again. A one-time sync can be minimized too. The status bar shows what the sync is doing, the Jobs panel shows the amount done, speed, elapsed and remaining time, and Stop is one click away. There is no background service: syncing stops when you quit the app, and quitting while a sync is still running asks first.</p>
           </div>
           <figure class="shot">
             <picture>
@@ -194,7 +194,7 @@
           <div class="card"><h3>Nothing changes until Start</h3><p>Comparing only reads folder listings. Files are copied or deleted only after you have seen the list and pressed Start or Synchronize.</p></div>
           <div class="card"><h3>Deletes go to the trash</h3><p>On local folders, removed files go to the trash by default, so you can restore them. Folders on another computer have no trash.</p></div>
           <div class="card"><h3>Permanent deletes ask first</h3><p>Deletes that cannot be undone get their own warning dialog naming how many files and where, before anything is removed.</p></div>
-          <div class="card"><h3>Guards against accidents</h3><p>A Mirror that would delete more than half of the target, or a source folder that suddenly looks empty (an unplugged disk, a share that didn't mount), stops and asks instead of wiping the target.</p></div>
+          <div class="card"><h3>Guards against accidents</h3><p>If everything in a folder would be deleted, for example because a disk is unplugged or a share didn't mount, the sync stops and asks instead of wiping the target.</p></div>
           <div class="card"><h3>File details come along</h3><p>Modification times, permissions and other attributes are carried over as far as both sides support them. A detail that can't be set becomes a warning, never a lost file.</p></div>
           <div class="card"><h3>No passwords in profiles</h3><p>Saved syncs store folder addresses only. Sign-in details stay in the app's connection store, and remote host keys are checked as usual.</p></div>
         </div>
@@ -240,7 +240,7 @@
     <section id="get" class="alt">
       <div class="wrap center">
         <h2><a class="self" href="#get">Try Synchronize Folders</a></h2>
-        <p class="sub">Download FileManagerUltra 0.6.1 for Windows, macOS or Linux from the GitHub Releases page, highlight a folder and choose File ▸ Synchronize Folders.</p>
+        <p class="sub">Download FileManagerUltra 0.7.0 for Windows, macOS or Linux from the GitHub Releases page, highlight a folder and choose File ▸ Synchronize Folders.</p>
         <div class="cta">
           <a class="btn" href="download.html">Download</a>
           <a class="btn secondary" href="install.html">Install guide</a>

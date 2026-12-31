@@ -37,7 +37,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Features</h1>
-        <p class="sub">All screenshots show the next release. Some controls are in different places in 0.6.1. Select any screenshot to enlarge it. Most follow your theme; a few show the other theme for comparison.</p>
+        <p class="sub">Select any screenshot to enlarge it. Most follow your theme; a few show the other theme for comparison.</p>
         <nav class="subnav" aria-label="On this page">
           <a href="#layout">New layout</a>
           <a href="#views">Views &amp; Details</a>
@@ -56,7 +56,7 @@
 
     <section id="layout" class="alt">
       <div class="wrap">
-        <span class="tag">Next release</span>
+        <span class="tag">New in 0.7.0</span>
         <div class="feature">
           <div class="text">
             <h2><a class="self" href="#layout">More room for your files</a></h2>
@@ -69,9 +69,11 @@
           </picture></figure>
         </div>
         <div class="grid">
-          <div class="card" id="pane-controls"><h3><a class="self" href="#pane-controls">Navigate from the header</a></h3><p>Click a folder in the path to go back to it. Use the view menu to change row height or switch views. Press <kbd>F9</kbd> to hide or show the sidebar.</p></div>
-          <div class="card" id="workspace-tabs"><h3><a class="self" href="#workspace-tabs">Keep a workspace handy</a></h3><p>Pin a tab to the front, double-click to rename it or duplicate it to try a different layout. An underline marks the active workspace.</p></div>
-          <div class="card" id="bottom-panel"><h3><a class="self" href="#bottom-panel">Keep a terminal running</a></h3><p>Open Git, Terminal or Jobs below the panes from the status bar. Pin the panel to keep the same terminal open as you switch workspaces.</p></div>
+          <div class="card" id="pane-controls"><h3><a class="self" href="#pane-controls">Navigate from the header</a></h3><p>Click a folder in the path to go back to it. Use the view menu to change row height or switch views. Press <kbd>F9</kbd> to hide or show the sidebar. New in 0.7.0.</p></div>
+          <div class="card" id="workspace-tabs"><h3><a class="self" href="#workspace-tabs">Keep a workspace handy</a></h3><p>Pin a tab to the front, double-click to rename it or duplicate it to try a different layout. An underline marks the active workspace. New in 0.7.0.</p></div>
+          <div class="card" id="bottom-panel"><h3><a class="self" href="#bottom-panel">Keep a terminal running</a></h3><p>Open Git, Terminal or Jobs below the panes from the status bar. Click the paperclip at its top right to keep the same terminal open as you switch workspaces. New in 0.7.0.</p></div>
+          <div class="card" id="find-your-place"><h3><a class="self" href="#find-your-place">Find your place again</a></h3><p>The target button in a Files pane shows the current folder in the tree and scrolls to the selected item. In a Content or Git pane it shows the selected file in the Files pane. <kbd>Ctrl+Shift+L</kbd> does the same. New in 0.7.0.</p></div>
+          <div class="card" id="information"><h3><a class="self" href="#information">Preview or Information</a></h3><p>Switch a Content pane between the preview and the facts about what you selected, also for several items together. A folder on an SFTP or SMB server is counted completely, with running totals and a Stop button. New in 0.7.0.</p></div>
         </div>
       </div>
     </section>
@@ -79,13 +81,14 @@
     <section id="views">
       <div class="wrap">
         <h2><a class="self" href="#views">Files views</a></h2>
-        <p class="sub">Use Ctrl+F1 for List, Ctrl+F2 for Regular or Ctrl+F3 for Details. Each pane remembers its view. <span class="tag">Next release</span> The view button in the pane header also offers Thumbnails. <a href="docs/views.html">Watch the film</a>.</p>
+        <p class="sub">Use Ctrl+F1 for List, Ctrl+F2 for Regular or Ctrl+F3 for Details. Each pane remembers its view. The view button in the pane header also offers Thumbnails. <a href="docs/views.html">Watch the film</a>.</p>
         <div class="showcase">
           <div class="feature" id="details">
             <div class="text">
               <h3><a class="self" href="#details">Over 50 columns to choose from</a></h3>
               <p>Right-click the column header in Details view and pick from times, permissions, owner and attributes, image size, photo details (date taken, camera, lens, exposure, aperture, ISO, GPS), music tags (artist, album, track, duration, bitrate) and PDF info (pages, title, author).</p>
               <p>Click any column to sort by it, drag its edge to resize it and double-click the edge to fit it. Photo, music and PDF details are read from local files in the background, so the listing never waits for them. Point at a value that does not fit to see it in full, and at the Permissions or Attributes header to see what each letter means. New in 0.5.0.</p>
+              <p>Start from a preset: Standard, Developer, Photography, Music or Documents. The column chooser has a search field and stays open while you tick several columns, and you can drag a header to move its column. New in 0.7.0.</p>
             </div>
             <figure class="shot">
               <picture>
@@ -100,6 +103,7 @@
               <h3><a class="self" href="#properties">Properties that explain what you can do</a></h3>
               <p>Properties says in plain words whether you can open an item, change it, delete it and change who has access, each with its own coloured icon, and gives the reason when something is not allowed: the Read-only mark, or the item's permissions or security settings. Network shares (SMB) show the owner, the group and who has access too.</p>
               <p>Open the Permissions tab with the permission checkboxes, the owner and the group. On Linux and macOS choose the owner and group from a list; a change only an administrator may make is applied with &ldquo;Apply as administrator&hellip;&rdquo;, after the system asks for your password. SFTP servers offer their own users and groups, and on Windows you can take ownership or give it to Administrators. A folder's change can include everything inside it, and you are warned before you give away your own ownership. New in 0.5.0.</p>
+              <p>The Storage tab shows which subfolders take the most room, with statistics and file types. For files on an SFTP server, Properties also says what you may do with them. New in 0.7.0.</p>
             </div>
             <figure class="shot">
               <picture>
@@ -113,12 +117,14 @@
           <div class="card" id="ask-at-end"><h3><a class="self" href="#ask-at-end">Copies that ask at the end</a></h3><p>When some files already exist, a copy or move does everything else first and then asks about those files together. Choose Later to keep working and answer from the status bar when it suits you; Leave the rest keeps the remaining files as they are. A file that changed while you were deciding is never overwritten without a new question. New in 0.6.1.</p></div>
           <div class="card" id="type-column"><h3><a class="self" href="#type-column">A Type column that says what it is</a></h3><p>The Type column names the kind of file, such as Image, Log, Markdown or PDF, using the file types and patterns from Preferences ▸ Content. Other files show their extension. Sorting by Type groups them the same way. New in 0.6.1.</p></div>
           <div class="card" id="line-spacing"><h3><a class="self" href="#line-spacing">One line spacing for the whole app</a></h3><p>Preferences ▸ Appearance ▸ Line spacing goes from 100 to 200&nbsp;% and applies at once to file lists, the folder tree, tables, previews, diffs and the Console. The editor and the terminal can follow it or keep their own. New in 0.6.1.</p></div>
+          <div class="card" id="find-in-context"><h3><a class="self" href="#find-in-context">See the match before you open the file</a></h3><p>Search for text and Find Files shows the selected file below the results, with line numbers, colours and every match marked. <kbd>F3</kbd> and <kbd>Shift+F3</kbd> go through them, and Open in Content opens the file at the match you are looking at. Results show how many matches each file has, and can be sorted by it. New in 0.7.0.</p></div>
+          <div class="card" id="partial-copies"><h3><a class="self" href="#partial-copies">Unfinished copies you can recognise</a></h3><p>While a file is being copied, the unfinished copy is named after it, for example <code>video.mkv.part</code>. A <code>.part</code> file of your own with that name is left alone. New in 0.7.0.</p></div>
           <div class="card" id="find-files"><h3><a class="self" href="#find-files">Find Files results like a file list</a></h3><p>Results show one line per file with Name, Folder, Size and Modified columns: click a header to sort, and narrow them with a filter field. The Look in field suggests folders as you type. New in 0.6.0.</p></div>
           <div class="card" id="list-view"><h3><a class="self" href="#list-view">List view</a></h3><p>Names only, in columns that fill the pane and scroll sideways, so a big folder fits on one screen. Drag a column edge to make all columns wider or narrower for the folder you are in; double-click it to fit the names again. New in 0.5.0.</p></div>
-          <div class="card" id="maximize"><h3><a class="self" href="#maximize">Maximize a pane</a></h3><p>Every pane has a maximize button next to its close button: it shows that pane alone and brings the others back when you click it again (Ctrl+Shift+X does the same). Preferences ▸ Appearance ▸ Pane headers ▸ Minimal hides the header buttons for a calmer look; their shortcuts keep working. New in 0.5.0.</p></div>
+          <div class="card" id="maximize"><h3><a class="self" href="#maximize">Maximize a pane</a></h3><p>The maximize button in a pane's header shows that pane alone and brings the others back when you click it again (Ctrl+Shift+X does the same). Preferences ▸ Appearance ▸ Pane headers ▸ Minimal hides the header buttons for a calmer look; their shortcuts keep working. New in 0.5.0.</p></div>
           <div class="card" id="pane-headers"><h3><a class="self" href="#pane-headers">Headers that say what a pane holds</a></h3><p>The Preview pane is now the Content pane. Its header starts with what it is doing (Editing, Read-only, Compare, Live log, Folder, Preview), and other headers name what they hold: a terminal its current folder, the Git pane its repository, the Media pane the current track. New in 0.5.0.</p></div>
           <div class="card" id="reopen-tabs"><h3><a class="self" href="#reopen-tabs">Reopen a closed tab</a></h3><p>Closed a workspace tab by accident? Ctrl+Alt+W, Workspace ▸ Reopen closed, or a right-click on a tab or the + button brings back the last ten closed tabs where they were. While you drag a tab, a bar shows where it will land. New in 0.5.0.</p></div>
-          <div class="card" id="git-add-ignore"><h3><a class="self" href="#git-add-ignore">Add and Ignore in the Git pane</a></h3><p>Add puts new files under version control without staging them; Ignore adds a file or folder to the nearest <code>.gitignore</code>, creating one in the repository root if needed. A button at the end of each row jumps to it in the Files pane, and a right-click copies its name or path. New in 0.5.0.</p></div>
+          <div class="card" id="git-add-ignore"><h3><a class="self" href="#git-add-ignore">Add and Ignore in the Git pane</a></h3><p>Add puts new files under version control without staging them; Ignore adds a file or folder to the nearest <code>.gitignore</code>, creating one in the repository root if needed. Double-click a file to show it in the Files pane; a right-click copies its name or path. New in 0.5.0.</p></div>
           <div class="card" id="terminal-scroll"><h3><a class="self" href="#terminal-scroll">Smoother terminals</a></h3><p>Terminals get a scroll bar when there is history, smooth line-by-line scrolling with the wheel or a touchpad, and adjustable line spacing (75–200&nbsp;%) and scroll speed in Preferences ▸ Terminal. Box and block characters drawn by programs such as mc and btop join without gaps. New in 0.5.0.</p></div>
           <div class="card" id="scripts"><h3><a class="self" href="#scripts">Chinese, Japanese, Korean and more</a></h3><p>Text in many more scripts shows in file names and previews when a suitable font is installed on your computer, such as Noto Sans CJK, instead of boxes. New in 0.5.0.</p></div>
           <div class="card" id="safer-edits"><h3><a class="self" href="#safer-edits">Safer drag and edit</a></h3><p>Files you drag into another application are copied there; hold Shift to move them. A file you may not change opens in the editor as Read-only, and F4 keeps your place when you switch between the preview and the editor. New in 0.5.0.</p></div>
@@ -274,7 +280,7 @@
           <div class="feature" id="images">
             <div class="text">
               <h3><a class="self" href="#images">Images and thumbnails</a></h3>
-              <p>Preview an image beside the file list. In the next release, choose Thumbnails in Files to keep the preview open beside the grid. Photos from phones and cameras appear upright, and Rotate left and Rotate right turn the view without changing the file.</p>
+              <p>Preview an image beside the file list. Choose Thumbnails in Files to keep the preview open beside the grid. Photos from phones and cameras appear upright, and Rotate left and Rotate right turn the view without changing the file.</p>
               <p>Camera RAW photos (DNG, CR2, NEF, ARW and similar) show the picture the camera stored inside them. SVG drawings show as pictures with Fit and 100% and a choice of background behind transparent parts; turn Preview off to read the source.</p>
               <p>Large photos stay sharp at 100% and when zoomed in; click and drag to move around a picture that is bigger than the pane. Right-click an image and choose Copy Image to paste the full-size original into a browser or editor.</p>
             </div>
@@ -510,6 +516,7 @@
           </picture><figcaption>The Network pane lists file-sharing hosts found on your LAN.</figcaption></figure>
         </div>
         <div class="grid more-cards">
+          <div class="card" id="counts-wait"><h3><a class="self" href="#counts-wait">Folder counts that wait for you</a></h3><p>Counting a folder on a server or phone pauses while you copy, move or delete there, or open something, and then goes on where it was, so it no longer slows down your copy. New in 0.7.0.</p></div>
           <div class="card" id="type-a-server"><h3><a class="self" href="#type-a-server">Connect by typing a name</a></h3><p>On the Servers and Network pages, type a name or address in the location bar, such as <code>nas</code>, <code>192.168.0.50</code> or <code>me@files.example.com:2222</code>, and the connection window opens with it filled in. If the server cannot be reached, the app says why instead of asking for a password. New in 0.6.1.</p></div>
           <div class="card" id="phones"><h3><a class="self" href="#phones">Phones as drives</a></h3><p>Plug in a phone over USB with File transfer on and it shows in Devices by name, its storages as folders: browse, copy both ways, rename, move and delete as on any drive. Thumbnails come from the phone itself. Optional fast transfers over USB debugging speed up big copies. Tested on Linux and Windows, not yet on macOS. New in 0.6.0.</p></div>
           <div class="card" id="network-discovery"><h3><a class="self" href="#network-discovery">Finds your NAS when announcements do not arrive</a></h3><p>Devices show by name in the Network folder even when a firewall, a Wi-Fi driver or the router drops their announcements: the app asks them directly. View ▸ Probe Network reports what it finds and how, and on Windows the Jobs panel suggests a firewall fix only when the app's own rules do not cover your network. New in 0.6.0.</p></div>

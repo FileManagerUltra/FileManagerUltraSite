@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
 ### Added
 
 - A target button finds your place again. In a Files pane's header it brings the current folder into view in the tree and scrolls to the selected item. In a Content pane's header it shows the file, or the thumbnail you selected, in the Files pane, with its folder open in the tree, and in a Git pane's header it does so for the selected file. Ctrl+Shift+L does the same.
@@ -20,8 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Move a Details column by dragging its header, or with Move left and Move right in the column chooser.
 - Each Files pane can have its own row height (View > Density), or follow Preferences.
 - Pin workspace tabs to keep them at the front, duplicate a workspace, or close all other tabs: right-click a tab or press Shift+F10 on it. Double-click a tab to rename it. The list of tabs that do not fit can be searched.
-- Git, Terminal and Jobs open below the panes from the status bar. Each workspace remembers which one was open and how tall it was.
-- Keep the panel below the panes open in all workspaces, with the same terminal running, with the button at its top right. It opens again after a restart.
+- Git, Terminal and Jobs open below the panes from the status bar. They are closed when the app starts; each workspace remembers how tall they were. The terminal there starts in your home folder.
+- Keep the panel below the panes open in all workspaces, with the same terminal running, with the paperclip button at its top right.
+- Find Files shows the selected file below the results when you search for text, with line numbers, colours and all matches marked. Go through them with the arrow buttons or F3 and Shift+F3. Drag the line above it to change its height, or hide it with the eye button.
+- Open in Content, in Find Files, shows the selected file in a Content pane at the match you are looking at, with Find open on the text you searched for.
+- Find Files shows how many matches each file has when you search for text, and can sort by it.
+- In the results of Find Files, Up, Down, Page Up, Page Down, Home and End move the selection and Enter opens the file.
 - The keyboard cursor in a file list has its own outline, separate from the selection.
 
 ### Changed
@@ -31,18 +37,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Your accent colour now marks the active pane, focus, links, ticks and selections, and is made darker or lighter on screen where needed to stay readable.
 - Properties is one window with tabs: General, Storage, Permissions, and details for pictures, media and documents. It keeps its size, and Close and what you may do with the item stay in view. Storage shows which subfolders take the most room, with statistics and file types.
 - Properties and Content share one folder count instead of scanning twice.
+- Counting a folder on a server or phone waits while you copy, move or delete there, or open a folder or file, and then goes on where it was. Such a copy is no longer slowed down by the count. While a job runs, Properties and Content say that counting is paused.
+- Content counts a folder on an SFTP or SMB server completely when subfolders are included, with running totals and a Stop button. It used to give up after 4 seconds or 2,000 subfolders.
 - Item count, selection and free space are shown below each Files pane instead of in the window's bottom bar.
 - The Activity button is now the Jobs button at the left of the status bar.
 - Jobs and messages are rows over the full width instead of coloured cards: what runs comes first, with its progress and buttons at the right, and results only mention skipped or failed items when there are any.
 - In a low Files pane, Places and Bookmarks get more room above the folder tree, and opening Bookmarks scrolls them into view.
 - The view button of a Files pane has moved from the column headings to the pane's header, with a menu beside it to pick a view or density directly. In a narrow pane, or with minimal headers, it stays above the list. Saved Content panes with thumbnails open as Files panes in Thumbnails view.
 - Files without a date come last, whichever way you sort by date.
+- Synchronize Folders: Guided setup has a Hide window button once you start keeping folders in sync. The sync goes on in the background, and Jobs opens the window again.
+- When you browse for a folder, for example as the source or target in Synchronize Folders, and create a new one there, it opens by itself, so Choose folder picks it.
 - Workspace tabs are flat, with a line under the active one. The close button shows when you point at a tab or reach it with the keyboard, and tabs that do not fit are listed under "N more", so the active tab is always in view.
 - Details view: choose columns in a searchable panel that stays open while you tick several. Open it with the small arrow after the last heading, by right-clicking the header, or with View > View mode > Choose Columns. The rows no longer have vertical lines.
 - Pane headers are calmer. Close is always in the top right corner, with the pane type and the "…" menu beside it, in every pane. The target, maximize, view and zoom buttons show in the active pane, and in another pane when you point at its header or reach it with the keyboard. A changed zoom always stays visible. The new "…" menu lists every pane action in words.
 - A Files pane's header has an Up button and, where there is room, a Find Files button.
 - While a file is being copied, its unfinished copy is now called after the file, for example `video.mkv.part`, instead of a hidden name such as `.fmpart-19386-2`. A `.part` file of your own with that name is left alone; the copy then uses `video.mkv.2.part`.
 - Find Files: the button on a result that shows it in the Files pane is now the same target icon instead of a folder, and is called "Show in Files".
+- Find Files is calmer: the form takes two lines, and Open, Show in Files and Copy Path are below the list, for the result you select, instead of on every row. Names get the room. Double-clicking and the right-click menu work as before.
+- Synchronize Folders: Guided setup shows its seven steps in a numbered list at the left, the two folders are below each other with Swap folders between them, and Next says where it goes. Guided setup and Advanced are now tabs, with Open saved at the right.
 - Git pane: the folder button on rows moved to the pane's header as the target. Double-clicking a file and the right-click menu still show it in the Files pane.
 - Git pane: the pin and Refresh are now together at the left of the toolbar, so a long branch name no longer pushes them away. The pin is in the same spot in a Content pane.
 
@@ -52,6 +64,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Windows: files dragged in from Explorer go to the pane, folder or terminal you drop them on. They went to the active pane instead.
+- Folder totals of a Linux server over SFTP no longer include `/proc`, which could add 128 TB of kernel memory that is not on any disk. `/sys`, `/dev` and `/run` are left out too, as they are on your own computer.
+- Find Files from the top folder of a Linux server over SFTP skips `/proc`, `/sys`, `/dev` and `/run`, like a search of your own computer. Search in such a folder itself to look there anyway.
+- Keeping folders in sync: when changes wait for your approval, for example because everything in a folder would be deleted, the Synchronize Folders window now opens, says why and has an Apply changes button. Before, there was no way to approve them without stopping the sync.
+- Find Files keeps its buttons on screen in a small window or with large text.
+- The Find Files window can be made smaller and larger; the list follows its height. Its form is lower, so there is more room for the results.
+- Synchronizing asks about deletes only when everything in a folder would be deleted, as when a drive is not connected, or when the deletes are permanent. It no longer asks when more than half would be deleted.
+- Jobs shows two turning arrows for folders that are kept in sync, and an orange mark when they need you.
 - Showing an item in the Files pane now also brings its folder into view in the tree when the pane was already in that folder, and always uses the Files pane you used last. It also clears a quick filter that could hide the item.
 - Files dragged in from another application reach the terminal under the pointer again. After switching workspaces or closing a pane, the drop could go to a pane that was no longer on screen.
 - The buttons of the playlist no longer fall outside a very narrow Media pane.
@@ -749,7 +769,8 @@ First public release (beta).
 
 - macOS install notes: clear the quarantine flag on the downloaded `.dmg` (`xattr -d com.apple.quarantine`), as the app is not yet signed or notarized.
 
-[Unreleased]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/FileManagerUltra/FileManagerUltra/compare/v0.4.6...v0.5.0
