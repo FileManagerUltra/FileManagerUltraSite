@@ -112,12 +112,25 @@
               </picture>
             </figure>
           </div>
+
+          <div class="feature" id="find-in-context">
+            <div class="text">
+              <h3><a class="self" href="#find-in-context">See the match before you open the file</a></h3>
+              <p>Search for text and Find Files shows the selected file below the results, with line numbers, colours and every match marked. <kbd>F3</kbd> and <kbd>Shift+F3</kbd> go through them.</p>
+              <p>Results show how many matches each file has, and can be sorted by it. Open in Content opens the file at the match you are looking at; Show in Files goes to its folder. New in 0.7.0. <a href="docs/find.html">Watch the film</a>.</p>
+            </div>
+            <figure class="shot">
+              <picture>
+                <source srcset="assets/screens/find-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="assets/screens/find-light.webp" width="1440" height="900" loading="lazy" alt="Find Files with two TypeScript files that contain plant. The selected file shows below the results with line numbers and every match marked, at match 7 of 16.">
+              </picture>
+            </figure>
+          </div>
         </div>
         <div class="grid more-cards">
           <div class="card" id="ask-at-end"><h3><a class="self" href="#ask-at-end">Copies that ask at the end</a></h3><p>When some files already exist, a copy or move does everything else first and then asks about those files together. Choose Later to keep working and answer from the status bar when it suits you; Leave the rest keeps the remaining files as they are. A file that changed while you were deciding is never overwritten without a new question. New in 0.6.1.</p></div>
           <div class="card" id="type-column"><h3><a class="self" href="#type-column">A Type column that says what it is</a></h3><p>The Type column names the kind of file, such as Image, Log, Markdown or PDF, using the file types and patterns from Preferences ▸ Content. Other files show their extension. Sorting by Type groups them the same way. New in 0.6.1.</p></div>
           <div class="card" id="line-spacing"><h3><a class="self" href="#line-spacing">One line spacing for the whole app</a></h3><p>Preferences ▸ Appearance ▸ Line spacing goes from 100 to 200&nbsp;% and applies at once to file lists, the folder tree, tables, previews, diffs and the Console. The editor and the terminal can follow it or keep their own. New in 0.6.1.</p></div>
-          <div class="card" id="find-in-context"><h3><a class="self" href="#find-in-context">See the match before you open the file</a></h3><p>Search for text and Find Files shows the selected file below the results, with line numbers, colours and every match marked. <kbd>F3</kbd> and <kbd>Shift+F3</kbd> go through them, and Open in Content opens the file at the match you are looking at. Results show how many matches each file has, and can be sorted by it. New in 0.7.0.</p></div>
           <div class="card" id="partial-copies"><h3><a class="self" href="#partial-copies">Unfinished copies you can recognise</a></h3><p>While a file is being copied, the unfinished copy is named after it, for example <code>video.mkv.part</code>. A <code>.part</code> file of your own with that name is left alone. New in 0.7.0.</p></div>
           <div class="card" id="find-files"><h3><a class="self" href="#find-files">Find Files results like a file list</a></h3><p>Results show one line per file with Name, Folder, Size and Modified columns: click a header to sort, and narrow them with a filter field. The Look in field suggests folders as you type. New in 0.6.0.</p></div>
           <div class="card" id="list-view"><h3><a class="self" href="#list-view">List view</a></h3><p>Names only, in columns that fill the pane and scroll sideways, so a big folder fits on one screen. Drag a column edge to make all columns wider or narrower for the folder you are in; double-click it to fit the names again. New in 0.5.0.</p></div>

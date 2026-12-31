@@ -83,6 +83,44 @@ def hero(a):
     return "hero"
 
 
+@scene
+def home(a):
+    """The hero of the home page: a tree and file list, pictures and a terminal."""
+    a.go(H)
+    a.key("ctrl+shift+e")
+    a.go(f"{H}/Pictures")
+    a.key("F9")
+    a.key("ctrl+F3")
+    a.click(1216, 79)
+    a.click(1216, 79)
+    a.key("ctrl+shift+o")
+    a.kind(1389, "Terminal", 500)
+    a.click(1100, 700)
+    for cmd in ["cd ~/Projects/webshop && clear", "git status -sb", "git log --oneline"]:
+        a.type(cmd)
+        a.key("Return", wait=0.8)
+    a.click(320, 424)  # Pictures
+    a.move(560, 780)
+    time.sleep(1.5)
+    return "home"
+
+
+@scene
+def find(a):
+    """Find Files with a text search: the selected file below the results."""
+    a.go(H)
+    a.key("ctrl+f", wait=1)
+    a.type("*.ts", wait=.3)
+    a.click(553, 243)
+    a.type("plant", wait=.3)
+    a.key("Return", wait=1.5)
+    a.click(434, 416)
+    a.key(*["F3"] * 6)
+    a.move(200, 800)
+    time.sleep(1.5)
+    return "find"
+
+
 def row(i):
     return 213 + 30 * i
 
